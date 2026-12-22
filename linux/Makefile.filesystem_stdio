@@ -1,0 +1,15 @@
+# Linux stdio filesystem. Route the POSIX file operations through the case wrappers.
+ifndef MODULE
+include Makefile.recovered
+else
+include $(TOOLS)/filesystem/units.mk
+UNITS := $(FS_UNITS)
+INCLUDES := filesystem/FileSystem_Stdio public common external/SDL2
+INCLUDEDIRS := -I$(STEAMWORKS)/public $(INCLUDEDIRS)
+WRAP := freopen fopen fopen64 open open64 creat access stat lstat scandir opendir \
+	__xstat __lxstat __xstat64 __lxstat64 chmod chown lchown symlink link \
+	mknod mount unlink mkfifo rename utime utimes mkdir rmdir
+LDFLAGS := -z defs $(addprefix --wrap=,$(WRAP))
+LINK = $(CLINK) $(SHLIBLDFLAGS) $(LDFLAGS) $(START) --as-needed -ldl --no-as-needed \
+	$(OBJECTS) $(CPP_LIB) -lgcc_s -lc $(LIBGCC) $(END)
+endif

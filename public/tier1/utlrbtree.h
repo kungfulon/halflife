@@ -4,7 +4,7 @@
 #pragma once
 #endif
 
-#ifdef VSTDLIB_DLL_EXPORT
+#if defined( VSTDLIB_DLL_EXPORT ) || defined( CHROMEHTML_DLL )
 #include "utlmemory.h"
 #else
 #include "UtlMemory.h"
@@ -21,7 +21,7 @@ public:
 template< class RBTREE_T >
 void SetDefLessFunc( RBTREE_T &RBTree )
 {
-	RBTree.SetLessFunc( CDefOps<typename RBTREE_T::ElemType_t>::LessFunc );
+	RBTree.SetLessFunc( CDefOps<typename RBTREE_T::KeyType_t>::LessFunc );
 }
 
 enum CompareOperands_t
@@ -37,6 +37,7 @@ template< class T, class I = int, class L = bool (*)( const T &, const T & ) >
 class CUtlRBTree
 {
 public:
+	typedef T KeyType_t;
 	typedef T ElemType_t;
 	typedef L LessFunc_t;
 
@@ -348,8 +349,8 @@ template< class T, class I, class L >
 I CUtlRBTree<T, I, L>::Insert( const T &insert, bool bInsertDuplicates )
 {
 	I parent;
-	bool leftchild;
 	bool isDuplicate;
+	bool leftchild;
 
 	FindInsertionPosition( insert, !bInsertDuplicates, parent, leftchild, isDuplicate );
 	if ( bInsertDuplicates || !isDuplicate )
@@ -519,10 +520,8 @@ void CUtlRBTree<T, I, L>::InsertRebalance( I elem )
 template< class T, class I, class L >
 void CUtlRBTree<T, I, L>::FreeNode( I i )
 {
-	Destruct( &Element( i ) );
 	SetLeftChild( i, i );
 	SetRightChild( i, m_FirstFree );
-	--m_NumElements;
 	m_FirstFree = i;
 }
 
@@ -591,7 +590,9 @@ void CUtlRBTree<T, I, L>::RemoveAt( I elem )
 	if ( elem != InvalidIndex() )
 	{
 		Unlink( elem );
+		Destruct( &Element( elem ) );
 		FreeNode( elem );
+		--m_NumElements;
 	}
 }
 

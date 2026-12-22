@@ -143,6 +143,9 @@ public:
 	void Stop( void );
 	void EnterScope( const tchar *, int, const tchar *, bool );
 	void EnterScope( const tchar *, int, const tchar *, bool, int );
+#if defined( CHROMEHTML_DLL ) && defined( __GNUC__ )
+	__attribute__( ( visibility( "hidden" ) ) )
+#endif
 	void ExitScope( void );
 	void MarkFrame( void );
 	void ResetPeaks( void );
@@ -306,5 +309,57 @@ inline CVProfNode *CVProfile::GetRoot()
 {
 	return &m_Root;
 }
+
+inline bool CVProfile::RequiresThreadSafety()
+{
+	return m_bThreadSafe;
+}
+
+inline void CVProfile::EnterScope( const tchar *pszName, int detailLevel, const tchar *pBudgetGroupName,
+	bool bAssertAccounted, int budgetFlags )
+{
+	if ( m_enabled || !m_fAtRoot )
+	{
+		if ( !RequiresThreadSafety() || m_iThreadLocalSerial.Get() == m_iMainThreadSerial )
+		{
+			if ( m_pCurNode->GetName() != pszName )
+			{
+				m_pCurNode = m_pCurNode->GetSubNode( pszName, detailLevel, pBudgetGroupName, budgetFlags );
+			}
+			m_pBudgetGroups[m_pCurNode->GetBudgetGroupID()].m_BudgetFlags |= budgetFlags;
+			m_pCurNode->EnterScope();
+			m_fAtRoot = false;
+		}
+	}
+}
+
+inline void CVProfile::ExitScope()
+{
+	if ( !m_fAtRoot || m_enabled )
+	{
+		if ( !RequiresThreadSafety() || m_iThreadLocalSerial.Get() == m_iMainThreadSerial )
+		{
+			if ( m_pCurNode->ExitScope() )
+				m_pCurNode = m_pCurNode->GetParent();
+			m_fAtRoot = m_pCurNode == &m_Root;
+		}
+	}
+}
+
+class CVProfScope
+{
+public:
+	CVProfScope( const tchar *pszName, int detailLevel, const tchar *pBudgetGroupName, bool bAssertAccounted,
+		int budgetFlags )
+	{
+		g_VProfCurrentProfile.EnterScope( pszName, detailLevel, pBudgetGroupName, bAssertAccounted, budgetFlags );
+	}
+	~CVProfScope()
+	{
+		g_VProfCurrentProfile.ExitScope();
+	}
+};
+
+#define VPROF( name ) CVProfScope VProf_( name, 0, "Unaccounted", false, 4 )
 
 #endif // TIER0_VPROF_H

@@ -6,6 +6,8 @@
 
 #include <stdlib.h>
 #include <new>
+#include <string.h>
+#include <utility>
 
 template <class T> inline void Construct( T *pMemory )
 {
@@ -163,9 +165,11 @@ template <class T> void CUtlMemory<T>::Grow( int num )
 	else
 		m_pMemory = (T *)malloc( m_nAllocationCount * sizeof( T ) );
 }
-template <class T> void CUtlMemory<T>::EnsureCapacity( int num )
+template <class T> inline void CUtlMemory<T>::EnsureCapacity( int num )
 {
-	if ( m_nAllocationCount >= num || IsExternallyAllocated() )
+	if ( m_nAllocationCount >= num )
+		return;
+	if ( IsExternallyAllocated() )
 		return;
 	m_nAllocationCount = num;
 	if ( m_pMemory )
@@ -184,6 +188,47 @@ template <class T> void CUtlMemory<T>::Purge()
 		}
 		m_nAllocationCount = 0;
 	}
+}
+
+template <class T> void swap( T &a, T &b )
+{
+	T tmp = a;
+	a = b;
+	b = tmp;
+}
+
+template <class T> void CUtlMemory<T>::SetExternalBuffer( T *pMemory, int numElements )
+{
+	Purge();
+	m_pMemory = pMemory;
+	m_nAllocationCount = numElements;
+	m_nGrowSize = -1;
+}
+
+template <class T> void CUtlMemory<T>::ConvertToGrowableMemory( int nGrowSize )
+{
+	if ( !IsExternallyAllocated() )
+		return;
+
+	m_nGrowSize = nGrowSize;
+	if ( m_nAllocationCount )
+	{
+		int nNumBytes = m_nAllocationCount * sizeof( T );
+		T *pMemory = (T *)malloc( nNumBytes );
+		memcpy( pMemory, m_pMemory, nNumBytes );
+		m_pMemory = pMemory;
+	}
+	else
+	{
+		m_pMemory = NULL;
+	}
+}
+
+template <class T> void CUtlMemory<T>::Swap( CUtlMemory<T> &mem )
+{
+	::swap( m_nGrowSize, mem.m_nGrowSize );
+	::swap( m_pMemory, mem.m_pMemory );
+	::swap( m_nAllocationCount, mem.m_nAllocationCount );
 }
 
 #endif // TIER1_UTLMEMORY_H

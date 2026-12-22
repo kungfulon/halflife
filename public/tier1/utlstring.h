@@ -39,6 +39,16 @@ inline CUtlString::CUtlString() : m_pchString( NULL )
 {
 }
 
+inline CUtlString::CUtlString( const char *pchString ) : m_pchString( NULL )
+{
+	SetValue( pchString );
+}
+
+inline CUtlString::CUtlString( const CUtlString &src ) : m_pchString( NULL )
+{
+	SetValue( src.String() );
+}
+
 inline CUtlString::~CUtlString()
 {
 	free( m_pchString );
@@ -56,9 +66,19 @@ inline CUtlString &CUtlString::operator=( const char *pchString )
 	return *this;
 }
 
+inline bool CUtlString::operator==( const CUtlString &src ) const
+{
+	return strcasecmp( String(), src.String() ) == 0;
+}
+
 inline bool CUtlString::operator==( const char *pchString ) const
 {
 	return strcasecmp( String(), pchString ) == 0;
+}
+
+inline bool CUtlString::operator!=( const char *pchString ) const
+{
+	return !( *this == pchString );
 }
 
 inline bool CUtlString::IsValid() const

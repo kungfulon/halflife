@@ -1,0 +1,14 @@
+# Dedicated i386 engine.
+ifndef MODULE
+include Makefile.recovered
+else
+include $(TOOLS)/engine/units.mk
+ENGINE_SOURCES := $(ENGINE_UNITS)
+ENGINE_DEFS := -DSWDS -DDEDICATED
+include $(LINUX_DIR)engine.mk
+UNITS := $(ENGINE_SOURCES)
+LINK_DEPS := $(STEAM_API)
+LIBS := $(STEAM_API) -ldl -lm -lstdc++ -lpthread -lgcc_s -lc $(LIBGCC)
+# HLDS supplies clock_gettime at run time.
+STRICT_LIBS := -lrt
+endif

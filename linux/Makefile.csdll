@@ -1,0 +1,20 @@
+# Counter-Strike server DLL.
+ifndef MODULE
+include Makefile.recovered
+else
+include $(TOOLS)/cs/units.mk
+include $(LINUX_DIR)cstrike.mk
+UNITS := $(CS_UNITS)
+INCLUDES := cstrike/dlls cstrike/dlls/bot cstrike/dlls/hostage cstrike/pm_shared \
+	common public game_shared game_shared/bot dlls engine pm_shared
+INCLUDEDIRS := -I$(STEAMWORKS)/public $(INCLUDEDIRS)
+DEFS := $(BASE_CFLAGS) -DCLIENT_WEAPONS -DNDEBUG $(COMPAT) -DVALVE_DLL -DCSTRIKE_DLL
+
+# The bot archive used a distinct i686 compiler profile.
+$(OUT)/cstrike/dlls/bot/%.o: ARCH_CFLAGS := $(subst -march=pentium-m,-march=i686 -mtune=generic,$(ARCH_CFLAGS))
+ifeq ($(CFG),release)
+$(OUT)/cstrike/dlls/bot/%.o: OPTIMIZE := -O2
+endif
+$(OUT)/game_shared/bot/bot_util.o: DEFS += -include extdll.h -include util.h -include cbase.h -include weapons.h
+LIBS := -lstdc++ -lpthread -lgcc_s -lc $(LIBGCC)
+endif

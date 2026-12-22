@@ -5,7 +5,8 @@
 #endif
 
 #include "UtlMemory.h"
-#include <new>
+
+namespace vgui2 { class MenuItem; }
 
 template< class T, class I = unsigned short >
 class CUtlLinkedList;
@@ -17,62 +18,62 @@ protected:
 	struct ListElem_t
 	{
 	public:
-		T m_Element;
-		I m_Previous;
-		I m_Next;
+		T  m_Element;
+		int m_Previous;
+		int m_Next;
 	};
 	CUtlMemory<typename CUtlLinkedList<T, I>::ListElem_t> m_Memory;
-	I m_Head;
-	I m_Tail;
-	I m_FirstFree;
-	I m_ElementCount;
-	I m_TotalElements;
+	int m_Head;
+	int m_Tail;
+	int m_FirstFree;
+	int m_ElementCount;
+	int m_TotalElements;
 	ListElem_t * m_pElements;
 public:
-	CUtlLinkedList( int growSize = 0, int initSize = 0 );
+	CUtlLinkedList( int arg1, int arg2 );
 	CUtlLinkedList( void * arg1, int arg2 );
-	~CUtlLinkedList();
-	T & Element( I arg1 );
-	T const & Element( I arg1 ) const;
-	T & operator[]( I arg1 );
-	T const & operator[]( I arg1 ) const;
+	~CUtlLinkedList(  );
+	T  & Element( int arg1 );
+	T  const & Element( int arg1 ) const;
+	T  & operator[]( int arg1 );
+	T  const & operator[]( int arg1 ) const;
 	void EnsureCapacity( int arg1 );
-	void Purge();
-	void PurgeAndDeleteElements();
-	I InsertBefore( I arg1 );
-	I InsertAfter( I arg1 );
-	I AddToHead();
-	I AddToTail();
-	I InsertBefore( I arg1, T const & arg2 );
-	I InsertAfter( I arg1, T const & arg2 );
-	I AddToHead( T const & arg1 );
-	I AddToTail( T const & arg1 );
-	I Find( T const & arg1 );
-	void FindAndRemove( T const & arg1 );
-	void Remove( I arg1 );
-	void RemoveAll();
-	I Alloc( bool arg1 );
-	void Free( I arg1 );
-	void LinkBefore( I arg1, I arg2 );
-	void LinkAfter( I arg1, I arg2 );
-	void Unlink( I arg1 );
-	void LinkToHead( I arg1 );
-	void LinkToTail( I arg1 );
-	static I InvalidIndex();
-	static size_t ElementSize();
-	int Count() const;
-	I MaxElementIndex() const;
-	I Head() const;
-	I Tail() const;
-	I Previous( I arg1 ) const;
-	I Next( I arg1 ) const;
-	bool IsValidIndex( I arg1 ) const;
-	bool IsInList( I arg1 ) const;
+	void Purge(  );
+	void PurgeAndDeleteElements(  );
+	int InsertBefore( int arg1 );
+	int InsertAfter( int arg1 );
+	int AddToHead(  );
+	int AddToTail(  );
+	int InsertBefore( int arg1, T  const & arg2 );
+	int InsertAfter( int arg1, T  const & arg2 );
+	int AddToHead( T  const & arg1 );
+	int AddToTail( T  const & arg1 );
+	int Find( T  const & arg1 );
+	void FindAndRemove( T  const & arg1 );
+	void Remove( int arg1 );
+	void RemoveAll(  );
+	int Alloc( bool arg1 );
+	void Free( int arg1 );
+	void LinkBefore( int arg1, int arg2 );
+	void LinkAfter( int arg1, int arg2 );
+	void Unlink( int arg1 );
+	void LinkToHead( int arg1 );
+	void LinkToTail( int arg1 );
+	static int InvalidIndex(  );
+	static size_t ElementSize(  );
+	int Count(  ) const;
+	int MaxElementIndex(  ) const;
+	int Head(  ) const;
+	int Tail(  ) const;
+	int Previous( int arg1 ) const;
+	int Next( int arg1 ) const;
+	bool IsValidIndex( int arg1 ) const;
+	bool IsInList( int arg1 ) const;
 protected:
-	void ConstructList();
-	ListElem_t & InternalElement( I arg1 );
-	const ListElem_t & InternalElement( I arg1 ) const;
-	void ResetDbgInfo();
+	void ConstructList(  );
+	ListElem_t & InternalElement( int arg1 );
+	const ListElem_t & InternalElement( int arg1 ) const;
+	void ResetDbgInfo(  );
 	CUtlLinkedList( const CUtlLinkedList<T, I> & arg1 );
 };
 
@@ -96,40 +97,40 @@ void CUtlLinkedList<T, I>::ConstructList()
 template<class T, class I>
 inline void CUtlLinkedList<T, I>::ResetDbgInfo() { m_pElements = m_Memory.Base(); }
 template<class T, class I>
-inline typename CUtlLinkedList<T, I>::ListElem_t &CUtlLinkedList<T, I>::InternalElement( I i ) { return m_Memory[i]; }
+inline typename CUtlLinkedList<T, I>::ListElem_t &CUtlLinkedList<T, I>::InternalElement( int i ) { return m_Memory[i]; }
 template<class T, class I>
-inline const typename CUtlLinkedList<T, I>::ListElem_t &CUtlLinkedList<T, I>::InternalElement( I i ) const { return m_Memory[i]; }
+inline const typename CUtlLinkedList<T, I>::ListElem_t &CUtlLinkedList<T, I>::InternalElement( int i ) const { return m_Memory[i]; }
 template<class T, class I>
-inline T &CUtlLinkedList<T, I>::Element( I i ) { return m_Memory[i].m_Element; }
+inline T &CUtlLinkedList<T, I>::Element( int i ) { return m_Memory[i].m_Element; }
 template<class T, class I>
-inline T const &CUtlLinkedList<T, I>::Element( I i ) const { return m_Memory[i].m_Element; }
+inline T const &CUtlLinkedList<T, I>::Element( int i ) const { return m_Memory[i].m_Element; }
 template<class T, class I>
-inline T &CUtlLinkedList<T, I>::operator[]( I i ) { return m_Memory[i].m_Element; }
+inline T &CUtlLinkedList<T, I>::operator[]( int i ) { return m_Memory[i].m_Element; }
 template<class T, class I>
-inline T const &CUtlLinkedList<T, I>::operator[]( I i ) const { return m_Memory[i].m_Element; }
+inline T const &CUtlLinkedList<T, I>::operator[]( int i ) const { return m_Memory[i].m_Element; }
 template<class T, class I>
-inline I CUtlLinkedList<T, I>::InvalidIndex() { return -1; }
+inline int CUtlLinkedList<T, I>::InvalidIndex() { return -1; }
 template<class T, class I>
-inline size_t CUtlLinkedList<T, I>::ElementSize() { return sizeof( T ); }
+inline size_t CUtlLinkedList<T, I>::ElementSize() { return sizeof( T  ); }
 template<class T, class I>
 inline int CUtlLinkedList<T, I>::Count() const { return m_ElementCount; }
 template<class T, class I>
-inline I CUtlLinkedList<T, I>::MaxElementIndex() const { return m_Memory.NumAllocated(); }
+inline int CUtlLinkedList<T, I>::MaxElementIndex() const { return m_Memory.NumAllocated(); }
 template<class T, class I>
-inline I CUtlLinkedList<T, I>::Head() const { return m_Head; }
+inline int CUtlLinkedList<T, I>::Head() const { return m_Head; }
 template<class T, class I>
-inline I CUtlLinkedList<T, I>::Tail() const { return m_Tail; }
+inline int CUtlLinkedList<T, I>::Tail() const { return m_Tail; }
 template<class T, class I>
-inline I CUtlLinkedList<T, I>::Previous( I i ) const { return InternalElement( i ).m_Previous; }
+inline int CUtlLinkedList<T, I>::Previous( int i ) const { return InternalElement( i ).m_Previous; }
 template<class T, class I>
-inline I CUtlLinkedList<T, I>::Next( I i ) const { return InternalElement( i ).m_Next; }
+inline int CUtlLinkedList<T, I>::Next( int i ) const { return InternalElement( i ).m_Next; }
 template<class T, class I>
-inline bool CUtlLinkedList<T, I>::IsValidIndex( I i ) const
+inline bool CUtlLinkedList<T, I>::IsValidIndex( int i ) const
 {
 	return i < m_TotalElements && i >= 0 && ( m_Memory[i].m_Previous != i || m_Memory[i].m_Next == i );
 }
 template<class T, class I>
-inline bool CUtlLinkedList<T, I>::IsInList( I i ) const
+inline bool CUtlLinkedList<T, I>::IsInList( int i ) const
 {
 	return i < m_TotalElements && i >= 0 && Previous( i ) != i;
 }
@@ -137,23 +138,23 @@ template<class T, class I>
 void CUtlLinkedList<T, I>::RemoveAll()
 {
 	if ( !m_TotalElements ) return;
-	I prev = InvalidIndex();
+	int prev = InvalidIndex();
 	for ( int i = m_TotalElements; --i >= 0; )
 	{
-		if ( IsValidIndex( i ) ) Destruct( &Element( i ) );
-		InternalElement( i ).m_Next = prev;
-		InternalElement( i ).m_Previous = i;
+		if ( !__has_trivial_destructor( T ) && IsValidIndex( i ) )
+			Destruct( &Element( i ) );
+		m_Memory[i].m_Next = prev;
+		m_Memory[i].m_Previous = i;
 		prev = i;
 	}
+	m_Head = m_Tail = InvalidIndex();
 	m_FirstFree = 0;
-	m_Head = InvalidIndex();
-	m_Tail = InvalidIndex();
 	m_ElementCount = 0;
 }
 template<class T, class I>
-I CUtlLinkedList<T, I>::Alloc( bool multilist )
+int CUtlLinkedList<T, I>::Alloc( bool multilist )
 {
-	I elem;
+	int elem;
 	if ( m_FirstFree == InvalidIndex() )
 	{
 		if ( m_TotalElements == m_Memory.NumAllocated() ) m_Memory.Grow();
@@ -173,7 +174,7 @@ I CUtlLinkedList<T, I>::Alloc( bool multilist )
 	return elem;
 }
 template<class T, class I>
-void CUtlLinkedList<T, I>::Unlink( I elem )
+void CUtlLinkedList<T, I>::Unlink( int elem )
 {
 	if ( IsInList( elem ) )
 	{
@@ -191,7 +192,7 @@ void CUtlLinkedList<T, I>::Unlink( I elem )
 	}
 }
 template<class T, class I>
-void CUtlLinkedList<T, I>::LinkBefore( I before, I elem )
+void CUtlLinkedList<T, I>::LinkBefore( int before, int elem )
 {
 	Unlink( elem );
 	ListElem_t &newElem = InternalElement( elem );
@@ -214,32 +215,32 @@ void CUtlLinkedList<T, I>::LinkBefore( I before, I elem )
 	++m_ElementCount;
 }
 template<class T, class I>
-I CUtlLinkedList<T, I>::InsertBefore( I before, T const &src )
+int CUtlLinkedList<T, I>::InsertBefore( int before, T const &src )
 {
-	I newNode = Alloc( false );
+	int newNode = Alloc( false );
 	LinkBefore( before, newNode );
 	CopyConstruct( &Element( newNode ), src );
 	return newNode;
 }
 template<class T, class I>
-inline I CUtlLinkedList<T, I>::AddToTail( T const &src )
+inline int CUtlLinkedList<T, I>::AddToTail( T const &src )
 {
 	return InsertBefore( InvalidIndex(), src );
 }
 
 
 template<class T, class I>
-I CUtlLinkedList<T, I>::InsertBefore( I before )
+int CUtlLinkedList<T, I>::InsertBefore( int before )
 {
-	I newNode = Alloc( false );
+	int newNode = Alloc( false );
 	LinkBefore( before, newNode );
 	Construct( &Element( newNode ) );
 	return newNode;
 }
 template<class T, class I>
-inline I CUtlLinkedList<T, I>::AddToTail() { return InsertBefore( InvalidIndex() ); }
+inline int CUtlLinkedList<T, I>::AddToTail() { return InsertBefore( InvalidIndex() ); }
 template<class T, class I>
-void CUtlLinkedList<T, I>::Free( I elem )
+void CUtlLinkedList<T, I>::Free( int elem )
 {
 	Destruct( &Element( elem ) );
 	if ( IsInList( elem ) ) Unlink( elem );
@@ -247,6 +248,6 @@ void CUtlLinkedList<T, I>::Free( I elem )
 	m_FirstFree = elem;
 }
 template<class T, class I>
-void CUtlLinkedList<T, I>::Remove( I elem ) { Free( elem ); }
+void CUtlLinkedList<T, I>::Remove( int elem ) { Free( elem ); }
 
 #endif // UTLLINKEDLIST_H

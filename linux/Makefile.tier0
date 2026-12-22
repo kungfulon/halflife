@@ -1,0 +1,12 @@
+# Tier0 runtime and profiling services.
+ifndef MODULE
+include Makefile.recovered
+else
+include $(TOOLS)/tier0/units.mk
+UNITS := $(TIER0_UNITS)
+INCLUDES := tier0 public common external
+DEFS := $(BASE_CFLAGS) -DNDEBUG -DTIER0_DLL_EXPORT $(COMPAT)
+EXCEPTIONS := -fexceptions
+LDFLAGS := -z defs
+LIBS := -lstdc++ -lpthread $(LIBGCC) -lgcc_s -lc
+endif

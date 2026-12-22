@@ -1,0 +1,173 @@
+# Recovered GoldSrc targets for i386 Linux. Keep the supplied SDK makefile intact.
+# make -f Makefile.recovered -j2 [all | gameui | cs_cdll | cs | ...]
+.DEFAULT_GOAL := all
+ifneq ($(abspath $(dir $(firstword $(MAKEFILE_LIST)))),$(CURDIR))
+$(error Run make -C hlsdk/linux -f Makefile.recovered from the workspace root)
+endif
+ifneq ($(shell uname -s),Linux)
+$(error The recovered SDK targets require Linux)
+endif
+CFG ?= release
+ifneq ($(CFG),release)
+ifneq ($(CFG),debug)
+$(error Use CFG=release or CFG=debug)
+endif
+endif
+
+# The SDK ships release/vgui.so. Keep both configurations and their objects
+# outside the SDK and separate from the binary comparison builds.
+override BUILD_DIR := ../../build/linux/$(CFG)
+GAME_DIR ?= ../../game
+override MODULES := gameui cs_cdll csdll engine hw sw launcher filesystem_stdio vgui vgui2 tier0 vstdlib chromehtml
+FILE.gameui := gameui.so
+FILE.cs_cdll := client.so
+FILE.csdll := cs.so
+FILE.engine := engine_i486.so
+FILE.hw := hw.so
+FILE.sw := sw.so
+FILE.launcher := hl_linux
+FILE.filesystem_stdio := filesystem_stdio.so
+FILE.vgui := vgui.so
+FILE.vgui2 := vgui2.so
+FILE.tier0 := libtier0.so
+FILE.vstdlib := libvstdlib.so
+FILE.chromehtml := chromehtml.so
+DEST.gameui := valve/cl_dlls/
+DEST.cs_cdll := cstrike/cl_dlls/
+DEST.csdll := cstrike/dlls/
+ALIASES.cs_cdll := client
+ALIASES.csdll := cs
+ALIASES.engine := engine_i486
+ALIASES.launcher := hl_linux
+ALIASES.filesystem_stdio := stdio filesystem
+ALIASES.tier0 := libtier0
+ALIASES.vstdlib := libvstdlib
+
+# "make -f Makefile.gameui" selects one project, with the same prerequisites
+# and setup as "make -f Makefile.recovered gameui".
+override ENTRY := $(notdir $(firstword $(MAKEFILE_LIST)))
+override SINGLE := $(filter $(MODULES),$(patsubst Makefile.%,%,$(ENTRY)))
+override TARGETS := $(or $(SINGLE),$(MODULES))
+names = $(sort $(1) $(FILE.$(1)) $(ALIASES.$(1)))
+PUBLIC := $(foreach m,$(MODULES),$(call names,$(m)))
+GOALS := $(or $(MAKECMDGOALS),all)
+SELECTED := $(if $(filter all targets install check prepare,$(GOALS)),$(TARGETS)) \
+            $(foreach m,$(MODULES),$(if $(filter $(call names,$(m)),$(GOALS)),$(m)))
+
+ifneq ($(filter check,$(GOALS)),)
+ifneq ($(CFG),release)
+$(error check compares CFG=release with the supplied originals)
+endif
+endif
+
+.PHONY: help clean $(PUBLIC) all targets install check prepare
+help:
+	@echo 'make -f $(ENTRY) [-j2] [CFG=release|debug] [V=1] [target ...]'
+	@echo '  all (default), targets, prepare, check (release only), install, clean'
+	@$(foreach m,$(TARGETS),printf '  %-18s %s\n' '$(m)' '$(DEST.$(m))$(FILE.$(m))';)
+	@echo 'Outputs go to $(BUILD_DIR). V=1 shows full commands and compiler warnings.'
+	@echo 'Use install or CREATE_OUTPUT_DIRS=1 to stage projects in GAME_DIR (default ../../game).'
+
+ifneq ($(filter clean,$(GOALS)),)
+ifneq ($(GOALS),clean)
+$(error Run clean separately from the build)
+endif
+endif
+clean:
+	@set -e; $(foreach m,$(TARGETS),rm -rf -- $(BUILD_DIR)/obj/$(m); rm -f -- $(BUILD_DIR)/$(FILE.$(m));)
+	@rmdir $(BUILD_DIR)/obj $(BUILD_DIR) 2>/dev/null || :
+
+# Resolve host paths before entering Scout. Keep staging separate from
+# the read-only inputs, the SDK (including release/vgui.so) and build trees.
+STAGE := $(filter install,$(GOALS))$(filter 1,$(CREATE_OUTPUT_DIRS))
+ifneq ($(STAGE),)
+export GAME_DIR
+define stage_path
+root=$$(cd ../.. && pwd -P); dest=$$(readlink -m -- "$$GAME_DIR/$(DEST.$@)"); \
+case "$$dest/" in \
+  "$$root"/hlsdk/*|"$$root"/binaries/*|"$$root"/build/*|"$$root"/) \
+    echo 'GAME_DIR would overwrite protected files' >&2; exit 1;; \
+  "$$root"/*) :;; \
+  *) echo 'Choose a GAME_DIR inside the workspace' >&2; exit 1;; \
+esac
+endef
+endif
+
+# Set up the requested toolchains on the host. Inside a prepared Scout SDK
+# the submakes run directly and share GNU make's jobserver.
+USE_DOCKER ?= $(if $(filter 5.4.1,$(shell g++-5 -dumpversion 2>/dev/null)),0,1)
+ifeq ($(USE_DOCKER),1)
+prepare:
+	@cd ../.. && python3 -B tools/steamworks.py
+ifneq ($(filter engine hw sw,$(SELECTED)),)
+	@cd ../.. && python3 -B tools/engine/prepare_gcc451.py
+endif
+ifneq ($(filter hw sw,$(SELECTED)),)
+	@cd ../.. && python3 -B tools/hw/libwebm.py --inputs-only
+endif
+ifneq ($(filter chromehtml,$(SELECTED)),)
+	@cd ../.. && python3 -B tools/chromehtml/toolchain.py
+endif
+
+# File descriptors for the host jobserver cannot cross a container boundary.
+# Forward its job count once. Do not launch a separate container per target.
+.PHONY: scout
+all targets install check $(PUBLIC): scout
+scout: prepare
+	@set -eu; $(if $(STAGE),$(stage_path);) \
+	sh ../../tools/scout/run.sh make -C hlsdk/linux -f $(ENTRY) USE_DOCKER=0 \
+		$(or $(filter -j%,$(MAKEFLAGS)),-j2) $(if $(findstring B,$(firstword -$(MAKEFLAGS))),-B) \
+		$(if $(findstring s,$(firstword -$(MAKEFLAGS))),-s) CFG=$(CFG) $(if $(filter 1,$(V)),V=1) \
+		$(if $(STAGE),"GAME_DIR=/workspace/$${dest#"$$root"/}" CREATE_OUTPUT_DIRS=1) \
+		$(filter-out prepare help,$(GOALS))
+else
+prepare:
+	@echo 'Using the prepared i386 Scout SDK.'
+
+all: targets
+targets: $(TARGETS)
+install: targets
+
+# Match the two comparisons in tools/check_recovered_files.py. Both strip
+# operations write to private files, leaving inputs and build products intact.
+check: targets
+	@set -eu; tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
+	for file in $(foreach m,$(TARGETS),$(FILE.$(m))); do \
+		for mode in --strip-debug --strip-all; do \
+			strip "$$mode" -R .gnu_debuglink -R .note.gnu.build-id -o "$$tmp/orig" "../../binaries/$$file"; \
+			strip "$$mode" -R .gnu_debuglink -R .note.gnu.build-id -o "$$tmp/new" "$(BUILD_DIR)/$$file"; \
+			cmp "$$tmp/orig" "$$tmp/new" || { echo "$$file differs under $$mode" >&2; exit 1; }; \
+		done; \
+		echo "Matched $$file under --strip-debug and --strip-all"; \
+	done
+
+# Build providers once even when several consumers are requested with -j.
+# Vstdlib needs Tier0 in the process even though it has no DT_NEEDED for it.
+gameui vstdlib: tier0
+hw sw: vgui renderer-libs
+chromehtml: tier0 vstdlib cef-lib
+$(foreach m,$(MODULES),$(eval $(filter-out $(m),$(call names,$(m))): $(m)))
+
+# The reference VGUI is replaced here by the library built above.
+.PHONY: renderer-libs cef-lib
+renderer-libs:
+	@cd ../.. && sed '\| binaries/vgui\.so$$|d' tools/hw/dependencies.sha256 | sha256sum --check --quiet -
+cef-lib:
+	@cd ../.. && sha256sum --check --quiet tools/chromehtml/runtime.sha256
+
+# Preserve the compiler's working directory and __FILE__ diagnostics.
+ROOT_PROJECTS := gameui cs_cdll csdll engine hw sw
+$(MODULES):
+	@echo "  $(CFG)  $(FILE.$@)"
+	+@$(MAKE) --no-print-directory $(if $(filter $@,$(ROOT_PROJECTS)),-C ../.. -f hlsdk/linux/recovered.mk,-f recovered.mk) \
+		MODULE=$@ OUTPUT=$(FILE.$@) CFG=$(CFG) all
+ifneq ($(STAGE),)
+	@set -eu; $(stage_path); file='$(FILE.$@)'; \
+		mkdir -p "$$dest"; tmp=$$(mktemp -d "$$dest/.recovered.XXXXXX"); \
+		trap 'rm -rf "$$tmp"' EXIT; \
+		objcopy "$(BUILD_DIR)/$$file" "$$tmp/$$file.dbg"; \
+		objcopy --add-gnu-debuglink="$$tmp/$$file.dbg" "$(BUILD_DIR)/$$file" "$$tmp/$$file"; \
+		mv -fT "$$tmp/$$file.dbg" "$$dest/$$file.dbg"; \
+		mv -fT "$$tmp/$$file" "$$dest/$$file"
+endif
+endif

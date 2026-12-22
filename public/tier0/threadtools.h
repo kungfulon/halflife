@@ -30,6 +30,27 @@ PLATFORM_INTERFACE long int ThreadInterlockedCompareExchange(
 PLATFORM_INTERFACE void *ThreadInterlockedCompareExchangePointer(
     void *volatile *pDest, void *value, void *comperand );
 
+template <class T> class CInterlockedIntT
+{
+public:
+	CInterlockedIntT() : m_value( 0 ) {}
+	CInterlockedIntT( T value ) : m_value( value ) {}
+	operator T() const { return m_value; }
+	bool operator!() const { return !m_value; }
+	bool operator==( T other ) const { return m_value == other; }
+	bool operator!=( T other ) const { return m_value != other; }
+	T operator++() { return ThreadInterlockedIncrement( (volatile long *)&m_value ); }
+	T operator++( int ) { return operator++() - 1; }
+	T operator--() { return ThreadInterlockedDecrement( (volatile long *)&m_value ); }
+	T operator--( int ) { return operator--() + 1; }
+	bool AssignIf( T value, T compare ) { return ThreadInterlockedCompareExchange( (volatile long *)&m_value, value, compare ) == compare; }
+	T operator=( T value ) { ThreadInterlockedExchange( (volatile long *)&m_value, value ); return m_value; }
+
+private:
+	volatile T m_value;
+};
+typedef CInterlockedIntT<int> CInterlockedInt;
+
 class PLATFORM_CLASS CThreadMutex
 {
 	pthread_mutex_t m_Mutex;

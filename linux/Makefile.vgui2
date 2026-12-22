@@ -1,0 +1,12 @@
+# VGUI2 client interfaces and panel services.
+ifndef MODULE
+include Makefile.recovered
+else
+include $(TOOLS)/vgui2/units.mk
+UNITS := $(VGUI2_UNITS)
+INCLUDES := vgui2/src vgui2/vgui_surfacelib public common external external/SDL2 engine
+INCLUDEDIRS := -I$(STEAMWORKS)/public $(INCLUDEDIRS)
+DEFS := $(BASE_CFLAGS) -DNDEBUG -DVGUI2_LIB $(COMPAT)
+LDFLAGS := -z defs
+LIBS := $(CPP_LIB) -lm -lSDL2 -lgcc_s -lc $(LIBGCC)
+endif

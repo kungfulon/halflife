@@ -161,7 +161,13 @@ template <class T, class I> inline I CUtlLinkedList<T, I>::Next( I i ) const
 }
 template <class T, class I> inline bool CUtlLinkedList<T, I>::IsValidIndex( I i ) const
 {
+#ifdef CHROMEHTML_DLL
+	// Evaluate both bounds before the node checks. In this build Scout also
+	// folds the nonnegative test for indices taken from browser handles.
+	return ( ( i >= 0 ) & ( i < m_TotalElements ) ) && ( m_Memory[i].m_Previous != i || m_Memory[i].m_Next == i );
+#else
 	return i < m_TotalElements && i >= 0 && ( m_Memory[i].m_Previous != i || m_Memory[i].m_Next == i );
+#endif
 }
 template <class T, class I> inline bool CUtlLinkedList<T, I>::IsInList( I i ) const
 {

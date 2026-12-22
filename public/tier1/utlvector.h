@@ -73,6 +73,21 @@ protected:
 	void ResetDbgInfo( void );
 };
 
+template <class T, class A> inline T *CUtlVector<T, A>::Base()
+{
+	return m_Memory.Base();
+}
+
+template <class T, class A> inline const T *CUtlVector<T, A>::Base() const
+{
+	return m_Memory.Base();
+}
+
+template <class T, class A> inline void CUtlVector<T, A>::ResetDbgInfo()
+{
+	m_pElements = Base();
+}
+
 template <class T, class A>
 inline CUtlVector<T, A>::CUtlVector( int growSize, int initSize ) : m_Memory( growSize, initSize ), m_Size( 0 )
 {
@@ -109,16 +124,6 @@ template <class T, class A> inline const T &CUtlVector<T, A>::Element( int i ) c
 	return Base()[i];
 }
 
-template <class T, class A> inline T *CUtlVector<T, A>::Base()
-{
-	return m_Memory.Base();
-}
-
-template <class T, class A> inline const T *CUtlVector<T, A>::Base() const
-{
-	return m_Memory.Base();
-}
-
 template <class T, class A> inline int CUtlVector<T, A>::Count() const
 {
 	return m_Size;
@@ -129,14 +134,14 @@ template <class T, class A> inline int CUtlVector<T, A>::Size() const
 	return m_Size;
 }
 
+template <class T, class A> inline int CUtlVector<T, A>::NumAllocated() const
+{
+	return m_Memory.NumAllocated();
+}
+
 template <class T, class A> inline bool CUtlVector<T, A>::IsValidIndex( int i ) const
 {
 	return i >= 0 && i < m_Size;
-}
-
-template <class T, class A> inline void CUtlVector<T, A>::ResetDbgInfo()
-{
-	m_pElements = Base();
 }
 
 template <class T, class A> void CUtlVector<T, A>::GrowVector( int num )
@@ -149,6 +154,29 @@ template <class T, class A> void CUtlVector<T, A>::GrowVector( int num )
 	ResetDbgInfo();
 }
 
+template <class T, class A> inline void CUtlVector<T, A>::SetCount( int count )
+{
+	SetSize( count );
+}
+
+template <class T, class A> void CUtlVector<T, A>::SetSize( int size )
+{
+	RemoveAll();
+	AddMultipleToTail( size );
+}
+
+template <class T, class A> void CUtlVector<T, A>::EnsureCapacity( int num )
+{
+	m_Memory.EnsureCapacity( num );
+	ResetDbgInfo();
+}
+
+template <class T, class A> void CUtlVector<T, A>::EnsureCount( int num )
+{
+	if ( m_Size < num )
+		AddMultipleToTail( num - m_Size );
+}
+
 template <class T, class A> void CUtlVector<T, A>::ShiftElementsRight( int elem, int num )
 {
 	int numToMove = m_Size - elem - num;
@@ -158,12 +186,13 @@ template <class T, class A> void CUtlVector<T, A>::ShiftElementsRight( int elem,
 	}
 }
 
-template <class T, class A> int CUtlVector<T, A>::InsertBefore( int elem )
+template <class T, class A> void CUtlVector<T, A>::ShiftElementsLeft( int elem, int num )
 {
-	GrowVector( 1 );
-	ShiftElementsRight( elem, 1 );
-	Construct( &Element( elem ) );
-	return elem;
+	int numToMove = m_Size - elem - num;
+	if ( numToMove > 0 && num > 0 )
+	{
+		Q_memmove( &Element( elem ), &Element( elem + num ), numToMove * sizeof( T ) );
+	}
 }
 
 template <class T, class A> inline int CUtlVector<T, A>::AddToHead()
@@ -181,6 +210,19 @@ template <class T, class A> inline int CUtlVector<T, A>::AddToTail()
 	return InsertBefore( m_Size );
 }
 
+template <class T, class A> inline int CUtlVector<T, A>::AddToTail( const T &src )
+{
+	return InsertBefore( m_Size, src );
+}
+
+template <class T, class A> int CUtlVector<T, A>::InsertBefore( int elem )
+{
+	GrowVector( 1 );
+	ShiftElementsRight( elem, 1 );
+	Construct( &Element( elem ) );
+	return elem;
+}
+
 template <class T, class A> int CUtlVector<T, A>::InsertBefore( int elem, const T &src )
 {
 	GrowVector( 1 );
@@ -189,30 +231,16 @@ template <class T, class A> int CUtlVector<T, A>::InsertBefore( int elem, const 
 	return elem;
 }
 
-template <class T, class A> inline int CUtlVector<T, A>::AddToTail( const T &src )
-{
-	return InsertBefore( m_Size, src );
-}
-
-template <class T, class A> void CUtlVector<T, A>::RemoveAll()
-{
-	for ( int i = m_Size; --i >= 0; )
-	{
-		Destruct( &Element( i ) );
-	}
-	m_Size = 0;
-}
-
-template <class T, class A> void CUtlVector<T, A>::Purge()
-{
-	RemoveAll();
-	m_Memory.Purge();
-	ResetDbgInfo();
-}
-
 template <class T, class A> inline int CUtlVector<T, A>::AddMultipleToTail( int num, const T *pToCopy )
 {
 	return InsertMultipleBefore( m_Size, num, pToCopy );
+}
+
+template <class T, class A> void CUtlVector<T, A>::CopyArray( const T *pArray, int size )
+{
+	SetSize( size );
+	for ( int i = 0; i < size; ++i )
+		Element( i ) = pArray[i];
 }
 
 template <class T, class A> inline int CUtlVector<T, A>::InsertMultipleBefore( int elem, int num, const T *pToInsert )
@@ -223,33 +251,14 @@ template <class T, class A> inline int CUtlVector<T, A>::InsertMultipleBefore( i
 	}
 	GrowVector( num );
 	ShiftElementsRight( elem, num );
+	for ( int i = 0; i < num; i++ )
+		Construct( &Element( elem + i ) );
 	if ( pToInsert )
 	{
-		for ( int i = 0; i < num; ++i )
-			CopyConstruct( &Element( elem + i ), pToInsert[i] );
-	}
-	else
-	{
-		for ( int i = 0; i < num; ++i )
-			Construct( &Element( elem + i ) );
+		for ( int i = 0; i < num; i++ )
+			Element( elem + i ) = pToInsert[i];
 	}
 	return elem;
-}
-
-template <class T, class A> void CUtlVector<T, A>::ShiftElementsLeft( int elem, int num )
-{
-	int numToMove = m_Size - elem - num;
-	if ( numToMove > 0 && num > 0 )
-	{
-		Q_memmove( &Element( elem ), &Element( elem + num ), numToMove * sizeof( T ) );
-	}
-}
-
-template <class T, class A> void CUtlVector<T, A>::Remove( int elem )
-{
-	Destruct( &Element( elem ) );
-	ShiftElementsLeft( elem, 1 );
-	m_Size--;
 }
 
 template <class T, class A> int CUtlVector<T, A>::Find( const T &src ) const
@@ -264,6 +273,11 @@ template <class T, class A> int CUtlVector<T, A>::Find( const T &src ) const
 	return -1;
 }
 
+template <class T, class A> bool CUtlVector<T, A>::HasElement( const T &src )
+{
+	return Find( src ) >= 0;
+}
+
 template <class T, class A> void CUtlVector<T, A>::FindAndRemove( const T &src )
 {
 	int elem = Find( src );
@@ -273,23 +287,11 @@ template <class T, class A> void CUtlVector<T, A>::FindAndRemove( const T &src )
 	}
 }
 
-template <class T, class A> void CUtlVector<T, A>::SetSize( int size )
+template <class T, class A> void CUtlVector<T, A>::Remove( int elem )
 {
-	RemoveAll();
-	AddMultipleToTail( size );
-}
-
-template <class T, class A> void CUtlVector<T, A>::CopyArray( const T *pArray, int size )
-{
-	SetSize( size );
-	for ( int i = 0; i < size; ++i )
-		Element( i ) = pArray[i];
-}
-
-template <class T, class A> void CUtlVector<T, A>::EnsureCapacity( int num )
-{
-	m_Memory.EnsureCapacity( num );
-	ResetDbgInfo();
+	Destruct( &Element( elem ) );
+	ShiftElementsLeft( elem, 1 );
+	m_Size--;
 }
 
 template <class T, class A> void CUtlVector<T, A>::FastRemove( int elem )
@@ -310,19 +312,22 @@ template <class T, class A> void CUtlVector<T, A>::RemoveMultiple( int elem, int
 	m_Size -= num;
 }
 
-template <class T, class A> bool CUtlVector<T, A>::HasElement( const T &src )
+template <class T, class A> void CUtlVector<T, A>::RemoveAll()
 {
-	return Find( src ) >= 0;
+	for ( int i = m_Size; --i >= 0; )
+	{
+		Destruct( &Element( i ) );
+	}
+	m_Size = 0;
 }
 
-template <class T, class A> inline int CUtlVector<T, A>::NumAllocated() const
+template <class T, class A> inline void CUtlVector<T, A>::Purge()
 {
-	return m_Memory.NumAllocated();
+	RemoveAll();
+	m_Memory.Purge();
+	ResetDbgInfo();
 }
-template <class T, class A> inline void CUtlVector<T, A>::SetCount( int count )
-{
-	SetSize( count );
-}
+
 template <class T, class A> void CUtlVector<T, A>::PurgeAndDeleteElements()
 {
 	for ( int i = 0; i < m_Size; ++i )

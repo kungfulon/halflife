@@ -1,0 +1,9 @@
+# Linux launcher. Preserve the original as-needed library scans.
+ifndef MODULE
+include Makefile.recovered
+else
+UNITS := launcher/launcher.cpp public/interface.cpp public/registry.cpp common/commandline.cpp
+INCLUDEDIRS := -I$(STEAMWORKS)/public -I../common -I../public
+DEFS := $(BASE_CFLAGS) -DLAUNCHER -DNDEBUG -Dstricmp=strcasecmp -Dstrnicmp=strncasecmp
+LINK = $(CPLUS) -m32 -Wl,--as-needed $(CPP_LIB) $(OBJECTS) -Wl,--no-as-needed $(CPP_LIB) -Wl,--as-needed
+endif

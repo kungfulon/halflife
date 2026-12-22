@@ -1,0 +1,14 @@
+# Original VGUI controls and Linux platform code.
+ifndef MODULE
+include Makefile.recovered
+else
+include $(TOOLS)/vgui/units.mk
+UNITS := $(VGUI_UNITS)
+INCLUDES := utils/vgui/include utils/vgui/lib-src/vgui utils/vgui/lib-src/linux public common
+DEFS := $(BASE_CFLAGS) -DNDEBUG -DVGUI_LIB $(COMPAT)
+VERSION_SCRIPT := $(TOOLS)/vgui/libstdc++.map
+include $(LINUX_DIR)runtime.mk
+LINK_DEPS := $(CXX_INTERFACE)
+LINK = $(CLINK) $(SHLIBLDFLAGS) $(START) --no-as-needed $(CXX_INTERFACE) $(OBJECTS) \
+	-lgcc_s -lc $(LIBGCC) $(END)
+endif

@@ -1,0 +1,10 @@
+# OpenGL client engine.
+ifndef MODULE
+include Makefile.recovered
+else
+include $(TOOLS)/hw/units.mk
+ENGINE_SOURCES := $(HW_UNITS)
+ENGINE_DEFS := -DHW_ENGINE -DGLQUAKE
+GL_LIB := -lGL
+include $(LINUX_DIR)renderer.mk
+endif

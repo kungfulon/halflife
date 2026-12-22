@@ -8,7 +8,42 @@
 #include "tier0/platform.h"
 #include <stdarg.h>
 typedef short int16;
-class CUtlCharConversion;
+class CUtlCharConversion
+{
+public:
+	struct ConversionArray_t
+	{
+		char m_nActualChar;
+		char *m_pReplacementString;
+	};
+
+	CUtlCharConversion( char nEscapeChar, const char *pDelimiter, int nCount, ConversionArray_t *pArray );
+	char GetEscapeChar() const;
+	const char *GetDelimiter() const;
+	int GetDelimiterLength() const;
+	const char *GetConversionString( char c ) const;
+	int GetConversionLength( char c ) const;
+	int MaxConversionLength() const;
+	virtual char FindConversion( const char *pString, int *pLength );
+
+private:
+	struct ConversionInfo_t
+	{
+		int m_nLength;
+		char *m_pReplacementString;
+	};
+	char m_nEscapeChar;
+	const char *m_pDelimiter;
+	int m_nDelimiterLength;
+	int m_nCount;
+	int m_nMaxConversionLength;
+	char m_pList[255];
+	ConversionInfo_t m_pReplacements[255];
+};
+
+CUtlCharConversion *GetCStringCharConversion();
+CUtlCharConversion *GetNoEscCharConversion();
+
 // This tier1 layout is only declared in libvstdlib. Its separate legacy
 // UtlBuffer.cpp object uses the older public/UtlBuffer.h interface.
 class CUtlBuffer
@@ -19,6 +54,14 @@ public:
 		SEEK_HEAD,
 		SEEK_CURRENT,
 		SEEK_TAIL
+	};
+	enum BufferFlags_t
+	{
+		TEXT_BUFFER = 1,
+		EXTERNAL_GROWABLE = 2,
+		CONTAINS_CRLF = 4,
+		READ_ONLY = 8,
+		AUTO_TABS_DISABLED = 16
 	};
 	typedef bool ( CUtlBuffer::*UtlBufferOverflowFunc_t )( int );
 
@@ -42,8 +85,8 @@ protected:
 	UtlBufferOverflowFunc_t m_PutOverflowFunc;
 
 public:
-	CUtlBuffer( int, int, int );
-	CUtlBuffer( const void *, int, int );
+	CUtlBuffer( int growSize = 0, int initSize = 0, int nFlags = 0 );
+	CUtlBuffer( const void *, int, int = 0 );
 	unsigned char GetFlags( void ) const;
 	void SetBufferType( bool, bool );
 	void EnsureCapacity( int );
@@ -92,8 +135,8 @@ public:
 	void PutDelimitedChar( CUtlCharConversion *, char );
 	void Printf( const char *, ... );
 	void VaPrintf( const char *, va_list );
-	void *PeekPut( int );
-	const void *PeekGet( int ) const;
+	void *PeekPut( int = 0 );
+	const void *PeekGet( int = 0 ) const;
 	const void *PeekGet( int, int );
 	int TellMaxPut( void ) const;
 	int GetBytesRemaining( void ) const;
@@ -129,10 +172,172 @@ protected:
 	bool PutOverflow( int );
 	bool GetOverflow( int );
 	bool PeekStringMatch( int, const char *, int );
-	int PeekWhiteSpace( int );
+	int PeekWhiteSpace( int = 0 );
 	bool CheckPeekGet( int, int );
 	bool CheckArbitraryPeekGet( int, int & );
 };
+
+inline int CUtlBuffer::TellGet() const { return m_Get; }
+
+inline int CUtlBuffer::GetBytesRemaining() const { return m_nMaxPut - m_Get; }
+
+inline const void *CUtlBuffer::PeekGet( int offset ) const { return &m_Memory[m_Get + offset]; }
+
+inline char CUtlBuffer::GetChar()
+{
+	char c;
+	if ( !IsText() )
+	{
+		if ( CheckGet( sizeof( char ) ) )
+		{
+			c = *(const char *)PeekGet();
+			m_Get += sizeof( char );
+		}
+		else
+		{
+			c = 0;
+		}
+	}
+	else
+	{
+		c = 0;
+		Scanf( "%c", &c );
+	}
+	return c;
+}
+
+inline unsigned int CUtlBuffer::GetUnsignedInt()
+{
+	unsigned int u;
+	if ( !IsText() )
+	{
+		if ( CheckGet( sizeof( unsigned int ) ) )
+		{
+			u = *(const unsigned int *)PeekGet();
+			m_Get += sizeof( unsigned int );
+		}
+		else
+		{
+			u = 0;
+		}
+	}
+	else
+	{
+		u = 0;
+		Scanf( "%u", &u );
+	}
+	return u;
+}
+
+inline int CUtlBuffer::TellPut() const { return m_Put; }
+
+inline int CUtlBuffer::TellMaxPut() const { return m_nMaxPut; }
+
+inline void *CUtlBuffer::PeekPut( int offset ) { return m_Memory.Base() + m_Put + offset; }
+
+inline void CUtlBuffer::PutLittleEndianData( int nSize, void *pData )
+{
+	unsigned char *pOut = (unsigned char *)PeekPut();
+	unsigned char *pIn = (unsigned char *)pData;
+	for ( int i = 0; i < nSize; ++i )
+		pOut[i] = pIn[nSize - 1 - i];
+	m_Put += nSize;
+	AddNullTermination();
+}
+
+inline bool CUtlBuffer::WasLastCharacterCR()
+{
+	if ( !IsText() || !m_Put )
+		return false;
+	return m_Memory[m_Put - 1] == '\n';
+}
+
+inline void CUtlBuffer::PutTabs()
+{
+	int nTabCount = ( m_Flags & AUTO_TABS_DISABLED ) ? 0 : m_nTab;
+	for ( int i = nTabCount; --i >= 0; )
+	{
+		if ( CheckPut( 1 ) )
+		{
+			m_Memory[m_Put] = '\t';
+			m_Put += sizeof( char );
+			AddNullTermination();
+		}
+	}
+}
+
+inline void CUtlBuffer::PutChar( char c )
+{
+	if ( WasLastCharacterCR() )
+		PutTabs();
+	if ( CheckPut( 1 ) )
+	{
+		m_Memory[m_Put] = c;
+		m_Put += sizeof( char );
+		AddNullTermination();
+	}
+}
+
+inline void CUtlBuffer::PutUnsignedInt( unsigned int u )
+{
+	if ( !IsText() )
+	{
+		if ( CheckPut( sizeof( unsigned int ) ) )
+		{
+			if ( !m_bLittleEndian )
+			{
+				*(unsigned int *)PeekPut() = u;
+				m_Put += sizeof( unsigned int );
+				AddNullTermination();
+			}
+			else
+			{
+				unsigned int data = u;
+				PutLittleEndianData( sizeof( unsigned int ), &data );
+			}
+		}
+	}
+	else
+	{
+		Printf( "%u", u );
+	}
+}
+
+inline bool CUtlBuffer::IsText() const { return ( m_Flags & TEXT_BUFFER ) != 0; }
+
+inline bool CUtlBuffer::IsGrowable() const { return ( m_Flags & EXTERNAL_GROWABLE ); }
+
+inline bool CUtlBuffer::IsValid() const { return !m_Error; }
+
+inline bool CUtlBuffer::ContainsCRLF() const { return IsText() && ( m_Flags & CONTAINS_CRLF ); }
+
+inline bool CUtlBuffer::IsReadOnly() const { return ( m_Flags & READ_ONLY ) != 0; }
+
+inline void *CUtlBuffer::Base() { return m_Memory.Base(); }
+
+inline const void *CUtlBuffer::Base() const { return m_Memory.Base(); }
+
+inline int CUtlBuffer::Size() const { return m_Memory.NumAllocated(); }
+
+inline unsigned char CUtlBuffer::GetFlags() const { return m_Flags; }
+
+inline void CUtlBuffer::Clear()
+{
+	m_Get = 0;
+	m_Put = 0;
+	m_Error = 0;
+	m_nMaxPut = -1;
+	AddNullTermination();
+}
+
+inline void CUtlBuffer::Purge()
+{
+	m_Get = 0;
+	m_Put = 0;
+	m_nMaxPut = 0;
+	m_Error = 0;
+	m_Memory.Purge();
+}
 
 // Keep the i386 callback representation and buffer layout visible in the
 // ABI checks even when a translation unit only includes this declaration.

@@ -1,0 +1,23 @@
+# Counter-Strike client DLL.
+ifndef MODULE
+include Makefile.recovered
+else
+include $(TOOLS)/client/units.mk
+include $(LINUX_DIR)cstrike.mk
+UNITS := $(CLIENT_UNITS)
+INCLUDES := cstrike/cl_dll cstrike/pm_shared cstrike/dlls public common game_shared cl_dll engine pm_shared
+INCLUDEDIRS := -I$(STEAMWORKS)/public $(INCLUDEDIRS)
+DEFS := -D_LINUX
+CLIENT_DEFS := -Ihlsdk/dlls -Ihlsdk/external/SDL2 -Ihlsdk/utils/vgui/include \
+	-DLINUX -DPOSIX -D_POSIX -DHL1 -DCLIENT_DLL -DCLIENT_WEAPONS -DNDEBUG \
+	$(COMPAT) -D_vsnprintf=vsnprintf
+
+$(OUT)/cstrike/%.o $(OUT)/game_shared/voice_%.o: DEFS += $(CLIENT_DEFS)
+$(OUT)/game_shared/shared_util.o: DEFS += -DLINUX -DCLIENT_DLL -Dvgui=vgui2
+$(OUT)/game_shared/voice_status_hud.o: DEFS += -Dvgui=vgui2 -DCSTRIKE -D_snwprintf=swprintf
+$(OUT)/vgui2/controls/BitmapImagePanel.o: DEFS += -DCLIENT_DLL
+$(OUT)/cstrike/pm_shared/pm_math.o: DEFS += -DDISABLE_VEC_ORIGIN
+
+LINK_DEPS := $(STEAM_API)
+LIBS := $(CPP_LIB) $(STEAM_API) -lSDL2 -lgcc_s -lc $(LIBGCC)
+endif

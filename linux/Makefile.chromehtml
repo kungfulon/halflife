@@ -1,0 +1,28 @@
+# ChromeHTML controller, CEF 1 wrappers and embedded Protobuf runtime.
+ifndef MODULE
+include Makefile.recovered
+else
+include $(TOOLS)/chromehtml/units.mk
+include $(TOOLS)/chromehtml/cef.mk
+include $(TOOLS)/chromehtml/protobuf.mk
+UNITS := $(CHROMEHTML_UNITS)
+EXTRA_OBJECTS := $(PB_OBJECTS) $(CEF_OBJECTS)
+INCLUDES := vgui2/chromehtml public/html external/cef tier1 public common external
+INCLUDEDIRS := -I$(STEAMWORKS)/public $(INCLUDEDIRS)
+DEFS := $(BASE_CFLAGS) -DNDEBUG -DCHROMEHTML_DLL -D_FORTIFY_SOURCE=2 $(COMPAT)
+
+# Keep the original inlining boundary in the optimized browser.
+ifeq ($(CFG),release)
+BROWSE := _ZN14CClientHandler14OnBeforeBrowseE9CefRefPtrI10CefBrowserES0_I8CefFrameES0_I10CefRequestE21cef_handler_navtype_tbb
+$(OUT)/vgui2/chromehtml/html_chrome.o: CFLAGS += --param inline-unit-growth=0 \
+	--param large-unit-insns=27836 -fdisable-tree-esra=$(BROWSE)
+endif
+
+# Scout's 32-bit BFD name hashes affect the order of long template names.
+BINUTILS := $(TOOLS)/sysroot/chromehtml-binutils/usr
+CLINK := env LD_LIBRARY_PATH=$(BINUTILS)/lib $(BINUTILS)/bin/ld.bfd
+LINK_DEPS := $(BINUTILS)/../build.json $(BUILD_DIR)/libtier0.so $(BUILD_DIR)/libvstdlib.so ../../binaries/libcef.so
+LINK = $(CLINK) $(SHLIBLDFLAGS) $(START) $(OBJECTS) $(CPP_LIB) \
+	-L$(BUILD_DIR) -L../../binaries -lcef -ltier0 -lvstdlib $(EXTRA_OBJECTS) \
+	-lgcc -lgcc_s -lc $(CRT_DIR)/libc_nonshared.a -lgcc -lgcc_s $(GCC_DIR)/crtendS.o $(CRT_DIR)/crtn.o
+endif

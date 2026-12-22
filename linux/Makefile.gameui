@@ -1,0 +1,66 @@
+# GameUI and embedded VGUI2 controls.
+ifndef MODULE
+include Makefile.recovered
+else
+# Share the inventory and includes with the verified GameUI build.
+UNITS := $(patsubst hlsdk/%,%,$(shell sed -n 's/^SOURCES := //p' Makefile))
+INCLUDEDIRS := $(shell sed -n 's/^CPPFLAGS := //p' Makefile)
+DEFS := -D_LINUX
+$(OBJECTS): Makefile
+$(OUT)/game_shared/bot/bot_profile.o: DEFS += -DGAMEUI_EXPORTS
+$(OUT)/game_shared/bot/bot_profile.o $(OUT)/GameUI/CareerDefinitions.o \
+$(OUT)/GameUI/CareerGame.o $(OUT)/GameUI/CareerBotFrame.o: DEFS += -DLINUX -Dstricmp=strcasecmp
+$(OUT)/game_shared/shared_util.o: DEFS += -DLINUX
+
+LINK_DEPS := $(BUILD_DIR)/libtier0.so $(STEAM_API)
+BITMAP := $(OUT)/vgui2/controls/BitmapImagePanel
+ifeq ($(CFG),release)
+# These checks and literal ordering steps apply only to Scout release
+# objects. Keep the original compiler output next to each ordered input.
+SCOUT := tools/scout
+define order
+$(OUT)/$(1).ordered.o: $(OUT)/$(or $(3),$(1)).o $(SCOUT)/order_$(firstword $(2)).py \
+	$(SCOUT)/order_panel_literals.py $(SCOUT)/order_permutation_literals.py
+	python3 $(SCOUT)/order_$(firstword $(2)).py $(word 2,$(2)) $$< $$@ $$(@:.o=.json)
+endef
+define ordered
+ORDERED += $(OUT)/$(1).o
+$(call order,$(1),$(2),$(3))
+endef
+$(eval $(call ordered,GameUI/PanelListPanel,panel_literals))
+$(eval $(call ordered,GameUI/OptionsSubAdvanced,options_literals))
+$(eval $(call order,GameUI/Taskbar.first,taskbar_literals,GameUI/Taskbar))
+$(eval $(call ordered,GameUI/Taskbar,numeric_constants taskbar,GameUI/Taskbar.first.ordered))
+$(eval $(call ordered,GameUI/OptionsSubMultiplayer,numeric_constants multiplayer))
+$(eval $(call ordered,GameUI/CDKeyEntryDialog,cdkey_literals))
+$(eval $(call ordered,GameUI/CreateMultiplayerGameServerPage,serverpage_literals))
+$(eval $(call ordered,GameUI/GameConsoleDialog,console_literals))
+$(eval $(call ordered,GameUI/OptionsSubKeyboard,keyboard_literals))
+$(eval $(call ordered,GameUI/MultiplayerAdvancedDialog,multiplayer_advanced_literals))
+$(eval $(call ordered,GameUI/MusicManager,batch_literals music))
+$(eval $(call ordered,vgui2/controls/HTML,html_title_literals))
+$(eval $(call ordered,vgui2/controls/CheckButton,batch_literals checkbutton))
+$(eval $(call order,vgui2/controls/TestScriptController.first,batch_literals testscript,vgui2/controls/TestScriptController))
+$(eval $(call ordered,vgui2/controls/TestScriptController,permutation_literals testscript_aligned,vgui2/controls/TestScriptController.first.ordered))
+$(eval $(call ordered,vgui2/controls/TextEntry,permutation_literals textentry))
+$(eval $(call ordered,vgui2/controls/BuildModeDialog,permutation_literals buildmode))
+$(eval $(call ordered,vgui2/controls/ListPanel,permutation_literals listpanel))
+$(eval $(call ordered,vgui2/controls/Panel,permutation_literals panelcontrols))
+$(eval $(call ordered,vgui2/controls/BitmapImagePanel,bitmap_sections))
+LINK_OBJECTS := $(foreach o,$(OBJECTS),$(if $(filter $(o),$(ORDERED)),$(o:.o=.ordered.o),$(o)))
+
+# Adapt just the object directory in the checked section-placement script.
+LAYOUT := $(OUT)/bss-order.ld
+$(LAYOUT): $(SCOUT)/bss-order.ld $(SCOUT)/check_bss_order.py Makefile $(LINUX_DIR)Makefile.gameui
+	@mkdir -p $(@D)
+	python3 $(SCOUT)/check_bss_order.py
+	sed 's|build/scout/|$(OUT)/|g' $< > $@
+LINK_DEPS += $(LAYOUT)
+SCRIPT := -T $(LAYOUT)
+endif
+
+# Load the C++ and POSIX libraries immediately before the first VGUI object.
+LINK_INPUTS := $(subst $(BITMAP).,$(CPP_LIB) $(BITMAP).,$(LINK_OBJECTS))
+LINK = $(CLINK) $(SHLIBLDFLAGS) -z defs $(START) -L$(BUILD_DIR) --no-as-needed \
+	$(LINK_INPUTS) $(STEAM_API) -lm -ltier0 -lSDL2 -lgcc_s -lc $(LIBGCC) $(END) $(SCRIPT)
+endif

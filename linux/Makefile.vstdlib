@@ -1,0 +1,12 @@
+# Vstdlib and its embedded Tier1 support.
+ifndef MODULE
+include Makefile.recovered
+else
+include $(TOOLS)/vstdlib/units.mk
+UNITS := $(VSTDLIB_UNITS)
+INCLUDES := vstdlib tier1 public common external
+INCLUDEDIRS := -I$(STEAMWORKS)/public $(INCLUDEDIRS)
+DEFS := $(BASE_CFLAGS) -DNDEBUG -DVSTDLIB_DLL_EXPORT $(COMPAT)
+LINK = $(CLINK) $(SHLIBLDFLAGS) $(START) --as-needed $(CPP_LIB) --no-as-needed \
+	$(OBJECTS) $(CPP_LIB) -lgcc_s -lc $(END)
+endif

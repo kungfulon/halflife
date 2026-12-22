@@ -135,4 +135,42 @@ inline const CCycleCount &CFastTimer::GetDuration() const
 	return m_Duration;
 }
 
+inline int64 CCycleCount::GetLongCycles() const
+{
+	return m_Int64;
+}
+
+class CLimitTimer
+{
+public:
+	CLimitTimer() {}
+	CLimitTimer( uint64 cMicroSec ) { SetLimit( cMicroSec ); }
+	void SetLimit( uint64 cMicroSec )
+	{
+		int64 dlCycles = cMicroSec * g_dwClockSpeed / 1000000;
+		CCycleCount cycleCount;
+		cycleCount.Sample();
+		m_lCycleLimit = cycleCount.GetLongCycles() + dlCycles;
+	}
+	bool BLimitReached()
+	{
+		CCycleCount cycleCount;
+		cycleCount.Sample();
+		return cycleCount.GetLongCycles() >= m_lCycleLimit;
+	}
+	int CMicroSecOverage();
+	uint64 CMicroSecLeft()
+	{
+		CCycleCount cycleCount;
+		cycleCount.Sample();
+		int64 lcCycles = cycleCount.GetLongCycles();
+		if ( lcCycles >= m_lCycleLimit )
+			return 0;
+		return ( m_lCycleLimit - lcCycles ) * 1000000 / g_dwClockSpeed;
+	}
+
+private:
+	int64 m_lCycleLimit;
+};
+
 #endif // TIER0_FASTTIMER_H

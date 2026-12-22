@@ -26,6 +26,11 @@ inline int Q_strlen( const char *str )
 	return strlen( str );
 }
 
+inline int Q_strcmp( const char *s1, const char *s2 )
+{
+	return strcmp( s1, s2 );
+}
+
 inline int Q_stricmp( const char *s1, const char *s2 )
 {
 	return strcasecmp( s1, s2 );
