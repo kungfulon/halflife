@@ -1,0 +1,249 @@
+#ifndef WEAPONTYPE_H
+#define WEAPONTYPE_H
+
+#include <stddef.h>
+
+enum WeaponIdType
+{
+	WEAPON_NONE = 0,
+	WEAPON_P228 = 1,
+	WEAPON_GLOCK = 2,
+	WEAPON_SCOUT = 3,
+	WEAPON_HEGRENADE = 4,
+	WEAPON_XM1014 = 5,
+	WEAPON_C4 = 6,
+	WEAPON_MAC10 = 7,
+	WEAPON_AUG = 8,
+	WEAPON_SMOKEGRENADE = 9,
+	WEAPON_ELITE = 10,
+	WEAPON_FIVESEVEN = 11,
+	WEAPON_UMP45 = 12,
+	WEAPON_SG550 = 13,
+	WEAPON_GALIL = 14,
+	WEAPON_FAMAS = 15,
+	WEAPON_USP = 16,
+	WEAPON_GLOCK18 = 17,
+	WEAPON_AWP = 18,
+	WEAPON_MP5N = 19,
+	WEAPON_M249 = 20,
+	WEAPON_M3 = 21,
+	WEAPON_M4A1 = 22,
+	WEAPON_TMP = 23,
+	WEAPON_G3SG1 = 24,
+	WEAPON_FLASHBANG = 25,
+	WEAPON_DEAGLE = 26,
+	WEAPON_SG552 = 27,
+	WEAPON_AK47 = 28,
+	WEAPON_KNIFE = 29,
+	WEAPON_P90 = 30,
+	WEAPON_SHIELDGUN = 99,
+};
+
+enum AmmoCostType
+{
+	AMMO_338MAG_PRICE = 125,
+	AMMO_357SIG_PRICE = 50,
+	AMMO_45ACP_PRICE = 25,
+	AMMO_50AE_PRICE = 40,
+	AMMO_556MM_PRICE = 60,
+	AMMO_57MM_PRICE = 50,
+	AMMO_762MM_PRICE = 80,
+	AMMO_9MM_PRICE = 20,
+	AMMO_BUCKSHOT_PRICE = 65,
+};
+
+enum WeaponCostType
+{
+	AK47_PRICE = 2500,
+	AWP_PRICE = 4750,
+	DEAGLE_PRICE = 650,
+	G3SG1_PRICE = 5000,
+	SG550_PRICE = 4200,
+	GLOCK18_PRICE = 400,
+	M249_PRICE = 5750,
+	M3_PRICE = 1700,
+	M4A1_PRICE = 3100,
+	AUG_PRICE = 3500,
+	MP5NAVY_PRICE = 1500,
+	P228_PRICE = 600,
+	P90_PRICE = 2350,
+	UMP45_PRICE = 1700,
+	MAC10_PRICE = 1400,
+	SCOUT_PRICE = 2750,
+	SG552_PRICE = 3500,
+	TMP_PRICE = 1250,
+	USP_PRICE = 500,
+	ELITE_PRICE = 800,
+	FIVESEVEN_PRICE = 750,
+	XM1014_PRICE = 3000,
+	GALIL_PRICE = 2000,
+	FAMAS_PRICE = 2250,
+	SHIELDGUN_PRICE = 2200,
+};
+
+enum ItemCostType
+{
+	ASSAULTSUIT_PRICE = 1000,
+	FLASHBANG_PRICE = 200,
+	HEGRENADE_PRICE = 300,
+	SMOKEGRENADE_PRICE = 300,
+	KEVLAR_PRICE = 650,
+	HELMET_PRICE = 350,
+	NVG_PRICE = 1250,
+	DEFUSEKIT_PRICE = 200,
+};
+
+enum ClipSizeType
+{
+	P228_MAX_CLIP = 13,
+	GLOCK18_MAX_CLIP = 20,
+	SCOUT_MAX_CLIP = 10,
+	XM1014_MAX_CLIP = 7,
+	MAC10_MAX_CLIP = 30,
+	AUG_MAX_CLIP = 30,
+	ELITE_MAX_CLIP = 30,
+	FIVESEVEN_MAX_CLIP = 20,
+	UMP45_MAX_CLIP = 25,
+	SG550_MAX_CLIP = 30,
+	GALIL_MAX_CLIP = 35,
+	FAMAS_MAX_CLIP = 25,
+	USP_MAX_CLIP = 12,
+	AWP_MAX_CLIP = 10,
+	MP5N_MAX_CLIP = 30,
+	M249_MAX_CLIP = 100,
+	M3_MAX_CLIP = 8,
+	M4A1_MAX_CLIP = 30,
+	TMP_MAX_CLIP = 30,
+	G3SG1_MAX_CLIP = 20,
+	DEAGLE_MAX_CLIP = 7,
+	SG552_MAX_CLIP = 30,
+	AK47_MAX_CLIP = 30,
+	P90_MAX_CLIP = 50,
+};
+
+enum MaxAmmoType
+{
+	MAX_AMMO_BUCKSHOT = 32,
+	MAX_AMMO_9MM = 120,
+	MAX_AMMO_556NATO = 90,
+	MAX_AMMO_556NATOBOX = 200,
+	MAX_AMMO_762NATO = 90,
+	MAX_AMMO_45ACP = 100,
+	MAX_AMMO_50AE = 35,
+	MAX_AMMO_338MAGNUM = 30,
+	MAX_AMMO_57MM = 100,
+	MAX_AMMO_357SIG = 52,
+};
+
+enum AmmoType
+{
+	AMMO_BUCKSHOT = 0,
+	AMMO_9MM = 1,
+	AMMO_556NATO = 2,
+	AMMO_556NATOBOX = 3,
+	AMMO_762NATO = 4,
+	AMMO_45ACP = 5,
+	AMMO_50AE = 6,
+	AMMO_338MAGNUM = 7,
+	AMMO_57MM = 8,
+	AMMO_357SIG = 9,
+	AMMO_MAX_TYPES = 10,
+};
+
+struct WeaponInfoStruct
+{
+	int id;
+	int cost;
+	int clipCost;
+	int buyClipSize;
+	int gunClipSize;
+	int maxRounds;
+	int ammoType;
+	const char * entityName;
+};
+
+enum WeaponClassType
+{
+	WEAPONCLASS_NONE = 0,
+	WEAPONCLASS_KNIFE = 1,
+	WEAPONCLASS_PISTOL = 2,
+	WEAPONCLASS_GRENADE = 3,
+	WEAPONCLASS_SUBMACHINEGUN = 4,
+	WEAPONCLASS_SHOTGUN = 5,
+	WEAPONCLASS_MACHINEGUN = 6,
+	WEAPONCLASS_RIFLE = 7,
+	WEAPONCLASS_SNIPERRIFLE = 8,
+	WEAPONCLASS_MAX = 9,
+};
+
+enum AutoBuyClassType
+{
+	AUTOBUYCLASS_PRIMARY = 1,
+	AUTOBUYCLASS_SECONDARY = 2,
+	AUTOBUYCLASS_AMMO = 4,
+	AUTOBUYCLASS_ARMOR = 8,
+	AUTOBUYCLASS_DEFUSER = 16,
+	AUTOBUYCLASS_PISTOL = 32,
+	AUTOBUYCLASS_SMG = 64,
+	AUTOBUYCLASS_RIFLE = 128,
+	AUTOBUYCLASS_SNIPERRIFLE = 256,
+	AUTOBUYCLASS_SHOTGUN = 512,
+	AUTOBUYCLASS_MACHINEGUN = 1024,
+	AUTOBUYCLASS_GRENADE = 2048,
+	AUTOBUYCLASS_NIGHTVISION = 4096,
+	AUTOBUYCLASS_SHIELD = 8192,
+};
+
+struct AutoBuyInfoStruct
+{
+	AutoBuyClassType m_class;
+	char * m_command;
+	char * m_classname;
+};
+
+struct WeaponAliasInfo
+{
+	const char * alias;
+	WeaponIdType id;
+};
+
+struct WeaponBuyAliasInfo
+{
+	const char * alias;
+	WeaponIdType id;
+	const char * failName;
+};
+
+struct WeaponClassAliasInfo
+{
+	const char * alias;
+	WeaponClassType id;
+};
+
+enum AmmoBuyAmount
+{
+	AMMO_338MAG_BUY = 10,
+	AMMO_357SIG_BUY = 13,
+	AMMO_45ACP_BUY = 12,
+	AMMO_50AE_BUY = 7,
+	AMMO_556NATO_BUY = 30,
+	AMMO_556NATOBOX_BUY = 30,
+	AMMO_57MM_BUY = 50,
+	AMMO_762NATO_BUY = 30,
+	AMMO_9MM_BUY = 30,
+	AMMO_BUCKSHOT_BUY = 8,
+};
+
+WeaponIdType AliasToWeaponID( const char * alias );
+const char * BuyAliasToWeaponID( const char * alias, WeaponIdType & id );
+const char * WeaponIDToAlias( int id );
+WeaponClassType AliasToWeaponClass( const char * alias );
+WeaponClassType WeaponIDToWeaponClass( int id );
+bool IsPrimaryWeapon( int id );
+bool IsSecondaryWeapon( int id );
+const WeaponInfoStruct * GetWeaponInfo( int weaponID );
+bool CanBuyWeaponByMaptype( int playerTeam, WeaponIdType weaponID, bool useAssasinationRestrictions );
+
+extern AutoBuyInfoStruct g_autoBuyInfo[35];
+
+#endif // WEAPONTYPE_H

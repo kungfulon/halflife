@@ -1,0 +1,4 @@
+#ifndef UTLLINKEDLIST_GENERIC_H
+#define UTLLINKEDLIST_GENERIC_H
+#include "UtlLinkedList.h"
+#endif // UTLLINKEDLIST_GENERIC_H
