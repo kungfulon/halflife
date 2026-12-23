@@ -1,5 +1,6 @@
 #define HL_ENGINE_NO_DRAW
 #include <fpu_control.h>
+#include "../common/compiler.h"
 #include "engine_common.h"
 #include "model.h"
 #include "vmodes.h"
@@ -1903,7 +1904,7 @@ static void R_DrawScaledDecal( decal_t *list, byte *decalbuffer, int s, int t )
 // block loops. The indexed palette byte and the RGB cursor address the
 // same texel. The compiler drops the full-bright clamps on byte input.
 #if defined(__GNUC__) && __GNUC__ == 5 && defined(__i386__)
-__attribute__((optimize("no-tree-ter", "align-loops=16", "align-jumps=16")))
+HLSDK_GCC_OPTIMIZE("no-tree-ter", "align-loops=16", "align-jumps=16")
 #endif
 static unsigned short *R_DecalLightSurface( unsigned char *psource, unsigned short *prowdest )
 {

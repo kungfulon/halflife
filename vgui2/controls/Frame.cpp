@@ -1,4 +1,5 @@
 #include "vgui_controls/Frame.h"
+#include "../../common/compiler.h"
 #include "vgui_controls/Button.h"
 #include "vgui_controls/MenuButton.h"
 #include "vgui_controls/Controls.h"
@@ -407,7 +408,7 @@ namespace vgui2
 				chained = true;
 				map = FindOrAddPanelMessageMap( "FrameSystemButton" );
 				map->pfnClassName = GetPanelClassName;
-				if ( __builtin_expect( map != NULL, 1 ) )
+				if ( HLSDK_LIKELY( map != NULL ) )
 				{
 					map->baseMap = FindOrAddPanelMessageMap( GetPanelBaseClassName() );
 				}

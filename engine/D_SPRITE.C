@@ -1,4 +1,5 @@
 #include "quakedef.h"
+#include "../common/compiler.h"
 #include "d_iface.h"
 #include "vid.h"
 #include "engine_color.h"
@@ -770,7 +771,7 @@ void D_SpriteScanRightEdge( void )
 // Inferred Scout i386 settings. Preserve the separate vertical intermediates
 // until register allocation and the final horizontal extent store.
 #if defined(__i386__) && defined(__GNUC__) && __GNUC__ == 5 && __GNUC_MINOR__ == 4
-__attribute__((optimize("no-guess-branch-probability", "no-tree-ter")))
+HLSDK_GCC_OPTIMIZE("no-guess-branch-probability", "no-tree-ter")
 #endif
 void D_SpriteCalculateGradients( void )
 {

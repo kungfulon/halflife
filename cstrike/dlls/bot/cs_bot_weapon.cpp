@@ -1,4 +1,5 @@
 #include "extdll.h"
+#include "../../../common/compiler.h"
 #include "util.h"
 #include "cbase.h"
 #include "weapons.h"
@@ -302,8 +303,8 @@ void CCSBot::EquipBestWeapon( bool mustEquip )
 	{
 		int weaponClass = WeaponIDToWeaponClass( primary->m_iId );
 		// Model the default weapon permissions on Scout so both pistol paths survive.
-		if ( (__builtin_expect( ctrl->AllowShotguns(), true ) && weaponClass == WEAPONCLASS_SHOTGUN) ||
-			(__builtin_expect( ctrl->AllowMachineGuns(), true ) && weaponClass == WEAPONCLASS_MACHINEGUN) ||
+		if ( (HLSDK_LIKELY( ctrl->AllowShotguns() ) && weaponClass == WEAPONCLASS_SHOTGUN) ||
+			(HLSDK_LIKELY( ctrl->AllowMachineGuns() ) && weaponClass == WEAPONCLASS_MACHINEGUN) ||
 			(ctrl->AllowRifles() && weaponClass == WEAPONCLASS_RIFLE) ||
 			(ctrl->AllowSnipers() && weaponClass == WEAPONCLASS_SNIPERRIFLE) ||
 			(ctrl->AllowSubMachineGuns() && weaponClass == WEAPONCLASS_SUBMACHINEGUN) ||

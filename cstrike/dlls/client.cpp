@@ -14,6 +14,7 @@
 ****/
 
 #include "extdll.h"
+#include "../../common/compiler.h"
 #include "util.h"
 #include "cbase.h"
 #include "weapons.h"
@@ -221,7 +222,7 @@ void ClientKill( edict_t *pEntity )
 	CHalfLifeMultiplay *mp = (CHalfLifeMultiplay *)g_pGameRules;
 	CBasePlayer *pl = (CBasePlayer *)CBasePlayer::Instance( pev );
 	// Preserve the cold rejection path in the server build.
-	if ( pl->IsObserver() || __builtin_expect( pl->m_iJoiningState != JOINED, false ) )
+	if ( pl->IsObserver() || HLSDK_UNLIKELY( pl->m_iJoiningState != JOINED ) )
 		return;
 	if ( pl->m_fNextSuicideTime > gpGlobals->time )
 		return;
@@ -1410,7 +1411,7 @@ alreadyEquipped:
 		if ( pPlayer->m_iAccount < NVG_PRICE )
 		{
 			// Match the cold, out-of-line warning path for night vision.
-			if ( __builtin_expect( g_bClientPrintEnable != 0, false ) )
+			if ( HLSDK_UNLIKELY( g_bClientPrintEnable != 0 ) )
 			{
 				ClientPrint( pPlayer->pev, HUD_PRINTCENTER, "#Not_Enough_Money" );
 				BlinkAccount( pPlayer, 2 );

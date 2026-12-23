@@ -5,6 +5,7 @@
 #endif
 
 #include "vgui_controls/CheckButton.h"
+#include "../common/compiler.h"
 
 class CCvarNegateCheckButton : public vgui2::CheckButton
 {
@@ -60,7 +61,7 @@ public:
 		}
 	}
 	virtual inline vgui2::PanelMessageMap *GetMessageMap();
-	static __attribute__((no_reorder)) const char *GetPanelClassName() { return "CCvarNegateCheckButton"; }
+	static HLSDK_NO_REORDER const char *GetPanelClassName() { return "CCvarNegateCheckButton"; }
 	static const char *GetPanelBaseClassName() { return "vgui::CheckButton"; }
 	CCvarNegateCheckButton( vgui2::Panel *parent, const char *panelName, const char *text, const char *cvarname );
 	virtual ~CCvarNegateCheckButton();

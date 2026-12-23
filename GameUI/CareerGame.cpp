@@ -1,4 +1,5 @@
 #include "CareerGameTasks.h"
+#include "../common/compiler.h"
 #include "CareerGame.h"
 #include "CareerProfile.h"
 #include "CareerDefinitions.h"
@@ -606,11 +607,11 @@ void CCareerGame::StopMatch( int ctWins, int tWins )
 	for ( int i = 0; i < numTasksOnMap; ++i )
 	{
 		ICareerTask *task = GetCurrentTask( i );
-		if ( __builtin_expect( !task, 0 ) || !task->IsComplete() ) tasksCompleted = false;
+		if ( HLSDK_UNLIKELY( !task ) || !task->IsComplete() ) tasksCompleted = false;
 	}
 	if ( tasksCompleted ?
-		( ( m_isCT && m_ctWins - m_tWins >= m_matchWinBy && __builtin_expect( m_ctWins >= m_matchNumWins, 0 ) ) ||
-		  ( !__builtin_expect( m_isCT, 1 ) && m_tWins - m_ctWins >= m_matchWinBy && m_tWins >= m_matchNumWins ) ) : false )
+		( ( m_isCT && m_ctWins - m_tWins >= m_matchWinBy && HLSDK_UNLIKELY( m_ctWins >= m_matchNumWins ) ) ||
+		  ( !HLSDK_LIKELY( m_isCT ) && m_tWins - m_ctWins >= m_matchWinBy && m_tWins >= m_matchNumWins ) ) : false )
 	{
 		CCareerMap *pCurrentMap = m_pLastMap;
 		CCareerMap *pNextMap = pCurrentMap;

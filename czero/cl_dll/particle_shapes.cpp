@@ -13,6 +13,7 @@
 *
 ****/
 #include "hud.h"
+#include "../../common/compiler.h"
 #include "cl_util.h"
 #include "entity_state.h"
 #include "cl_entity.h"
@@ -77,7 +78,7 @@ static void GenerateSphereVertices()
 	gGlobeIndices[3 * GLOBE_SEGMENTS - 1] = 2;
 
 	// Inferred Scout prediction for the vectorized strip between rings.
-	for ( j = 0; __builtin_expect( j < GLOBE_RINGS - 1, 1 ); j++ )
+	for ( j = 0; HLSDK_LIKELY( j < GLOBE_RINGS - 1 ); j++ )
 	{
 		v = 2 + GLOBE_SEGMENTS * j;
 		ind = GLOBE_SEGMENTS * 3 + GLOBE_SEGMENTS * 6 * j;

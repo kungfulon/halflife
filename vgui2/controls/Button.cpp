@@ -1,4 +1,5 @@
 #include "vgui_controls/Button.h"
+#include "../../common/compiler.h"
 #include "vgui_controls/Controls.h"
 #include "vgui/KeyValues.h"
 #include "vgui/IInput.h"
@@ -419,7 +420,7 @@ bool Button::RequestInfo( KeyValues *outputData )
 {
 	if ( !strcasecmp( outputData->GetName(), "CanBeDefaultButton" ) )
 	{
-default_button_query: __attribute__((hot));
+default_button_query: HLSDK_HOT_LABEL;
 		outputData->SetInt( "result", CanBeDefaultButton() );
 		return true;
 	}

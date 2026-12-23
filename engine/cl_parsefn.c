@@ -1,4 +1,5 @@
 #include "engine_common.h"
+#include "../common/compiler.h"
 #include "server_internal.h"
 #define HL_ENGINE_SOUND_NO_MIXER
 #include "sound.h"
@@ -237,10 +238,10 @@ qboolean ValidStuffText( const char *cmd )
 	pos = Q_stristr( cmd, "reconnect" );
 	pos1 = Q_stristr( cmd, "connect " );
 	// Inferred Scout hints keep the original rescan and branch order.
-	if ( __builtin_expect( pos1 && pos, 1 ) && pos1 == pos + 2 )
+	if ( HLSDK_LIKELY( pos1 && pos ) && pos1 == pos + 2 )
 		pos1 = Q_stristr( pos1 + 1, "connect " );
 
-	if ( (pos1 && pos && __builtin_expect( pos1 != pos + 2, 1 )) || !pos )
+	if ( (pos1 && pos && HLSDK_LIKELY( pos1 != pos + 2 )) || !pos )
 		bGoodCommand &= AllowedCommand( pos1, "connect " );
 
 	bGoodCommand &= AllowedCommand( cmd, "motd_write" );

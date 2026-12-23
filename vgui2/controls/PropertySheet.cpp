@@ -1,4 +1,5 @@
 #include "vgui_controls/PropertySheet.h"
+#include "../../common/compiler.h"
 #include "vgui_controls/Button.h"
 #include "vgui_controls/ComboBox.h"
 #include "vgui_controls/Controls.h"
@@ -62,18 +63,18 @@ public:
 			return pScheme->GetBorder( "TabActiveBorder" );
 		return pScheme->GetBorder( "TabBorder" );
 	}
-	virtual __attribute__((no_reorder)) Color GetButtonFgColor()
+	virtual HLSDK_NO_REORDER Color GetButtonFgColor()
 	{
 		if ( _active ) return _textColor;
 		return _dimTextColor;
 	}
-	virtual __attribute__((no_reorder)) void SetActive( bool state )
+	virtual HLSDK_NO_REORDER void SetActive( bool state )
 	{
 		_active = state;
 		InvalidateLayout( false, false );
 		Repaint();
 	}
-	virtual __attribute__((no_reorder)) bool CanBeDefaultButton() { return false; }
+	virtual HLSDK_NO_REORDER bool CanBeDefaultButton() { return false; }
 	virtual void OnKeyCodeTyped( KeyCode code )
 	{
 		if ( code == KEY_LEFT ) requestingPrevTab = true;
@@ -144,12 +145,12 @@ void PropertySheet::AddPage( Panel *page, const char *title )
 	PostMessage( page, new KeyValues( "ResetData" ), 0.0f );
 	page->SetVisible( false );
 }
-__attribute__((no_reorder)) void PropertySheet::SetActivePage( Panel *page )
+HLSDK_NO_REORDER void PropertySheet::SetActivePage( Panel *page )
 {
 	int index = _pages.FindElement( page );
 	if ( index >= 0 ) ChangeActiveTab( index );
 }
-__attribute__((no_reorder)) void PropertySheet::SetTabWidth( int pixels )
+HLSDK_NO_REORDER void PropertySheet::SetTabWidth( int pixels )
 {
 	_tabWidth = pixels;
 	InvalidateLayout( false, false );
@@ -165,13 +166,13 @@ void PropertySheet::ApplyChanges()
 		ivgui()->PostMessage( _pages[i]->GetVPanel(), new KeyValues( "ApplyChanges" ), GetVPanel(), 0.0f );
 }
 
-__attribute__((no_reorder)) Panel *PropertySheet::GetActivePage() { return _activePage; }
+HLSDK_NO_REORDER Panel *PropertySheet::GetActivePage() { return _activePage; }
 
-__attribute__((no_reorder)) Panel *PropertySheet::GetActiveTab() { return _activeTab; }
+HLSDK_NO_REORDER Panel *PropertySheet::GetActiveTab() { return _activeTab; }
 
-__attribute__((no_reorder)) int PropertySheet::GetNumPages() { return _pages.GetCount(); }
+HLSDK_NO_REORDER int PropertySheet::GetNumPages() { return _pages.GetCount(); }
 
-__attribute__((no_reorder)) void PropertySheet::GetActiveTabTitle( char *textOut, int bufferLen )
+HLSDK_NO_REORDER void PropertySheet::GetActiveTabTitle( char *textOut, int bufferLen )
 {
 	if ( _activeTab ) _activeTab->GetText( textOut, bufferLen );
 }
@@ -184,7 +185,7 @@ bool PropertySheet::GetTabTitle( int i, char *textOut, int bufferLen )
 	return true;
 }
 
-__attribute__((no_reorder)) int PropertySheet::GetActivePageNum()
+HLSDK_NO_REORDER int PropertySheet::GetActivePageNum()
 {
 	for ( int i = 0; i < _pages.GetCount(); ++i )
 	{
@@ -296,15 +297,15 @@ void PropertySheet::PerformLayout()
 	if ( _activeTab ) { _activeTab->MoveToFront(); _activeTab->Repaint(); }
 }
 
-__attribute__((no_reorder)) void PropertySheet::OnTabPressed( Panel *panel )
+HLSDK_NO_REORDER void PropertySheet::OnTabPressed( Panel *panel )
 {
 	for ( int i = 0; i < _pageTabs.GetCount(); ++i )
 		if ( _pageTabs[i] == panel ) { ChangeActiveTab( i ); return; }
 }
 
-__attribute__((no_reorder)) Panel *PropertySheet::GetPage( int i )
+HLSDK_NO_REORDER Panel *PropertySheet::GetPage( int i )
 {
-	if ( __builtin_expect( i < 0, 0 ) ) return NULL;
+	if ( HLSDK_UNLIKELY( i < 0 ) ) return NULL;
 	return _pages[i];
 }
 
@@ -431,7 +432,7 @@ void PropertySheet::OnTextChanged( Panel *panel, const wchar_t *wszText )
 
 void PropertySheet::RequestFocus( int direction )
 {
-	if ( direction != -1 && direction != 0 && _showTabs && __builtin_expect( _activeTab != NULL, 1 ) )
+	if ( direction != -1 && direction != 0 && _showTabs && HLSDK_LIKELY( _activeTab != NULL ) )
 	{
 		_activeTab->RequestFocus( direction );
 		_tabFocus = true;

@@ -1,4 +1,5 @@
 #include <SDL2/SDL.h>
+#include "../common/compiler.h"
 #include <GL/gl.h>
 #include <vorbis/codec.h>
 #include "external/ffmpeg/dev/build_ubuntu12_32/include/vpx/vp8dx.h"
@@ -118,7 +119,7 @@ void WebMPlayer::PlayVideo( const char *szPath, SDL_Window *pSDLWindow )
 			nMaxHeight = nWindowH;
 		}
 
-		if ( nVideoH > nMaxHeight || __builtin_expect( nVideoH > nMaxHeight, 0 ) )
+		if ( nVideoH > nMaxHeight || HLSDK_UNLIKELY( nVideoH > nMaxHeight ) )
 #else
 		if ( nVideoW > nWindowW )
 		{

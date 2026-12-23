@@ -1,4 +1,5 @@
 #include "steam/isteamfriends.h"
+#include "../common/compiler.h"
 #include "CreateMultiplayerGameGameplayPage.h"
 #include "ScriptObject.h"
 #include "PanelListPanel.h"
@@ -174,7 +175,7 @@ void CCreateMultiplayerGameGameplayPage::LoadGameOptionsList()
 			{
 				pEdit = new TextEntry( pCtrl, "DescEdit" );
 
-				if ( __builtin_expect( strcmp( pObj->cvarname, "hostname" ) == 0, 0 ) )
+				if ( HLSDK_UNLIKELY( strcmp( pObj->cvarname, "hostname" ) == 0 ) )
 					pEdit->InsertString( szHostName );
 				else
 					pEdit->InsertString( pObj->defValue );
@@ -239,7 +240,7 @@ void CCreateMultiplayerGameGameplayPage::GatherCurrentValues()
 	{
 		pObj = pList->pScrObj;
 
-		if ( __builtin_expect( !pList->pControl, 0 ) )
+		if ( HLSDK_UNLIKELY( !pList->pControl ) )
 		{
 			pObj->SetCurValue( pObj->defValue );
 			pList = pList->next;

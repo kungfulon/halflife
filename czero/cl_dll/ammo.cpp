@@ -19,6 +19,7 @@
 //
 
 #include "hud.h"
+#include "../../common/compiler.h"
 #include "cl_util.h"
 #include "parsemsg.h"
 #include "pm_shared.h"
@@ -1001,9 +1002,9 @@ int CHudAmmo::Draw(float flTime)
 	WEAPON *pw = m_pWeapon; // shorthand
 
 	// Scout predictions for the common sight and HUD states are inferred.
-	if ( __builtin_expect( gHUD.m_iFOV >= 90 && pw->iId != WEAPON_SCOUT && pw->iId != WEAPON_AWP, 1 ) &&
+	if ( HLSDK_LIKELY( gHUD.m_iFOV >= 90 && pw->iId != WEAPON_SCOUT && pw->iId != WEAPON_AWP ) &&
 	     pw->iId != WEAPON_G3SG1 && pw->iId != WEAPON_SG550 &&
-	     __builtin_expect( !(gHUD.m_iHideHUDDisplay & HIDEHUD_CROSSHAIR), 1 ) )
+	     HLSDK_LIKELY( !(gHUD.m_iHideHUDDisplay & HIDEHUD_CROSSHAIR) ) )
 		DrawCrosshair( flTime, pw->iId );
 
 	// SPR_Draw Ammo

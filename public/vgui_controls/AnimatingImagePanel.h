@@ -5,6 +5,7 @@
 #endif
 
 #include "vgui_controls/Panel.h"
+#include "../../common/compiler.h"
 #include "UtlVector.h"
 #include "vgui/Dar.h"
 
@@ -123,7 +124,7 @@ namespace vgui2
 			}
 		}
 		virtual inline PanelMessageMap *GetMessageMap();
-		static __attribute__((no_reorder)) const char *GetPanelClassName() { return "AnimatingImagePanel"; }
+		static HLSDK_NO_REORDER const char *GetPanelClassName() { return "AnimatingImagePanel"; }
 		static const char *GetPanelBaseClassName() { return "Panel"; }
 		AnimatingImagePanel( Panel * arg1, const char * arg2 );
 		virtual void AddImage( IImage * arg1 );

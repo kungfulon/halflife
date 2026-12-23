@@ -19,6 +19,7 @@
 //
 
 #include <algorithm>
+#include "../../common/compiler.h"
 #include "hud.h"
 #include "cl_util.h"
 #include "parsemsg.h"
@@ -889,13 +890,13 @@ void CHudAmmo::CalculateCrosshairColor(void)
 	char *token = SharedGetToken();
 	// SharedGetToken returns a static buffer. Mark the null exits before
 	// subsequent parses cold to reproduce the Scout register allocation.
-	if (__builtin_expect(!token, false))
+	if (HLSDK_UNLIKELY(!token))
 		return;
 	r = atoi(token);
 
 	val = SharedParse(val);
 	token = SharedGetToken();
-	if (__builtin_expect(!token, false))
+	if (HLSDK_UNLIKELY(!token))
 		return;
 	g = atoi(token);
 

@@ -1,4 +1,5 @@
 #include "vgui_controls/FocusNavGroup.h"
+#include "../../common/compiler.h"
 #include "vgui_controls/Panel.h"
 #include "vgui_controls/Controls.h"
 #include "vgui/KeyValues.h"
@@ -151,7 +152,7 @@ bool FocusNavGroup::RequestFocusNext( VPANEL panel )
 		}
 		if ( !_topLevelFocus && _mainPanel->GetVParent() && _mainPanel->GetVParent() != surface()->GetEmbeddedPanel() )
 		{
-			if ( __builtin_expect( stack_depth < 15, 0 ) )
+			if ( HLSDK_UNLIKELY( stack_depth < 15 ) )
 			{
 				if ( ipanel()->RequestFocusNext( _mainPanel->GetVParent(), _mainPanel->GetVPanel() ) )
 				{

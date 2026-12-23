@@ -1,4 +1,5 @@
 #include "quakedef.h"
+#include "../common/compiler.h"
 #include "d_iface.h"
 #include "vid.h"
 #include "engine_color.h"
@@ -111,9 +112,9 @@ qboolean LoadTGA( char *szFilename, byte *buffer, int bufferSize, int *width, in
 {
 	// The buffer is optional. Both prediction hints are inferred.
 	byte *result = R_LoadTGA( szFilename,
-		__builtin_expect( buffer != NULL, 1 ) ? buffer : NULL,
+		HLSDK_LIKELY( buffer != NULL ) ? buffer : NULL,
 		bufferSize, width, height, true );
-	return __builtin_expect( result == NULL, 0 ) ? false : true;
+	return HLSDK_UNLIKELY( result == NULL ) ? false : true;
 }
 
 byte *R_LoadTGA( char *szFilename, byte *buffer, int bufferSize, int *width, int *height, qboolean _32bit )
@@ -338,7 +339,7 @@ byte *R_LoadTGA( char *szFilename, byte *buffer, int bufferSize, int *width, int
 
 // Inferred Scout i386 setting for the inlined decoder's row pointer and stride.
 #if defined(__i386__) && defined(__GNUC__) && __GNUC__ == 5 && __GNUC_MINOR__ == 4
-__attribute__((optimize("no-tree-loop-ivcanon")))
+HLSDK_GCC_OPTIMIZE("no-tree-loop-ivcanon")
 #endif
 void R_LoadSkys( void )
 {

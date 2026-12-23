@@ -13,6 +13,7 @@
 *
 ****/
 #include "extdll.h"
+#include "../../common/compiler.h"
 #include "util.h"
 #include "cbase.h"
 #include "weapons.h"
@@ -4195,7 +4196,7 @@ void CBasePlayer::PostThink()
 	ItemPostFrame( );
 
 	// The ground check is the likely path in the recovered branch layout.
-	if ( __builtin_expect( FBitSet( pev->flags, FL_ONGROUND ) != 0, true ) &&
+	if ( HLSDK_LIKELY( FBitSet( pev->flags, FL_ONGROUND ) != 0 ) &&
 		pev->health > 0 && m_flFallVelocity >= PLAYER_FALL_PUNCH_THRESHHOLD )
 	{
 		if (pev->watertype == CONTENT_WATER)

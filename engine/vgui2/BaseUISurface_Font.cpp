@@ -1,5 +1,6 @@
 #include <string.h>
 #include <limits.h>
+#include <math.h>
 #include "FileSystem.h"
 #include "vgui/Dar.h"
 #include "vgui/ILocalize.h"
@@ -357,7 +358,7 @@ FontPlat::FontPlat( const char *name, int tall, int wide, float rotation, int we
 
 	// The legacy font backend recorded the angle in tenths of a degree.
 	// This renderer discards it. Avoid converting an out-of-range float.
-	if ( !( __builtin_fabsf( rotation ) < INT_MAX / 10 ) )
+	if ( !( fabsf( rotation ) < INT_MAX / 10 ) )
 		rotation = 0;
 	int rot = (int)( rotation * 10.0f );
 	(void)rot;

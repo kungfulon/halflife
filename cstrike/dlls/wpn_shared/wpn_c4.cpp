@@ -1,4 +1,5 @@
 #include "extdll.h"
+#include "../../../common/compiler.h"
 #include "util.h"
 #include "cbase.h"
 #include "player.h"
@@ -204,7 +205,7 @@ void CC4::PrimaryAttack( void )
 		m_pPlayer->m_bHasC4 = false;
 
 		// Both prediction hints preserve the server block order and alignment.
-		if ( pev->speed && __builtin_expect( g_pGameRules != NULL, true ) )
+		if ( pev->speed && HLSDK_LIKELY( g_pGameRules != NULL ) )
 			((CHalfLifeMultiplay *)g_pGameRules)->m_iC4Timer = (int)pev->speed;
 
 		pBomb = CGrenade::ShootSatchelCharge( m_pPlayer->pev, m_pPlayer->pev->origin, Vector( 0, 0, 0 ) );
@@ -230,7 +231,7 @@ void CC4::PrimaryAttack( void )
 		UTIL_ClientPrintAll( HUD_PRINTCENTER, "#Bomb_Planted" );
 		TheBots->OnEvent( EVENT_BOMB_PLANTED, m_pPlayer, pBomb );
 
-		if ( __builtin_expect( ((CHalfLifeMultiplay *)g_pGameRules)->IsCareer() != FALSE, false ) )
+		if ( HLSDK_UNLIKELY( ((CHalfLifeMultiplay *)g_pGameRules)->IsCareer() != FALSE ) )
 		{
 			// The server always dispatches through the player vtable here.
 			if ( !( m_pPlayer->*(&CBasePlayer::IsBot) )() )

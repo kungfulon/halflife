@@ -74,12 +74,13 @@ char *TokenLine::CheckToken( char *parm )
 		{
 			if ( !strcmp( parm, m_token[i] ) )
 			{
-				// Scout loads the next word even for the last token. Copy its
-				// representation without evaluating an unused pointer. If the
-				// array is full, that word is the count and is discarded.
+				if ( sizeof( m_tokenNumber ) != sizeof( m_token[0] ) )
+					return i + 1 == m_tokenNumber ? (char *)"" : m_token[i + 1];
+
+				// Scout loads the next word even for the last token. Copy
+				// the bytes and discard them if there is no next token.
 				char *ret;
-				static_assert( sizeof( m_tokenNumber ) == sizeof( ret ), "i386 TokenLine layout" );
-				__builtin_memcpy( &ret, (const unsigned char *)this +
+				memcpy( &ret, (const unsigned char *)this +
 					( (uintptr_t)&m_token[1] - (uintptr_t)this ) + i * sizeof( ret ), sizeof( ret ) );
 				if ( i + 1 == m_tokenNumber )
 					return (char *)"";

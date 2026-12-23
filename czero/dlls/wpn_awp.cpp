@@ -1,4 +1,5 @@
 #include "extdll.h"
+#include "../../common/compiler.h"
 #include "util.h"
 #include "cbase.h"
 #include "player.h"
@@ -157,17 +158,17 @@ void CAWP::AWPFire( float flSpread, float flCycleTime, BOOL fUseAutoAim )
 // Inferred prediction hints reproduce the layout of the inlined scope reset.
 void CAWP::Reload( void )
 {
-	if ( __builtin_expect( m_pPlayer->ammo_338mag <= 0, false ) )
+	if ( HLSDK_UNLIKELY( m_pPlayer->ammo_338mag <= 0 ) )
 		return;
 
 	int iResult;
 
 	iResult = DefaultReload( 10, AWP_RELOAD, 2.5 );
 
-	if ( __builtin_expect( iResult != 0, false ) )
+	if ( HLSDK_UNLIKELY( iResult != 0 ) )
 	{
 		m_pPlayer->SetAnimation( PLAYER_RELOAD );
-		if ( __builtin_expect( m_pPlayer->m_iFOV != 90, true ) )
+		if ( HLSDK_LIKELY( m_pPlayer->m_iFOV != 90 ) )
 		{
 			m_pPlayer->m_iFOV = 10;
 			m_pPlayer->pev->fov = 10;

@@ -1,4 +1,5 @@
 #include <DemoPlayerDialog.h>
+#include "../common/compiler.h"
 #include "DemoPlayerFileDialog.h"
 #include "DemoEventsDialog.h"
 #include "IBaseSystem.h"
@@ -298,8 +299,8 @@ void CDemoPlayerDialog::OnCommand( const char *command )
 	else if ( !strcmp( command, "end" ) ) OnEnd();
 	else if ( !strcmp( command, "slower" ) ) OnSlower();
 	else if ( !strcmp( command, "faster" ) ) OnFaster();
-	else if ( __builtin_expect( !strcmp( command, "stop" ), 0 ) ) OnStop();
-	else if ( __builtin_expect( !strcmp( command, "events" ), 0 ) ) OnEvents();
+	else if ( HLSDK_UNLIKELY( !strcmp( command, "stop" ) ) ) OnStop();
+	else if ( HLSDK_UNLIKELY( !strcmp( command, "events" ) ) ) OnEvents();
 	else if ( !strcmp( command, "save" ) ) OnSave();
 	Frame::OnCommand( command );
 }

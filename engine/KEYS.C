@@ -2,6 +2,7 @@
 #define HL_KEY_COMMANDS
 
 #include "engine_common.h"
+#include "../common/compiler.h"
 #include "model.h"
 #include "client.h"
 #include "keys.h"
@@ -833,7 +834,7 @@ void Key_Event( int key, qboolean down )
 		return;
 	// The prediction is inferred. Scout places the demo toggle before
 	// the fallback for an unknown key without repeating the Escape test.
-	if ( __builtin_expect( ( key == K_ESCAPE ) & ( key_dest == key_game ), 0 ) )
+	if ( HLSDK_UNLIKELY( ( key == K_ESCAPE ) & ( key_dest == key_game ) ) )
 	{
 		if ( VGui_GameUIKeyPressed() )
 			return;

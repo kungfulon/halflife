@@ -9,10 +9,19 @@ typedef uint32_t frog_uchar32_t;
 
 static inline uint32_t frog_utf_lzcnt( uint32_t n )
 {
-	// GCC leaves __builtin_clz( 0 ) undefined.
 	// A lead byte of 0xFF produces a zero after the shift.
 	// In that case the decoder uses the full 32-bit width.
+#if defined( __GNUC__ ) || defined( __clang__ )
 	return n != 0 ? __builtin_clz( n ) : 32;
+#else
+	if ( n == 0 )
+		return 32;
+
+	uint32_t count = 0;
+	for ( ; ( n & UINT32_C( 0x80000000 ) ) == 0; n <<= 1 )
+		++count;
+	return count;
+#endif
 }
 
 static inline const frog_uchar8_t *frog_decode_utf8(

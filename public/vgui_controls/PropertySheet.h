@@ -5,6 +5,7 @@
 #endif
 
 #include "vgui_controls/Panel.h"
+#include "../../common/compiler.h"
 #include "vgui/Dar.h"
 
 namespace vgui2
@@ -244,7 +245,7 @@ namespace vgui2
 		entry.nameSymbol = entry.firstParamSymbol = entry.secondParamSymbol = 0;
 		map->entries.AddToTail( entry );
 	}
-	__attribute__((no_reorder)) inline const char *PropertySheet::GetPanelClassName() { return "PropertySheet"; }
+	HLSDK_NO_REORDER inline const char *PropertySheet::GetPanelClassName() { return "PropertySheet"; }
 	inline const char *PropertySheet::GetPanelBaseClassName() { return "Panel"; }
 }
 

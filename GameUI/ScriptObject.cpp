@@ -1,4 +1,5 @@
 #include "ScriptObject.h"
+#include "../common/compiler.h"
 #include "EngineInterface.h"
 #include "vgui_controls/Controls.h"
 #include "vgui_controls/Label.h"
@@ -99,7 +100,7 @@ void CScriptObject::AddItem( CScriptListItem *pItem )
 {
 	CScriptListItem *p;
 	p = pListItems;
-	if ( __builtin_expect( !p, 0 ) )
+	if ( HLSDK_UNLIKELY( !p ) )
 	{
 		pListItems = pItem;
 		pItem->pNext = NULL;

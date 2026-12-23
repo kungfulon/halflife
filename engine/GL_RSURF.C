@@ -19,6 +19,7 @@
 #include "DetailTexture.h"
 #include <math.h>
 #include <stdint.h>
+#include <stddef.h>
 
 extern int r_dlightactive;
 extern cvar_t gl_display_lists;
@@ -1349,7 +1350,7 @@ typedef struct
 } brushface_t;
 
 _Static_assert( sizeof( brushface_t ) == 8 && __alignof__( brushface_t ) == 4 &&
-	sizeof( qboolean ) == 4 && __builtin_offsetof( brushface_t, face ) == 4,
+	sizeof( qboolean ) == 4 && offsetof( brushface_t, face ) == 4,
 	"Unexpected i386 brush face layout" );
 static void R_DrawOrientedPoly( brushface_t face, qboolean cleanUpShaderState )
 	__attribute__((weakref("R_DrawSequentialPoly")));

@@ -1,4 +1,5 @@
 #include "CareerGame.h"
+#include "../common/compiler.h"
 #include "CareerBaseFrame.h"
 #include "vgui_controls/Controls.h"
 #include "vgui/ISurface.h"
@@ -250,7 +251,7 @@ void CCareerBaseFrame::OnThink()
 	float now = system()->GetFrameTime();
 	if ( m_autosaveHideTime )
 	{
-		if ( __builtin_expect( now > m_autosaveHideTime, 0 ) )
+		if ( HLSDK_UNLIKELY( now > m_autosaveHideTime ) )
 		{
 			if ( m_pAutosaveNotice )
 				m_pAutosaveNotice->SetVisible( false );

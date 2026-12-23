@@ -1,4 +1,5 @@
 #include "extdll.h"
+#include "../../common/compiler.h"
 #include "util.h"
 #include "cbase.h"
 #include "player.h"
@@ -276,7 +277,7 @@ int CKnife::Swing( int fFirst )
 
 #if defined( __GNUC__ ) && !defined( CLIENT_DLL )
 // The server keeps Stab out of line. The client folds it into SecondaryAttack.
-__attribute__((noinline))
+HLSDK_NO_INLINE
 #endif
 int CKnife::Stab( int fFirst )
 {

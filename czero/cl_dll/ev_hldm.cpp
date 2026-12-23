@@ -13,6 +13,7 @@
 *
 ****/
 #include "hud.h"
+#include "../../common/compiler.h"
 #include "cl_util.h"
 #include "const.h"
 #include "entity_state.h"
@@ -529,7 +530,7 @@ void EV_HLDM_CreateSmoke( float *origin, float *dir, int speed, float scale, int
 }
 
 // Keep the shared damage-name routine out of the individual weapon callbacks.
-__attribute__((optimize("O3")))
+HLSDK_GCC_OPTIMIZE("O3")
 char *EV_HLDM_DamageDecal( physent_t *pe )
 {
 	static char decalname[ 32 ];
@@ -597,7 +598,7 @@ void MAT_AddMetalSpark( Vector origin, Vector angles )
 	}
 }
 
-__attribute__((optimize("no-early-inlining")))
+HLSDK_GCC_OPTIMIZE("no-early-inlining")
 void EV_HLDM_GunshotDecalTrace( pmtrace_t *pTrace, char *decalName, char cTextureType )
 {
 	int iRand;
@@ -610,7 +611,7 @@ void EV_HLDM_GunshotDecalTrace( pmtrace_t *pTrace, char *decalName, char cTextur
 		{
 		case CHAR_TEX_METAL:
 		case CHAR_TEX_VENT:
-			if ( __builtin_expect( (iRand & 1) != 0, 1 ) )
+			if ( HLSDK_LIKELY( (iRand & 1) != 0 ) )
 				gEngfuncs.pEventAPI->EV_PlaySound( -1, pTrace->endpos, 0, "weapons/ric_metal-1.wav", 1.0, ATTN_NORM, 0, PITCH_NORM );
 			else
 				gEngfuncs.pEventAPI->EV_PlaySound( -1, pTrace->endpos, 0, "weapons/ric_metal-2.wav", 1.0, ATTN_NORM, 0, PITCH_NORM );
@@ -1111,7 +1112,7 @@ void EV_FireGlock1( event_args_t *args )
 // Inferred Scout alignment. Both boundaries leave the Glock code unchanged
 // and let the assembler select the original long branch in EV_FireUMP45.
 #if defined( __i386__ ) && __GNUC__ == 5 && __GNUC_MINOR__ == 4
-__attribute__((optimize("align-functions=8")))
+HLSDK_GCC_OPTIMIZE("align-functions=8")
 #endif
 void EV_FireGlock2( event_args_t *args )
 {
@@ -1414,7 +1415,7 @@ void EV_SpinGauss( event_args_t *args )
 	gEngfuncs.pEventAPI->EV_PlaySound( idx, origin, CHAN_WEAPON, "ambience/pulsemachine.wav", 1.0, ATTN_NORM, iSoundState, pitch );
 }
 
-__attribute__((optimize("no-inline-functions")))
+HLSDK_GCC_OPTIMIZE("no-inline-functions")
 void EV_FireGauss( event_args_t *args )
 {
 	int idx;
@@ -3839,7 +3840,7 @@ void EV_IdleBlowtorch( event_args_t *args )
 // Inferred Scout setting. Retain the x87 distance copy for the first
 // component of the next trace in the inlined EV_HLDM_FireBullets.
 #if defined( __i386__ ) && __GNUC__ == 5 && __GNUC_MINOR__ == 4
-__attribute__((optimize("no-tree-copy-prop")))
+HLSDK_GCC_OPTIMIZE("no-tree-copy-prop")
 #endif
 void EV_FireBlowtorch( event_args_t *args )
 {

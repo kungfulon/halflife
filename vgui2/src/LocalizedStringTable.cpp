@@ -1,4 +1,5 @@
 #include "vgui/ILocalize.h"
+#include "../../common/compiler.h"
 #include "vgui/IVGui.h"
 #include "vgui/ISurface.h"
 #include "vgui/ISystem.h"
@@ -294,7 +295,7 @@ bool CLocalizedStringTable::AddFile( IFileSystem *fileSystem, const char *szFile
 
 	FileHandle_t file = fileSystem->Open( fileName, "rb" );
 	// Inferred cold path. Scout schedules the token copy as in the original.
-	if ( __builtin_expect( !file, 0 ) )
+	if ( HLSDK_UNLIKELY( !file ) )
 	{
 		g_pIVgui->DPrintf( "ILocalize::AddFile() failed to load file \"%s\".\n", szFileName );
 		return false;

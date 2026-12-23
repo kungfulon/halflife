@@ -2,6 +2,7 @@
 
 #define USE_BREAKPAD_HANDLER
 #include "vgui/VGUI.h"
+#include "../common/compiler.h"
 #include "SteamCommon.h"
 #include <steam/steam_api.h>
 #include "port.h"
@@ -252,7 +253,7 @@ void Sys_ShutdownArgv() {}
 // The dedicated i386 engine has separate stores for the default heap
 // and the upper limit. Preserve both under Scout's GCC 5.4 build.
 #if defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 5 && __GNUC_MINOR__ == 4 && defined(__i386__)
-__attribute__((optimize("no-tree-dce", "no-gcse")))
+HLSDK_GCC_OPTIMIZE("no-tree-dce", "no-gcse")
 #endif
 void Sys_InitMemory( void )
 {

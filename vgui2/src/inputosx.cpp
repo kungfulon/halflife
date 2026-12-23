@@ -1,4 +1,5 @@
 #include "IInputInternal.h"
+#include "../../common/compiler.h"
 #include "VPanel.h"
 #include "vgui_internal.h"
 #include "vgui/IVGui.h"
@@ -424,7 +425,7 @@ void CInputWin32::UpdateMouseFocus( int x, int y )
 				}
 			}
 
-			if ( __builtin_expect( !focus, 1 ) )
+			if ( HLSDK_LIKELY( !focus ) )
 				focus = (VPanel *)((VPanel *)g_pSurface->GetEmbeddedPanel())->Client()->IsWithinTraverse( x, y, false );
 		}
 	}

@@ -1,4 +1,5 @@
 #include "vgui_controls/PHandle.h"
+#include "../../common/compiler.h"
 #include "vgui_controls/Tooltip.h"
 #include "vgui_controls/Panel.h"
 #include "vgui_controls/Controls.h"
@@ -19,7 +20,9 @@
 
 using namespace vgui2;
 
-__attribute__((no_reorder)) const char *Panel::GetPanelClassName();
+#if HLSDK_GCC_NO_REORDER
+HLSDK_NO_REORDER const char *Panel::GetPanelClassName();
+#endif
 
 void PreparePanelMessageMap( PanelMessageMap *panelMap );
 
@@ -102,14 +105,14 @@ void Panel::SetName( const char *panelName )
 	}
 }
 
-__attribute__((no_reorder)) const char *Panel::GetName()
+HLSDK_NO_REORDER const char *Panel::GetName()
 {
 	return _panelName ? _panelName : "";
 }
 
 
 
-__attribute__((no_reorder)) const char *Panel::GetClassName()
+HLSDK_NO_REORDER const char *Panel::GetClassName()
 {
 	PanelMessageMap *panelMap = GetMessageMap();
 	return panelMap ? panelMap->pfnClassName() : "Panel";
@@ -333,7 +336,7 @@ void Panel::PaintBuildOverlay()
 
 bool Panel::IsOpaque()
 {
-	return __builtin_expect( IsVisible(), 1 ) && _paintBackgroundEnabled && _bgColor[3] == 255;
+	return HLSDK_LIKELY( IsVisible() ) && _paintBackgroundEnabled && _bgColor[3] == 255;
 }
 
 
@@ -343,7 +346,7 @@ bool Panel::IsOpaque()
 
 
 
-__attribute__((no_reorder)) void Panel::OnSizeChanged( int newWide, int newTall )
+HLSDK_NO_REORDER void Panel::OnSizeChanged( int newWide, int newTall )
 {
 	InvalidateLayout( false, false );
 }
@@ -416,14 +419,14 @@ void Panel::CallParentFunction( KeyValues *message )
 }
 
 
-__attribute__((no_reorder)) void Panel::SetAutoDelete( bool state )
+HLSDK_NO_REORDER void Panel::SetAutoDelete( bool state )
 {
 	_autoDelete = state;
 }
 
 
 
-__attribute__((no_reorder)) bool Panel::IsAutoDeleteSet()
+HLSDK_NO_REORDER bool Panel::IsAutoDeleteSet()
 {
 	return _autoDelete;
 }
@@ -436,7 +439,7 @@ __attribute__((no_reorder)) bool Panel::IsAutoDeleteSet()
 
 
 
-__attribute__((no_reorder)) void Panel::SetScheme( HScheme scheme )
+HLSDK_NO_REORDER void Panel::SetScheme( HScheme scheme )
 {
 	if ( m_iScheme != scheme )
 	{
@@ -446,7 +449,7 @@ __attribute__((no_reorder)) void Panel::SetScheme( HScheme scheme )
 
 
 
-__attribute__((no_reorder)) Panel *Panel::HasHotkey( wchar_t key )
+HLSDK_NO_REORDER Panel *Panel::HasHotkey( wchar_t key )
 {
 	return NULL;
 }
@@ -623,33 +626,33 @@ void Panel::InternalSetCursor()
 
 
 
-__attribute__((no_reorder)) void Panel::OnCursorMoved( int x, int y )
+HLSDK_NO_REORDER void Panel::OnCursorMoved( int x, int y )
 {
 }
 
-__attribute__((no_reorder)) void Panel::OnChildAdded( VPANEL child )
-{
-}
-
-
-
-
-
-
-
-__attribute__((no_reorder)) void Panel::OnMousePressed( MouseCode code )
+HLSDK_NO_REORDER void Panel::OnChildAdded( VPANEL child )
 {
 }
 
 
 
-__attribute__((no_reorder)) void Panel::OnMouseDoublePressed( MouseCode code )
+
+
+
+
+HLSDK_NO_REORDER void Panel::OnMousePressed( MouseCode code )
 {
 }
 
 
 
-__attribute__((no_reorder)) void Panel::OnMouseReleased( MouseCode code )
+HLSDK_NO_REORDER void Panel::OnMouseDoublePressed( MouseCode code )
+{
+}
+
+
+
+HLSDK_NO_REORDER void Panel::OnMouseReleased( MouseCode code )
 {
 }
 
@@ -808,14 +811,14 @@ void Panel::MakePopup( bool showTaskbarIcon, bool disabled )
 }
 
 
-__attribute__((no_reorder)) void Panel::SetCursor( HCursor cursor )
+HLSDK_NO_REORDER void Panel::SetCursor( HCursor cursor )
 {
 	_cursor = cursor;
 }
 
 
 
-__attribute__((no_reorder)) HCursor Panel::GetCursor()
+HLSDK_NO_REORDER HCursor Panel::GetCursor()
 {
 	return _cursor;
 }
@@ -892,7 +895,7 @@ void Panel::OnRequestFocus( VPANEL subFocus, VPANEL defaultPanel )
 }
 
 
-__attribute__((no_reorder)) VPANEL Panel::GetCurrentKeyFocus()
+HLSDK_NO_REORDER VPANEL Panel::GetCurrentKeyFocus()
 {
 	return 0;
 }
@@ -904,21 +907,21 @@ __attribute__((no_reorder)) VPANEL Panel::GetCurrentKeyFocus()
 
 
 
-__attribute__((no_reorder)) void Panel::SetTabPosition( int position )
+HLSDK_NO_REORDER void Panel::SetTabPosition( int position )
 {
 	_tabPosition = position;
 }
 
 
 
-__attribute__((no_reorder)) int Panel::GetTabPosition()
+HLSDK_NO_REORDER int Panel::GetTabPosition()
 {
 	return _tabPosition;
 }
 
 
 
-__attribute__((no_reorder)) void Panel::InternalFocusChanged( bool lost )
+HLSDK_NO_REORDER void Panel::InternalFocusChanged( bool lost )
 {
 }
 
@@ -936,35 +939,35 @@ __attribute__((no_reorder)) void Panel::InternalFocusChanged( bool lost )
 
 
 
-__attribute__((no_reorder)) IBorder *Panel::GetBorder()
+HLSDK_NO_REORDER IBorder *Panel::GetBorder()
 {
 	return _border;
 }
 
 
 
-__attribute__((no_reorder)) void Panel::SetPaintBorderEnabled( bool state )
+HLSDK_NO_REORDER void Panel::SetPaintBorderEnabled( bool state )
 {
 	_paintBorderEnabled = state;
 }
 
 
 
-__attribute__((no_reorder)) void Panel::SetPaintBackgroundEnabled( bool state )
+HLSDK_NO_REORDER void Panel::SetPaintBackgroundEnabled( bool state )
 {
 	_paintBackgroundEnabled = state;
 }
 
 
 
-__attribute__((no_reorder)) void Panel::SetPaintEnabled( bool state )
+HLSDK_NO_REORDER void Panel::SetPaintEnabled( bool state )
 {
 	_paintEnabled = state;
 }
 
 
 
-__attribute__((no_reorder)) void Panel::SetPostChildPaintEnabled( bool state )
+HLSDK_NO_REORDER void Panel::SetPostChildPaintEnabled( bool state )
 {
 	_postChildPaintEnabled = state;
 }
@@ -1019,7 +1022,7 @@ void Panel::SetTall( int tall )
 }
 
 
-__attribute__((no_reorder)) void Panel::SetBuildGroup( BuildGroup *buildGroup )
+HLSDK_NO_REORDER void Panel::SetBuildGroup( BuildGroup *buildGroup )
 {
 	_buildGroup = buildGroup;
 	buildGroup->PanelAdded( this );
@@ -1027,7 +1030,7 @@ __attribute__((no_reorder)) void Panel::SetBuildGroup( BuildGroup *buildGroup )
 
 
 
-__attribute__((no_reorder)) bool Panel::IsBuildGroupEnabled()
+HLSDK_NO_REORDER bool Panel::IsBuildGroupEnabled()
 {
 	if ( _buildGroup )
 		return _buildGroup->IsEnabled();
@@ -1036,28 +1039,28 @@ __attribute__((no_reorder)) bool Panel::IsBuildGroupEnabled()
 
 
 
-__attribute__((no_reorder)) void Panel::SetBgColor( Color color )
+HLSDK_NO_REORDER void Panel::SetBgColor( Color color )
 {
 	_bgColor = color;
 }
 
 
 
-__attribute__((no_reorder)) void Panel::SetFgColor( Color color )
+HLSDK_NO_REORDER void Panel::SetFgColor( Color color )
 {
 	_fgColor = color;
 }
 
 
 
-__attribute__((no_reorder)) Color Panel::GetBgColor()
+HLSDK_NO_REORDER Color Panel::GetBgColor()
 {
 	return _bgColor;
 }
 
 
 
-__attribute__((no_reorder)) Color Panel::GetFgColor()
+HLSDK_NO_REORDER Color Panel::GetFgColor()
 {
 	return _fgColor;
 }
@@ -1122,7 +1125,7 @@ void Panel::OnKillFocus()
 
 
 
-__attribute__((no_reorder)) bool Panel::IsLayoutInvalid()
+HLSDK_NO_REORDER bool Panel::IsLayoutInvalid()
 {
 	return _needsLayout;
 }
@@ -1279,7 +1282,7 @@ void Panel::ApplySettings( KeyValues *inResourceData )
 }
 
 
-__attribute__((no_reorder)) bool Panel::IsProportional()
+HLSDK_NO_REORDER bool Panel::IsProportional()
 {
 	if ( m_bProportional )
 		return true;
@@ -1366,115 +1369,115 @@ void Panel::GetSettings( KeyValues *outResourceData )
 }
 
 
-__attribute__((no_reorder)) Color Panel::GetSchemeColor( const char *keyName, IScheme *pScheme )
+HLSDK_NO_REORDER Color Panel::GetSchemeColor( const char *keyName, IScheme *pScheme )
 {
 	return pScheme->GetColor( keyName, Color( 255, 255, 255, 255 ) );
 }
 
 
 
-__attribute__((no_reorder)) Color Panel::GetSchemeColor( const char *keyName, Color defaultColor, IScheme *pScheme )
+HLSDK_NO_REORDER Color Panel::GetSchemeColor( const char *keyName, Color defaultColor, IScheme *pScheme )
 {
 	return pScheme->GetColor( keyName, defaultColor );
 }
 
 
-__attribute__((no_reorder)) const char *Panel::GetDescription()
+HLSDK_NO_REORDER const char *Panel::GetDescription()
 {
 	const char * const panelDescription = "string fieldName, int xpos, int ypos, int wide, int tall, bool visible, bool enabled, int tabPosition, corner pinCorner, autoresize autoResize, string tooltiptext, bool paintbackground";
 	return panelDescription;
 }
-__attribute__((no_reorder)) void Panel::OnCommand( const char *command )
+HLSDK_NO_REORDER void Panel::OnCommand( const char *command )
 {
 }
 
 
 
-__attribute__((no_reorder)) void Panel::ApplyUserConfigSettings( KeyValues *userConfig )
+HLSDK_NO_REORDER void Panel::ApplyUserConfigSettings( KeyValues *userConfig )
 {
 }
 
 
 
-__attribute__((no_reorder)) void Panel::GetUserConfigSettings( KeyValues *userConfig )
+HLSDK_NO_REORDER void Panel::GetUserConfigSettings( KeyValues *userConfig )
 {
 }
 
 
 
-__attribute__((no_reorder)) bool Panel::HasUserConfigSettings()
+HLSDK_NO_REORDER bool Panel::HasUserConfigSettings()
 {
 	return false;
 }
 
 
 
-__attribute__((no_reorder)) void Panel::InternalInvalidateLayout()
+HLSDK_NO_REORDER void Panel::InternalInvalidateLayout()
 {
 	InvalidateLayout( false, false );
 }
 
-__attribute__((no_reorder)) void Panel::Paint()
+HLSDK_NO_REORDER void Panel::Paint()
 {
 }
 
-__attribute__((no_reorder)) void Panel::PostChildPaint()
+HLSDK_NO_REORDER void Panel::PostChildPaint()
 {
 }
 
-__attribute__((no_reorder)) void Panel::OnThink()
+HLSDK_NO_REORDER void Panel::OnThink()
 {
 }
 
-__attribute__((no_reorder)) void Panel::OnCursorEntered()
+HLSDK_NO_REORDER void Panel::OnCursorEntered()
 {
 }
 
-__attribute__((no_reorder)) void Panel::OnCursorExited()
+HLSDK_NO_REORDER void Panel::OnCursorExited()
 {
 }
 
-__attribute__((no_reorder)) void Panel::PerformLayout()
-{
-}
-
-
-
-__attribute__((no_reorder)) void Panel::OnMove()
+HLSDK_NO_REORDER void Panel::PerformLayout()
 {
 }
 
 
 
-__attribute__((no_reorder)) void Panel::OnTick()
+HLSDK_NO_REORDER void Panel::OnMove()
 {
 }
 
 
 
-__attribute__((no_reorder)) void *Panel::QueryInterface( EInterfaceID id )
+HLSDK_NO_REORDER void Panel::OnTick()
+{
+}
+
+
+
+HLSDK_NO_REORDER void *Panel::QueryInterface( EInterfaceID id )
 {
 	return id == ICLIENTPANEL_STANDARD_INTERFACE ? this : NULL;
 }
 
 
 
-__attribute__((no_reorder)) PanelMap_t *Panel::GetPanelMap()
+HLSDK_NO_REORDER PanelMap_t *Panel::GetPanelMap()
 {
 	return &m_PanelMap;
 }
 
-__attribute__((no_reorder)) bool Panel::SetInfo( KeyValues *inputData )
+HLSDK_NO_REORDER bool Panel::SetInfo( KeyValues *inputData )
 {
 	return false;
 }
 
-__attribute__((no_reorder)) void Panel::DeletePanel()
+HLSDK_NO_REORDER void Panel::DeletePanel()
 {
 	delete this;
 }
 
-__attribute__((no_reorder)) void Panel::OnDelete()
+HLSDK_NO_REORDER void Panel::OnDelete()
 {
 	delete this;
 }
@@ -1498,15 +1501,15 @@ private:
 };
 
 // The comparator and destructor have distinct positions in the original unwind table.
-template __attribute__((no_reorder)) bool CUtlDict<CPanelMessageMapDictionary::PanelMessageMapDictionaryEntry, int>::DictLessFunc(
+template HLSDK_NO_REORDER bool CUtlDict<CPanelMessageMapDictionary::PanelMessageMapDictionaryEntry, int>::DictLessFunc(
 	const DictElement_t &, const DictElement_t & );
 
-__attribute__((no_reorder)) const char *Panel::GetModuleName()
+HLSDK_NO_REORDER const char *Panel::GetModuleName()
 {
 	return GetControlsModuleName();
 }
 
-__attribute__((no_reorder)) void Panel::OnMouseCaptureLost()
+HLSDK_NO_REORDER void Panel::OnMouseCaptureLost()
 {
 	if ( m_pTooltips )
 	{
@@ -1514,7 +1517,7 @@ __attribute__((no_reorder)) void Panel::OnMouseCaptureLost()
 	}
 }
 
-__attribute__((no_reorder)) HScheme Panel::GetScheme()
+HLSDK_NO_REORDER HScheme Panel::GetScheme()
 {
 	if ( m_iScheme )
 	{
@@ -1527,7 +1530,7 @@ __attribute__((no_reorder)) HScheme Panel::GetScheme()
 	return scheme()->GetDefaultScheme();
 }
 
-__attribute__((no_reorder)) bool Panel::RequestInfo( KeyValues *outputData )
+HLSDK_NO_REORDER bool Panel::RequestInfo( KeyValues *outputData )
 {
 	if ( GetVParent() )
 	{
@@ -1536,7 +1539,7 @@ __attribute__((no_reorder)) bool Panel::RequestInfo( KeyValues *outputData )
 	return false;
 }
 
-__attribute__((no_reorder)) void Panel::SetParent( Panel *newParent )
+HLSDK_NO_REORDER void Panel::SetParent( Panel *newParent )
 {
 	if ( newParent )
 	{
@@ -1548,7 +1551,7 @@ __attribute__((no_reorder)) void Panel::SetParent( Panel *newParent )
 	}
 }
 
-__attribute__((no_reorder)) void Panel::SetParent( VPANEL newParent )
+HLSDK_NO_REORDER void Panel::SetParent( VPANEL newParent )
 {
 	if ( newParent )
 	{
@@ -1572,7 +1575,7 @@ __attribute__((no_reorder)) void Panel::SetParent( VPANEL newParent )
 	}
 }
 
-__attribute__((no_reorder)) Panel::~Panel()
+HLSDK_NO_REORDER Panel::~Panel()
 {
 	_autoDelete = false;
 	_markedForDeletion = true;
@@ -1594,38 +1597,38 @@ __attribute__((no_reorder)) Panel::~Panel()
 	_vpanel = 0;
 }
 
-__attribute__((no_reorder)) bool Panel::IsVisible()
+HLSDK_NO_REORDER bool Panel::IsVisible()
 {
 	return ipanel()->IsVisible( GetVPanel() );
 }
 
-__attribute__((no_reorder)) bool Panel::IsEnabled()
+HLSDK_NO_REORDER bool Panel::IsEnabled()
 {
 	return ipanel()->IsEnabled( GetVPanel() );
 }
 
-__attribute__((no_reorder)) bool Panel::IsPopup()
+HLSDK_NO_REORDER bool Panel::IsPopup()
 {
 	return ipanel()->IsPopup( GetVPanel() );
 }
 
-__attribute__((no_reorder)) void Panel::Repaint()
+HLSDK_NO_REORDER void Panel::Repaint()
 {
 	_needsRepaint = true;
 	surface()->Invalidate( GetVPanel() );
 }
 
-__attribute__((no_reorder)) void Panel::PaintBorder()
+HLSDK_NO_REORDER void Panel::PaintBorder()
 {
 	_border->Paint( GetVPanel() );
 }
 
-__attribute__((no_reorder)) VPANEL Panel::GetVParent()
+HLSDK_NO_REORDER VPANEL Panel::GetVParent()
 {
 	return ipanel()->GetParent( GetVPanel() );
 }
 
-__attribute__((no_reorder)) Panel *Panel::GetParent()
+HLSDK_NO_REORDER Panel *Panel::GetParent()
 {
 	VPANEL parent = ipanel()->GetParent( GetVPanel() );
 	if ( parent )
@@ -1636,7 +1639,7 @@ __attribute__((no_reorder)) Panel *Panel::GetParent()
 	return NULL;
 }
 
-__attribute__((no_reorder)) bool Panel::RequestFocusNext( VPANEL panel )
+HLSDK_NO_REORDER bool Panel::RequestFocusNext( VPANEL panel )
 {
 	if ( GetVParent() )
 	{
@@ -1645,7 +1648,7 @@ __attribute__((no_reorder)) bool Panel::RequestFocusNext( VPANEL panel )
 	return false;
 }
 
-__attribute__((no_reorder)) bool Panel::RequestFocusPrev( VPANEL panel )
+HLSDK_NO_REORDER bool Panel::RequestFocusPrev( VPANEL panel )
 {
 	if ( GetVParent() )
 	{
@@ -1654,7 +1657,7 @@ __attribute__((no_reorder)) bool Panel::RequestFocusPrev( VPANEL panel )
 	return false;
 }
 
-__attribute__((no_reorder)) void Panel::MarkForDeletion()
+HLSDK_NO_REORDER void Panel::MarkForDeletion()
 {
 	if ( !_markedForDeletion )
 	{
@@ -1671,9 +1674,9 @@ __attribute__((no_reorder)) void Panel::MarkForDeletion()
 	}
 }
 
-__attribute__((no_reorder)) bool Panel::HasParent( VPANEL potentialParent )
+HLSDK_NO_REORDER bool Panel::HasParent( VPANEL potentialParent )
 {
-	return potentialParent ? __builtin_expect( ipanel()->HasParent( GetVPanel(), potentialParent ), 0 ) : false;
+	return potentialParent ? HLSDK_UNLIKELY( ipanel()->HasParent( GetVPanel(), potentialParent ) ) : false;
 }
 
 
@@ -1946,14 +1949,14 @@ bool Panel::RequestInfoFromChild( const char *childName, KeyValues *outputData )
 }
 
 
-__attribute__((no_reorder)) void Panel::PostMessage( Panel *target, KeyValues *message, float delay )
+HLSDK_NO_REORDER void Panel::PostMessage( Panel *target, KeyValues *message, float delay )
 {
 	ivgui()->PostMessage( target->GetVPanel(), message, GetVPanel(), delay );
 }
 
 
 
-__attribute__((no_reorder)) void Panel::PostMessage( VPANEL target, KeyValues *message, float delaySeconds )
+HLSDK_NO_REORDER void Panel::PostMessage( VPANEL target, KeyValues *message, float delaySeconds )
 {
 	ivgui()->PostMessage( target, message, GetVPanel(), delaySeconds );
 }
@@ -2073,7 +2076,7 @@ void Panel::SetProportional( bool state )
 }
 
 
-__attribute__((no_reorder)) void Panel::SetMouseInputEnabled( bool state )
+HLSDK_NO_REORDER void Panel::SetMouseInputEnabled( bool state )
 {
 	ipanel()->SetMouseInputEnabled( GetVPanel(), state );
 	surface()->CalculateMouseVisible();
@@ -2081,19 +2084,19 @@ __attribute__((no_reorder)) void Panel::SetMouseInputEnabled( bool state )
 
 
 
-__attribute__((no_reorder)) bool Panel::IsKeyBoardInputEnabled()
+HLSDK_NO_REORDER bool Panel::IsKeyBoardInputEnabled()
 {
 	return ipanel()->IsKeyBoardInputEnabled( GetVPanel() );
 }
 
 
 
-__attribute__((no_reorder)) bool Panel::IsMouseInputEnabled()
+HLSDK_NO_REORDER bool Panel::IsMouseInputEnabled()
 {
 	return ipanel()->IsMouseInputEnabled( GetVPanel() );
 }
 
-__attribute__((no_reorder)) void Panel::AddActionSignalTarget( Panel *messageTarget )
+HLSDK_NO_REORDER void Panel::AddActionSignalTarget( Panel *messageTarget )
 {
 	HPanel target = ivgui()->PanelToHandle( messageTarget->GetVPanel() );
 	if ( !_actionSignalTargetDar.HasElement( target ) )
@@ -2102,12 +2105,12 @@ __attribute__((no_reorder)) void Panel::AddActionSignalTarget( Panel *messageTar
 	}
 }
 
-__attribute__((no_reorder)) void Panel::RemoveActionSignalTarget( Panel *oldTarget )
+HLSDK_NO_REORDER void Panel::RemoveActionSignalTarget( Panel *oldTarget )
 {
 	_actionSignalTargetDar.RemoveElement( ivgui()->PanelToHandle( oldTarget->GetVPanel() ) );
 }
 
-__attribute__((no_reorder)) void Panel::PostActionSignal( KeyValues *message )
+HLSDK_NO_REORDER void Panel::PostActionSignal( KeyValues *message )
 {
 	message->SetPtr( "panel", this );
 	int i;
@@ -2133,7 +2136,7 @@ __attribute__((no_reorder)) void Panel::PostActionSignal( KeyValues *message )
 	}
 }
 
-__attribute__((no_reorder)) void Panel::SetBorder( IBorder *border )
+HLSDK_NO_REORDER void Panel::SetBorder( IBorder *border )
 {
 	_border = border;
 	if ( border )
@@ -2148,27 +2151,27 @@ __attribute__((no_reorder)) void Panel::SetBorder( IBorder *border )
 	}
 }
 
-__attribute__((no_reorder)) void Panel::GetInset( int &left, int &top, int &right, int &bottom )
+HLSDK_NO_REORDER void Panel::GetInset( int &left, int &top, int &right, int &bottom )
 {
 	ipanel()->GetInset( GetVPanel(), left, top, right, bottom );
 }
 
-__attribute__((no_reorder)) void Panel::RequestFocus( int direction )
+HLSDK_NO_REORDER void Panel::RequestFocus( int direction )
 {
 	OnRequestFocus( GetVPanel(), 0 );
 }
 
-__attribute__((no_reorder)) bool Panel::HasFocus()
+HLSDK_NO_REORDER bool Panel::HasFocus()
 {
 	return input()->GetFocus() == GetVPanel();
 }
 
-__attribute__((no_reorder)) void Panel::GetClipRect( int &x0, int &y0, int &x1, int &y1 )
+HLSDK_NO_REORDER void Panel::GetClipRect( int &x0, int &y0, int &x1, int &y1 )
 {
 	ipanel()->GetClipRect( GetVPanel(), x0, y0, x1, y1 );
 }
 
-__attribute__((no_reorder)) bool Panel::IsCursorNone()
+HLSDK_NO_REORDER bool Panel::IsCursorNone()
 {
 	HCursor cursor = GetCursor();
 	if ( !cursor )
@@ -2178,7 +2181,7 @@ __attribute__((no_reorder)) bool Panel::IsCursorNone()
 	return false;
 }
 
-__attribute__((no_reorder)) void Panel::Think()
+HLSDK_NO_REORDER void Panel::Think()
 {
 	OnThink();
 	if ( IsVisible() )
@@ -2194,7 +2197,7 @@ __attribute__((no_reorder)) void Panel::Think()
 	}
 }
 
-__attribute__((no_reorder)) void Panel::SetScheme( const char *tag )
+HLSDK_NO_REORDER void Panel::SetScheme( const char *tag )
 {
 	if ( tag[0] && scheme()->GetScheme( tag ) )
 	{
@@ -2202,9 +2205,9 @@ __attribute__((no_reorder)) void Panel::SetScheme( const char *tag )
 	}
 }
 
-__attribute__((no_reorder)) inline CPanelMessageMapDictionary::~CPanelMessageMapDictionary() = default;
+HLSDK_NO_REORDER inline CPanelMessageMapDictionary::~CPanelMessageMapDictionary() = default;
 
-__attribute__((no_reorder)) void Panel::AddActionSignalTarget( VPANEL messageTarget )
+HLSDK_NO_REORDER void Panel::AddActionSignalTarget( VPANEL messageTarget )
 {
 	HPanel target = ivgui()->PanelToHandle( messageTarget );
 	if ( !_actionSignalTargetDar.HasElement( target ) )
@@ -2260,7 +2263,7 @@ void Panel::SetKeyBoardInputEnabled( bool state )
 	}
 }
 
-__attribute__((no_reorder)) void Panel::InternalMousePressed( int code )
+HLSDK_NO_REORDER void Panel::InternalMousePressed( int code )
 {
 	if ( !IsCursorNone() && IsMouseInputEnabled() )
 	{
@@ -2275,7 +2278,7 @@ __attribute__((no_reorder)) void Panel::InternalMousePressed( int code )
 	}
 }
 
-__attribute__((no_reorder)) void Panel::InternalMouseDoublePressed( int code )
+HLSDK_NO_REORDER void Panel::InternalMouseDoublePressed( int code )
 {
 	if ( !IsCursorNone() && IsMouseInputEnabled() )
 	{
@@ -2290,7 +2293,7 @@ __attribute__((no_reorder)) void Panel::InternalMouseDoublePressed( int code )
 	}
 }
 
-__attribute__((no_reorder)) void Panel::InternalMouseReleased( int code )
+HLSDK_NO_REORDER void Panel::InternalMouseReleased( int code )
 {
 	if ( !IsCursorNone() && IsMouseInputEnabled() )
 	{

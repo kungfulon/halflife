@@ -1,4 +1,5 @@
 #include "hud.h"
+#include "../../common/compiler.h"
 #include "vgui_worldmap_missionselect.h"
 #include "highlightbutton.h"
 #include "vgui_worldmap.h"
@@ -294,7 +295,7 @@ void CWorldMap::OnCommand( const char *buttonCommand )
 	if ( !strcasecmp( buttonCommand, "resume" ) || ( curMap && strstr( curMap, buttonCommand ) ) )
 		snprintf( command, sizeof( command ), "unpause\n" );
 	// Inferred cold path for selection from the mission list.
-	else if ( __builtin_expect( map != NULL, 0 ) && mission )
+	else if ( HLSDK_UNLIKELY( map != NULL ) && mission )
 		m_pMissionSelect->Open( mission, map );
 
 	if ( command[0] )

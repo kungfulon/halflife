@@ -1,4 +1,5 @@
 #include <tier0/vprof.h>
+#include "../common/compiler.h"
 #include <tier0/dbg.h>
 #include <algorithm>
 #include <map>
@@ -104,7 +105,7 @@ void CVProfNode::Pause()
 
 // Scout leaves both recursive calls out of line in this traversal.
 #if defined( __GNUC__ ) && __GNUC__ == 5 && defined( __i386__ )
-__attribute__((noinline))
+HLSDK_NO_INLINE
 #endif
 void CVProfNode::Resume()
 {
@@ -158,7 +159,7 @@ void CVProfNode::MarkFrame()
 // Inferred Scout setting. This, together with CollectTimes, reproduces the
 // exact recursive inlining decisions for the node destructor in FreeNodes_R.
 #if defined( __GNUC__ ) && __GNUC__ == 5 && defined( __i386__ )
-__attribute__((optimize("no-tree-fre")))
+HLSDK_GCC_OPTIMIZE("no-tree-fre")
 #endif
 void CVProfNode::ResetPeak()
 {

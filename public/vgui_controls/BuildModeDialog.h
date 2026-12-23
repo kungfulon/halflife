@@ -5,6 +5,7 @@
 #endif
 
 #include "vgui_controls/Panel.h"
+#include "../../common/compiler.h"
 #include "UtlVector.h"
 #include "vgui/Dar.h"
 #include "vgui_controls/Frame.h"
@@ -271,7 +272,7 @@ inline void BuildModeDialog::AddToMap( const char *scriptname, MessageFunc_t fun
     entry.secondParamSymbol = 0;
     map->entries.AddToTail( entry );
 }
-__attribute__((no_reorder)) inline const char *BuildModeDialog::GetPanelClassName() { return "BuildModeDialog"; }
+HLSDK_NO_REORDER inline const char *BuildModeDialog::GetPanelClassName() { return "BuildModeDialog"; }
 inline const char *BuildModeDialog::GetPanelBaseClassName() { return "Frame"; }
 }
 

@@ -16,6 +16,7 @@
 // Squadmonster  functions
 //=========================================================
 #include "extdll.h"
+#include "../../common/compiler.h"
 #include "util.h"
 #include "cbase.h"
 #include "nodes.h"
@@ -665,7 +666,7 @@ CNode *CSquadMonster::HasValidSpecialCoverNode()
 
 	// The early return and repeated count check are inferred. Scout
 	// removes the repetition when arranging the three trace paths.
-	if ( __builtin_expect( NumNodes <= 0, 0 ) )
+	if ( HLSDK_UNLIKELY( NumNodes <= 0 ) )
 		return NULL;
 
 	for ( i = 0; i < NumNodes; i++ )

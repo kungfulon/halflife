@@ -1,4 +1,5 @@
 #include "vgui_controls/BuildGroup.h"
+
 #include "vgui_controls/Panel.h"
 #include "vgui_controls/Label.h"
 #include "vgui_controls/EditablePanel.h"
@@ -36,8 +37,8 @@ BuildGroup::BuildGroup( Panel *parentPanel, Panel *contextPanel )
 		_rulerNumber[i] = NULL;
 	}
 	SetContextPanel( contextPanel );
-	__builtin_memset( &_controlGroup, 0, sizeof( _controlGroup ) );
-	__builtin_memset( &_groupDeltaX, 0, sizeof( _groupDeltaX ) );
+	memset( &_controlGroup, 0, sizeof( _controlGroup ) );
+	memset( &_groupDeltaX, 0, sizeof( _groupDeltaX ) );
 	_showRulers = false;
 }
 
@@ -393,7 +394,7 @@ void BuildGroup::KeyCodeTyped( KeyCode code, Panel *panel )
 		}
 
 		// Check the dialog handle again before sending the updates.
-		if ( __builtin_expect( m_hBuildDialog ? 1 : 0, 1 ) )
+		if ( m_hBuildDialog )
 		{
 			// The current selection can differ from the panel passed in.
 			KeyValues *keyval = new KeyValues( "SetActiveControl" );

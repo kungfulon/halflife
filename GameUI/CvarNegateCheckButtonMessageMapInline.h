@@ -1,7 +1,9 @@
 #ifndef GAMEUI_CVARNEGATECHECKBUTTON_MESSAGE_MAP_INLINE_H
 #define GAMEUI_CVARNEGATECHECKBUTTON_MESSAGE_MAP_INLINE_H
 
-__attribute__((no_reorder)) inline vgui2::PanelMessageMap *CCvarNegateCheckButton::GetMessageMap()
+#include "../common/compiler.h"
+
+HLSDK_NO_REORDER inline vgui2::PanelMessageMap *CCvarNegateCheckButton::GetMessageMap()
 {
 	static vgui2::PanelMessageMap *s_pMap = vgui2::FindOrAddPanelMessageMap( "CCvarNegateCheckButton" );
 	return s_pMap;

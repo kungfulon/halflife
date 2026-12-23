@@ -1,4 +1,5 @@
 #include "BaseFileSystem.h"
+#include "../../common/compiler.h"
 #include "characterset.h"
 #include <alloca.h>
 #include <time.h>
@@ -1345,7 +1346,7 @@ static void InitializeCharacterSets()
 
 // Keep the parser in one body under Scout. GCC otherwise splits and
 // reinlines its token loop, changing the order of the virtual methods.
-__attribute__((noclone))
+HLSDK_NO_CLONE
 char *CBaseFileSystem::ParseFile( char *pFileBytes, char *pToken, bool *pWasQuoted )
 {
 	if ( pWasQuoted )

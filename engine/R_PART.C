@@ -1,4 +1,5 @@
 #include "engine_common.h"
+#include "../common/compiler.h"
 #ifdef SW_ENGINE
 #include "client.h"
 #include "model.h"
@@ -1940,7 +1941,7 @@ void R_DrawCylinder( vec_t *source, vec_t *delta, float width, float scale, floa
 // Inferred Scout setting. Keep the Z component of each subtraction
 // through tree optimization. Both results are discarded before drawing.
 #if !defined(SW_ENGINE) && defined(__i386__) && defined(__GNUC__) && __GNUC__ == 5 && __GNUC_MINOR__ == 4
-__attribute__((optimize("no-tree-dse")))
+HLSDK_GCC_OPTIMIZE("no-tree-dse")
 #endif
 void R_DrawBeamFollow( BEAM *pbeam )
 {

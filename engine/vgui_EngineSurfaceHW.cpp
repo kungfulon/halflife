@@ -1,4 +1,5 @@
 #include <algorithm>
+#include "../common/compiler.h"
 #include <SDL2/SDL.h>
 #include "quakedef.h"
 #include "port.h"
@@ -117,7 +118,7 @@ bool IntersectRect( RECT *dest, const RECT *src1, const RECT *src2 )
 	// the glyph and filled rectangle paths when inlining this test.
 	if ( IsRectEmpty( src1 ) || IsRectEmpty( src2 ) ||
 		src1->left >= src2->right || src1->right <= src2->left ||
-		src1->top >= src2->bottom || __builtin_expect( src2->top >= src1->bottom, 0 ) )
+		src1->top >= src2->bottom || HLSDK_UNLIKELY( src2->top >= src1->bottom ) )
 	{
 		dest->left = dest->top = dest->right = dest->bottom = 0;
 		return false;

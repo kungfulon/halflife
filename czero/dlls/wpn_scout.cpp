@@ -1,4 +1,5 @@
 #include "extdll.h"
+#include "../../common/compiler.h"
 #include "util.h"
 #include "cbase.h"
 #include "player.h"
@@ -151,7 +152,7 @@ void CSCOUT::Reload( void )
 
 	iResult = DefaultReload( 10, SCOUT_RELOAD, 2.0 );
 
-	if ( __builtin_expect( iResult != 0, true ) )
+	if ( HLSDK_LIKELY( iResult != 0 ) )
 	{
 		if ( m_pPlayer->m_iFOV != 90 )
 		{

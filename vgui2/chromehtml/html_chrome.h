@@ -5,6 +5,7 @@
 #endif
 
 #include "html/ichromehtmlwrapper.h"
+#include "../../common/compiler.h"
 #include "html/ihtmlchrome.h"
 #include "html/htmlprotobuf.h"
 #include "tier1/utlstring.h"
@@ -219,8 +220,8 @@ public:
 	void CloseBrowser();
 	// Keep these three serial accessors inline, including NSerial below.
 	// This preserves the private GCC clone names in the browser unit.
-	__attribute__((always_inline)) uint32 GetPageSerial() { return m_nPageSerial; }
-	__attribute__((always_inline)) void SetPendingPageSerial( uint32 nPageSerial ) { m_nPendingPageSerial = nPageSerial; }
+	HLSDK_FORCE_INLINE uint32 GetPageSerial() { return m_nPageSerial; }
+	HLSDK_FORCE_INLINE void SetPendingPageSerial( uint32 nPageSerial ) { m_nPendingPageSerial = nPageSerial; }
 	void SetUserAgent( const char * );
 	const char *PchCurrentURL() { return m_strCurrentUrl.String(); }
 	bool IsVisuallyNonEmpty();
@@ -241,7 +242,7 @@ public:
 	void SavePageToJPEGIfNeeded( CefRefPtr<CefBrowser> browser, const byte *pRGBA );
 	bool BPendingScreenShot() { return m_Snapshot.m_flRequestTimeout > 0.0f && m_Snapshot.m_sURLSnapshot.IsValid() && m_Snapshot.m_flRequestTimeout < Plat_FloatTime(); }
 	void SetUserAgentIdentifier( const char *pchIdent ) { m_strUserAgentIdentifier = pchIdent; }
-	__attribute__((always_inline)) uint16 NSerial() { return m_nSerial; }
+	HLSDK_FORCE_INLINE uint16 NSerial() { return m_nSerial; }
 	bool BNeedsSizeChangeResponse() { return m_bSizeChangePending; }
 	void SetSizeChangePending( bool pending ) { m_bSizeChangePending = pending; }
 	void SetBrowserAgent( CefRefPtr<CefBrowser> browser );

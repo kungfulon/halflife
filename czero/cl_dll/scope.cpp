@@ -13,6 +13,7 @@
 *
 ****/
 #include "hud.h"
+#include "../../common/compiler.h"
 #include "cl_util.h"
 #include "com_model.h"
 #include "parsemsg.h"
@@ -217,7 +218,7 @@ void CHudScope::UserCmd_NVGAdjustDown()
 int CHudScope::Draw(float flTime)
 {
 	// The branch prediction hint is inferred from the original HUD layout.
-	if (!IEngineStudio.IsHardware() || __builtin_expect(g_iUser1 && g_iUser1 != OBS_IN_EYE, 0))
+	if (!IEngineStudio.IsHardware() || HLSDK_UNLIKELY(g_iUser1 && g_iUser1 != OBS_IN_EYE))
 		return 1;
 
 	if (gHUD.m_iFOV >= 45)

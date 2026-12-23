@@ -1,5 +1,6 @@
 #define VGUI_MENU_DEFER_MESSAGE_MAP
 #include "vgui_controls/Menu.h"
+#include "../../common/compiler.h"
 #include "vgui_controls/MenuItem.h"
 #include "vgui_controls/ScrollBar.h"
 #include "vgui_controls/TextImage.h"
@@ -184,7 +185,7 @@ void Menu::PerformLayout()
 				// Align their text with checkable items.
 				child->SetTextInset( m_iCheckImageWidth, 0 );
 			}
-			else if ( __builtin_expect( child->IsCheckable(), 0 ) )
+			else if ( HLSDK_UNLIKELY( child->IsCheckable() ) )
 			{
 				child->SetTextInset( 0, 0 );
 			}
@@ -205,7 +206,7 @@ void Menu::PerformLayout()
 		_menuWide -= m_iProportionalScrollBarSize;
 	}
 
-sizeMenuItems: __attribute__((hot));
+sizeMenuItems: HLSDK_HOT_LABEL;
 	SizeMenuItems();
 
 	int extraWidth = 0;
@@ -255,7 +256,7 @@ void Menu::ForceCalculateWidth()
 //-----------------------------------------------------------------------------
 void Menu::CalculateWidth()
 {
-	if ( __builtin_expect( !_recalculateWidth, 0 ) )
+	if ( HLSDK_UNLIKELY( !_recalculateWidth ) )
 		return;
 
 	_menuWide = 0;
@@ -274,7 +275,7 @@ void Menu::CalculateWidth()
 
 	// ForceCalculateWidth also reaches this check for a fixed width.
 applyMinimum:
-	if ( __builtin_expect( m_iMinimumWidth > _menuWide, 1 ) )
+	if ( HLSDK_LIKELY( m_iMinimumWidth > _menuWide ) )
 	{
 		_menuWide = m_iMinimumWidth;
 	}
@@ -741,7 +742,7 @@ void Menu::SetUseFallbackFont( bool bState, HFont hFallback )
 
 
 // Definitions retained in original machine entry order.
-__attribute__((no_reorder)) void Menu::DeleteAllItems()
+HLSDK_NO_REORDER void Menu::DeleteAllItems()
 {
 	for ( int i = m_MenuItems.Head(); i != m_MenuItems.InvalidIndex(); i = m_MenuItems.Next( i ) )
 		m_MenuItems[i]->MarkForDeletion();
@@ -750,13 +751,13 @@ __attribute__((no_reorder)) void Menu::DeleteAllItems()
 	InvalidateLayout( false, false );
 }
 
-__attribute__((no_reorder)) void Menu::SetFixedWidth( int width ) { m_iFixedWidth = width; InvalidateLayout( false, false ); }
+HLSDK_NO_REORDER void Menu::SetFixedWidth( int width ) { m_iFixedWidth = width; InvalidateLayout( false, false ); }
 
-__attribute__((no_reorder)) void Menu::SetMenuItemHeight( int itemHeight ) { m_iMenuItemHeight = itemHeight; }
+HLSDK_NO_REORDER void Menu::SetMenuItemHeight( int itemHeight ) { m_iMenuItemHeight = itemHeight; }
 
-__attribute__((no_reorder)) void Menu::SetMenuItemBlurOffset( int itemBlurOffset ) { m_iMenuItemBlurOffset = itemBlurOffset; }
+HLSDK_NO_REORDER void Menu::SetMenuItemBlurOffset( int itemBlurOffset ) { m_iMenuItemBlurOffset = itemBlurOffset; }
 
-__attribute__((no_reorder)) void Menu::MakeItemsVisibleInScrollRange()
+HLSDK_NO_REORDER void Menu::MakeItemsVisibleInScrollRange()
 {
 	int count = 0;
 	int startItem = m_pScroller->GetValue();
@@ -781,30 +782,30 @@ __attribute__((no_reorder)) void Menu::MakeItemsVisibleInScrollRange()
 	}
 }
 
-__attribute__((no_reorder)) void Menu::SetNumberOfVisibleItems( int numItems ) { m_iNumVisibleLines = numItems; InvalidateLayout( false, false ); }
+HLSDK_NO_REORDER void Menu::SetNumberOfVisibleItems( int numItems ) { m_iNumVisibleLines = numItems; InvalidateLayout( false, false ); }
 
-__attribute__((no_reorder)) int Menu::GetInvalidMenuID() { return m_MenuItems.InvalidIndex(); }
+HLSDK_NO_REORDER int Menu::GetInvalidMenuID() { return m_MenuItems.InvalidIndex(); }
 
-__attribute__((no_reorder)) int Menu::GetActiveItem() { return m_iActivatedItem; }
+HLSDK_NO_REORDER int Menu::GetActiveItem() { return m_iActivatedItem; }
 
-__attribute__((no_reorder)) int Menu::GetItemCount() { return m_MenuItems.Count(); }
+HLSDK_NO_REORDER int Menu::GetItemCount() { return m_MenuItems.Count(); }
 
-__attribute__((no_reorder)) int Menu::GetMenuID( int index ) { return m_SortedItems.IsValidIndex( index ) ? m_SortedItems[index] : m_MenuItems.InvalidIndex(); }
+HLSDK_NO_REORDER int Menu::GetMenuID( int index ) { return m_SortedItems.IsValidIndex( index ) ? m_SortedItems[index] : m_MenuItems.InvalidIndex(); }
 
-__attribute__((no_reorder)) void Menu::AddScrollBar() { m_pScroller->SetVisible( true ); _sizedForScrollBar = true; }
+HLSDK_NO_REORDER void Menu::AddScrollBar() { m_pScroller->SetVisible( true ); _sizedForScrollBar = true; }
 
-__attribute__((no_reorder)) void Menu::RemoveScrollBar() { m_pScroller->SetVisible( false ); _sizedForScrollBar = false; }
+HLSDK_NO_REORDER void Menu::RemoveScrollBar() { m_pScroller->SetVisible( false ); _sizedForScrollBar = false; }
 
-__attribute__((no_reorder)) void Menu::OnKeyModeSet() { m_iInputMode = KEYBOARD; }
+HLSDK_NO_REORDER void Menu::OnKeyModeSet() { m_iInputMode = KEYBOARD; }
 
-__attribute__((no_reorder)) void Menu::SetFont( HFont font )
+HLSDK_NO_REORDER void Menu::SetFont( HFont font )
 {
 	m_hItemFont = font;
 	if ( font ) m_iMenuItemHeight = surface()->GetFontTall( font ) + 2;
 	InvalidateLayout( false, false );
 }
 
-__attribute__((no_reorder)) void Menu::OnCursorExitedMenuItem( int VPanel )
+HLSDK_NO_REORDER void Menu::OnCursorExitedMenuItem( int VPanel )
 {
 	VPANEL menuItem = VPanel;
 	if ( m_iInputMode == MOUSE )
@@ -814,27 +815,27 @@ __attribute__((no_reorder)) void Menu::OnCursorExitedMenuItem( int VPanel )
 	}
 }
 
-__attribute__((no_reorder)) void Menu::OnCommand( const char *command )
+HLSDK_NO_REORDER void Menu::OnCommand( const char *command )
 {
 	PostActionSignal( new KeyValues( "Command", "command", command ) );
 	Panel::OnCommand( command );
 }
 
-__attribute__((no_reorder)) void Menu::SetBorder( IBorder *border ) { Panel::SetBorder( border ); }
+HLSDK_NO_REORDER void Menu::SetBorder( IBorder *border ) { Panel::SetBorder( border ); }
 
-__attribute__((no_reorder)) void Menu::SetItemEnabled( const char *itemName, bool state )
+HLSDK_NO_REORDER void Menu::SetItemEnabled( const char *itemName, bool state )
 {
 	for ( int i = m_MenuItems.Head(); i != m_MenuItems.InvalidIndex(); i = m_MenuItems.Next( i ) )
 		if ( !strcasecmp( itemName, m_MenuItems[i]->GetName() ) ) m_MenuItems[i]->SetEnabled( state );
 }
 
-__attribute__((no_reorder)) void Menu::SetItemVisible( const char *itemName, bool state )
+HLSDK_NO_REORDER void Menu::SetItemVisible( const char *itemName, bool state )
 {
 	for ( int i = m_MenuItems.Head(); i != m_MenuItems.InvalidIndex(); i = m_MenuItems.Next( i ) )
 		if ( !strcasecmp( itemName, m_MenuItems[i]->GetName() ) ) m_MenuItems[i]->SetVisible( state );
 }
 
-__attribute__((no_reorder)) void Menu::OnCursorMoved( int x, int y )
+HLSDK_NO_REORDER void Menu::OnCursorMoved( int x, int y )
 {
 	m_iInputMode = MOUSE;
 	Panel::CallParentFunction( new KeyValues( "OnCursorMoved", "x", x, "y", y ) );
@@ -846,7 +847,7 @@ __attribute__((no_reorder)) void Menu::OnCursorMoved( int x, int y )
 #undef VGUI_MENU_DEFER_MESSAGE_MAP
 #include "vgui_controls/MenuMessagesInline.h"
 
-__attribute__((no_reorder)) void Menu::Paint()
+HLSDK_NO_REORDER void Menu::Paint()
 {
 	if ( m_pScroller->IsVisible() )
 	{
@@ -859,7 +860,7 @@ __attribute__((no_reorder)) void Menu::Paint()
 	}
 }
 
-__attribute__((no_reorder)) void Menu::OnMouseWheeled( int delta )
+HLSDK_NO_REORDER void Menu::OnMouseWheeled( int delta )
 {
 	int val;
 	if ( m_pScroller->IsVisible() )
@@ -870,7 +871,7 @@ __attribute__((no_reorder)) void Menu::OnMouseWheeled( int delta )
 	}
 }
 
-__attribute__((no_reorder)) void Menu::OnKeyCodePressed( KeyCode code )
+HLSDK_NO_REORDER void Menu::OnKeyCodePressed( KeyCode code )
 {
 	m_iInputMode = KEYBOARD;
 	if ( GetVParent() )
@@ -879,7 +880,7 @@ __attribute__((no_reorder)) void Menu::OnKeyCodePressed( KeyCode code )
 	}
 }
 
-__attribute__((no_reorder)) void Menu::LayoutMenuBorder()
+HLSDK_NO_REORDER void Menu::LayoutMenuBorder()
 {
 	IBorder *menuBorder;
 	IScheme *pScheme = scheme()->GetIScheme( GetScheme() );
@@ -887,16 +888,16 @@ __attribute__((no_reorder)) void Menu::LayoutMenuBorder()
 	if ( menuBorder ) SetBorder( menuBorder );
 }
 
-__attribute__((no_reorder)) bool Menu::IsValidMenuID( int itemID ) { return m_MenuItems.IsValidIndex( itemID ); }
+HLSDK_NO_REORDER bool Menu::IsValidMenuID( int itemID ) { return m_MenuItems.IsValidIndex( itemID ); }
 
-__attribute__((no_reorder)) void Menu::OnSliderMoved()
+HLSDK_NO_REORDER void Menu::OnSliderMoved()
 {
 	CloseOtherMenus( NULL );
 	InvalidateLayout( false, false );
 	Repaint();
 }
 
-__attribute__((no_reorder)) void Menu::ActivateItem( int itemID )
+HLSDK_NO_REORDER void Menu::ActivateItem( int itemID )
 {
 	if ( m_MenuItems.IsValidIndex( itemID ) )
 	{
@@ -909,17 +910,17 @@ __attribute__((no_reorder)) void Menu::ActivateItem( int itemID )
 	}
 }
 
-__attribute__((no_reorder)) void Menu::SetItemEnabled( int itemID, bool state )
+HLSDK_NO_REORDER void Menu::SetItemEnabled( int itemID, bool state )
 {
 	if ( m_MenuItems.IsValidIndex( itemID ) ) m_MenuItems[itemID]->SetEnabled( state );
 }
 
-__attribute__((no_reorder)) void Menu::SetItemVisible( int itemID, bool state )
+HLSDK_NO_REORDER void Menu::SetItemVisible( int itemID, bool state )
 {
 	if ( m_MenuItems.IsValidIndex( itemID ) ) m_MenuItems[itemID]->SetVisible( state );
 }
 
-__attribute__((no_reorder)) void Menu::UpdateMenuItem( int itemID, const char *itemText, KeyValues *message,
+HLSDK_NO_REORDER void Menu::UpdateMenuItem( int itemID, const char *itemText, KeyValues *message,
 	const KeyValues *userData )
 {
 	if ( m_MenuItems.IsValidIndex( itemID ) )
@@ -934,7 +935,7 @@ __attribute__((no_reorder)) void Menu::UpdateMenuItem( int itemID, const char *i
 	}
 }
 
-__attribute__((no_reorder)) void Menu::UpdateMenuItem( int itemID, const wchar_t *wszItemText, KeyValues *message,
+HLSDK_NO_REORDER void Menu::UpdateMenuItem( int itemID, const wchar_t *wszItemText, KeyValues *message,
 	const KeyValues *userData )
 {
 	if ( m_MenuItems.IsValidIndex( itemID ) )
@@ -949,12 +950,12 @@ __attribute__((no_reorder)) void Menu::UpdateMenuItem( int itemID, const wchar_t
 	}
 }
 
-__attribute__((no_reorder)) Menu::~Menu()
+HLSDK_NO_REORDER Menu::~Menu()
 {
 	delete m_pScroller;
 }
 
-__attribute__((no_reorder)) KeyValues *Menu::GetItemUserData( int itemID )
+HLSDK_NO_REORDER KeyValues *Menu::GetItemUserData( int itemID )
 {
 	if ( m_MenuItems.IsValidIndex( itemID ) )
 	{
@@ -964,168 +965,168 @@ __attribute__((no_reorder)) KeyValues *Menu::GetItemUserData( int itemID )
 	return NULL;
 }
 
-__attribute__((no_reorder)) void Menu::ActivateItemByRow( int row )
+HLSDK_NO_REORDER void Menu::ActivateItemByRow( int row )
 {
 	if ( m_SortedItems.IsValidIndex( row ) ) ActivateItem( m_SortedItems[row] );
 }
 
-__attribute__((no_reorder)) void Menu::SetFgColor( Color newColor )
+HLSDK_NO_REORDER void Menu::SetFgColor( Color newColor )
 {
 	Panel::SetFgColor( newColor );
 	for ( int i = m_MenuItems.Head(); i != m_MenuItems.InvalidIndex(); i = m_MenuItems.Next( i ) )
 		if ( m_MenuItems[i]->HasMenu() ) m_MenuItems[i]->GetMenu()->SetFgColor( newColor );
 }
 
-__attribute__((no_reorder)) void Menu::SetBgColor( Color newColor )
+HLSDK_NO_REORDER void Menu::SetBgColor( Color newColor )
 {
 	Panel::SetBgColor( newColor );
 	for ( int i = m_MenuItems.Head(); i != m_MenuItems.InvalidIndex(); i = m_MenuItems.Next( i ) )
 		if ( m_MenuItems[i]->HasMenu() ) m_MenuItems[i]->GetMenu()->SetBgColor( newColor );
 }
 
-__attribute__((no_reorder)) int Menu::AddMenuItem( const char *itemName, const char *itemText, const char *command,
+HLSDK_NO_REORDER int Menu::AddMenuItem( const char *itemName, const char *itemText, const char *command,
 	Panel *target, const KeyValues *userData )
 {
 	MenuItem *item = new MenuItem( this, itemName, itemText, NULL, false );
 	return AddMenuItemCharCommand( item, command, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddMenuItem( const char *itemName, const wchar_t *wszItemText, const char *command,
+HLSDK_NO_REORDER int Menu::AddMenuItem( const char *itemName, const wchar_t *wszItemText, const char *command,
 	Panel *target, const KeyValues *userData )
 {
 	MenuItem *item = new MenuItem( this, itemName, wszItemText, NULL, false );
 	return AddMenuItemCharCommand( item, command, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddMenuItem( const char *itemName, const char *itemText, KeyValues *message,
+HLSDK_NO_REORDER int Menu::AddMenuItem( const char *itemName, const char *itemText, KeyValues *message,
 	Panel *target, const KeyValues *userData )
 {
 	MenuItem *item = new MenuItem( this, itemName, itemText, NULL, false );
 	return AddMenuItemKeyValuesCommand( item, message, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddMenuItem( const char *itemName, const wchar_t *wszItemText, KeyValues *message,
+HLSDK_NO_REORDER int Menu::AddMenuItem( const char *itemName, const wchar_t *wszItemText, KeyValues *message,
 	Panel *target, const KeyValues *userData )
 {
 	MenuItem *item = new MenuItem( this, itemName, wszItemText, NULL, false );
 	return AddMenuItemKeyValuesCommand( item, message, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddCascadingMenuItem( const char *itemName, const char *itemText, KeyValues *message,
+HLSDK_NO_REORDER int Menu::AddCascadingMenuItem( const char *itemName, const char *itemText, KeyValues *message,
 	Panel *target, Menu *cascadeMenu, const KeyValues *userData )
 {
 	MenuItem *item = new MenuItem( this, itemName, itemText, cascadeMenu, false );
 	return AddMenuItemKeyValuesCommand( item, message, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddCascadingMenuItem( const char *itemName, const wchar_t *wszItemText, KeyValues *message,
+HLSDK_NO_REORDER int Menu::AddCascadingMenuItem( const char *itemName, const wchar_t *wszItemText, KeyValues *message,
 	Panel *target, Menu *cascadeMenu, const KeyValues *userData )
 {
 	MenuItem *item = new MenuItem( this, itemName, wszItemText, cascadeMenu, false );
 	return AddMenuItemKeyValuesCommand( item, message, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddCascadingMenuItem( const char *itemName, const wchar_t *wszItemText, const char *command,
+HLSDK_NO_REORDER int Menu::AddCascadingMenuItem( const char *itemName, const wchar_t *wszItemText, const char *command,
 	Panel *target, Menu *cascadeMenu, const KeyValues *userData )
 {
 	MenuItem *item = new MenuItem( this, itemName, wszItemText, cascadeMenu, false );
 	return AddMenuItemCharCommand( item, command, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddCheckableMenuItem( const char *itemName, const char *itemText, const char *command,
+HLSDK_NO_REORDER int Menu::AddCheckableMenuItem( const char *itemName, const char *itemText, const char *command,
 	Panel *target, const KeyValues *userData )
 {
 	MenuItem *item = new MenuItem( this, itemName, itemText, NULL, true );
 	return AddMenuItemCharCommand( item, command, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddCheckableMenuItem( const char *itemName, const wchar_t *wszItemText, const char *command,
+HLSDK_NO_REORDER int Menu::AddCheckableMenuItem( const char *itemName, const wchar_t *wszItemText, const char *command,
 	Panel *target, const KeyValues *userData )
 {
 	MenuItem *item = new MenuItem( this, itemName, wszItemText, NULL, true );
 	return AddMenuItemCharCommand( item, command, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddCheckableMenuItem( const char *itemName, const char *itemText, KeyValues *message,
+HLSDK_NO_REORDER int Menu::AddCheckableMenuItem( const char *itemName, const char *itemText, KeyValues *message,
 	Panel *target, const KeyValues *userData )
 {
 	MenuItem *item = new MenuItem( this, itemName, itemText, NULL, true );
 	return AddMenuItemKeyValuesCommand( item, message, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddCheckableMenuItem( const char *itemName, const wchar_t *wszItemText, KeyValues *message,
+HLSDK_NO_REORDER int Menu::AddCheckableMenuItem( const char *itemName, const wchar_t *wszItemText, KeyValues *message,
 	Panel *target, const KeyValues *userData )
 {
 	MenuItem *item = new MenuItem( this, itemName, wszItemText, NULL, true );
 	return AddMenuItemKeyValuesCommand( item, message, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddCascadingMenuItem( const char *itemName, const char *itemText, const char *command,
+HLSDK_NO_REORDER int Menu::AddCascadingMenuItem( const char *itemName, const char *itemText, const char *command,
 	Panel *target, Menu *cascadeMenu, const KeyValues *userData )
 {
 	MenuItem *item = new MenuItem( this, itemName, itemText, cascadeMenu, false );
 	return AddMenuItemCharCommand( item, command, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddMenuItem( const char *itemText, KeyValues *message, Panel *target,
+HLSDK_NO_REORDER int Menu::AddMenuItem( const char *itemText, KeyValues *message, Panel *target,
 	const KeyValues *userData )
 {
 	return AddMenuItem( itemText, itemText, message, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddCheckableMenuItem( const char *itemText, const char *command, Panel *target,
+HLSDK_NO_REORDER int Menu::AddCheckableMenuItem( const char *itemText, const char *command, Panel *target,
 	const KeyValues *userData )
 {
 	return AddCheckableMenuItem( itemText, itemText, command, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddMenuItem( const char *itemText, const char *command, Panel *target,
+HLSDK_NO_REORDER int Menu::AddMenuItem( const char *itemText, const char *command, Panel *target,
 	const KeyValues *userData )
 {
 	return AddMenuItem( itemText, itemText, command, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddCheckableMenuItem( const char *itemText, KeyValues *message, Panel *target,
+HLSDK_NO_REORDER int Menu::AddCheckableMenuItem( const char *itemText, KeyValues *message, Panel *target,
 	const KeyValues *userData )
 {
 	return AddCheckableMenuItem( itemText, itemText, message, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddCascadingMenuItem( const char *itemText, const char *command, Panel *target,
+HLSDK_NO_REORDER int Menu::AddCascadingMenuItem( const char *itemText, const char *command, Panel *target,
 	Menu *cascadeMenu, const KeyValues *userData )
 {
 	return AddCascadingMenuItem( itemText, itemText, command, target, cascadeMenu, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddCascadingMenuItem( const char *itemText, KeyValues *message, Panel *target,
+HLSDK_NO_REORDER int Menu::AddCascadingMenuItem( const char *itemText, KeyValues *message, Panel *target,
 	Menu *cascadeMenu, const KeyValues *userData )
 {
 	return AddCascadingMenuItem( itemText, itemText, message, target, cascadeMenu, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddCheckableMenuItem( const char *itemText, Panel *target, const KeyValues *userData )
+HLSDK_NO_REORDER int Menu::AddCheckableMenuItem( const char *itemText, Panel *target, const KeyValues *userData )
 {
 	return AddCheckableMenuItem( itemText, itemText, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddMenuItem( const char *itemText, Panel *target, const KeyValues *userData )
+HLSDK_NO_REORDER int Menu::AddMenuItem( const char *itemText, Panel *target, const KeyValues *userData )
 {
 	return AddMenuItem( itemText, itemText, target, userData );
 }
 
-__attribute__((no_reorder)) int Menu::AddCascadingMenuItem( const char *itemText, Panel *target, Menu *cascadeMenu, const KeyValues *userData )
+HLSDK_NO_REORDER int Menu::AddCascadingMenuItem( const char *itemText, Panel *target, Menu *cascadeMenu, const KeyValues *userData )
 {
 	return AddCascadingMenuItem( itemText, itemText, target, cascadeMenu, userData );
 }
 
-__attribute__((no_reorder)) void Menu::OnKillFocus()
+HLSDK_NO_REORDER void Menu::OnKillFocus()
 {
-	if ( __builtin_expect( !input()->GetFocus(), 1 ) )
+	if ( HLSDK_LIKELY( !input()->GetFocus() ) )
 	{
 		if ( !IsKeyBoardInputEnabled() && !input()->GetFocus() ) return;
 	}
 	else if ( ipanel()->HasParent( input()->GetFocus(), GetVPanel() ) ) return;
-	else if ( !__builtin_expect( IsKeyBoardInputEnabled(), 0 ) && !input()->GetFocus() ) return;
+	else if ( !HLSDK_UNLIKELY( IsKeyBoardInputEnabled() ) && !input()->GetFocus() ) return;
 
 	{
 		MenuItem *item = GetParentMenuItem();

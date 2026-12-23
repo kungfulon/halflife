@@ -1,4 +1,5 @@
 #include "include/internal/cef_types_wrappers.h"
+#include "../../common/compiler.h"
 static_assert( sizeof( CefString ) == 12, "CefString" );
 #include "include/cef_render_handler.h"
 #include "include/cef_display_handler.h"
@@ -1482,7 +1483,7 @@ bool CClientHandler::OnJSAlert( CefRefPtr<CefBrowser> browser, CefRefPtr<CefFram
 	}
 
 	HTMLCommandBuffer_t *pBuf = g_CEFThread.BWaitForCommand( eHTMLCommands_JSDialogResponse, m_iBrowser );
-	if ( __builtin_expect( pBuf != NULL, true ) )
+	if ( HLSDK_LIKELY( pBuf != NULL ) )
 	{
 		CHTMLProtoBufMsg<CMsgJSDialogResponse> cmd( eHTMLCommands_JSDialogResponse );
 		g_CEFThread.ReleaseCommandBuffer( pBuf );

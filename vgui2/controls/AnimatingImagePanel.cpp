@@ -1,5 +1,6 @@
 #define VGUI_ANIMATINGIMAGEPANEL_DEFER_MESSAGE_MAP
 #include "vgui_controls/AnimatingImagePanel.h"
+#include "../../common/compiler.h"
 #include "vgui_controls/Controls.h"
 #include "vgui/IImage.h"
 #include "vgui/IScheme.h"
@@ -82,17 +83,17 @@ const char *AnimatingImagePanel::GetDescription()
 
 
 
-__attribute__((no_reorder)) void AnimatingImagePanel::StartAnimation()
+HLSDK_NO_REORDER void AnimatingImagePanel::StartAnimation()
 {
 	m_bAnimating = true;
 }
 
-__attribute__((no_reorder)) void AnimatingImagePanel::StopAnimation()
+HLSDK_NO_REORDER void AnimatingImagePanel::StopAnimation()
 {
 	m_bAnimating = false;
 }
 
-__attribute__((no_reorder)) void AnimatingImagePanel::ResetAnimation( int frame )
+HLSDK_NO_REORDER void AnimatingImagePanel::ResetAnimation( int frame )
 {
 	m_iCurrentImage = m_Frames.IsValidIndex( frame ) ? frame : 0;
 	Repaint();
@@ -101,7 +102,7 @@ __attribute__((no_reorder)) void AnimatingImagePanel::ResetAnimation( int frame 
 #include "vgui_controls/AnimatingImagePanelMessageMapInline.h"
 #undef VGUI_ANIMATINGIMAGEPANEL_DEFER_MESSAGE_MAP
 
-__attribute__((no_reorder)) void AnimatingImagePanel::AddImage( IImage *image )
+HLSDK_NO_REORDER void AnimatingImagePanel::AddImage( IImage *image )
 {
 	m_Frames.AddToTail( image );
 	if ( image )
@@ -112,7 +113,7 @@ __attribute__((no_reorder)) void AnimatingImagePanel::AddImage( IImage *image )
 	}
 }
 
-__attribute__((no_reorder)) void AnimatingImagePanel::OnTick()
+HLSDK_NO_REORDER void AnimatingImagePanel::OnTick()
 {
 	if ( m_bAnimating && system()->GetTimeMillis() >= m_iNextFrameTime )
 	{
@@ -126,7 +127,7 @@ __attribute__((no_reorder)) void AnimatingImagePanel::OnTick()
 	}
 }
 
-__attribute__((no_reorder)) void AnimatingImagePanel::PaintBackground()
+HLSDK_NO_REORDER void AnimatingImagePanel::PaintBackground()
 {
 	if ( m_Frames.IsValidIndex( m_iCurrentImage ) && m_Frames[m_iCurrentImage] )
 	{

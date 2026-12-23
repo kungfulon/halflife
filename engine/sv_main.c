@@ -5,6 +5,7 @@
 #endif
 
 #include "sv_main.h"
+#include "../common/compiler.h"
 #include "client_api.h"
 #include "usermsg.h"
 #include "keys.h"
@@ -5263,7 +5264,7 @@ void SV_BanId_f( void )
 		}
 
 		// Layout hint for Scout. The two cold paths otherwise trade places.
-		if ( __builtin_expect( !id, false ) )
+		if ( HLSDK_UNLIKELY( !id ) )
 		{
 			Con_Printf( "SV_BanId_f:  Couldn't find #userid %u\n", search );
 			return;

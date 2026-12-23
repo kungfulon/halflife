@@ -1,4 +1,5 @@
 #include "extdll.h"
+#include "../../../common/compiler.h"
 #include "util.h"
 #include "cbase.h"
 #include "weapons.h"
@@ -684,7 +685,7 @@ bool CCSBotManager::BotAddCommand( BotProfileTeamType team, bool isFromConsole )
 	{
 		CHalfLifeMultiplay *mp = (CHalfLifeMultiplay *)g_pGameRules;
 		// Reconstruct the observed Scout layout of the inlined profile lookup.
-		bool ignoreHumans = __builtin_expect( mp && mp->IsCareer(), true );
+		bool ignoreHumans = HLSDK_LIKELY( mp && mp->IsCareer() );
 		if ( UTIL_IsNameTaken( CMD_ARGV( 1 ), ignoreHumans ) )
 		{
 			CONSOLE_ECHO( "Error - %s is already in the game.\n", CMD_ARGV( 1 ) );
@@ -1180,7 +1181,7 @@ unsigned int CCSBotManager::GetPlayerPriority( CBasePlayer *player ) const
 	{
 	case SCENARIO_DEFUSE_BOMB:
 		// Keep the carrier return on the taken branch used by the server.
-		if ( bot->m_iTeam == TERRORIST && __builtin_expect( bot->m_bHasC4, true ) )
+		if ( bot->m_iTeam == TERRORIST && HLSDK_LIKELY( bot->m_bHasC4 ) )
 			return 1;
 		break;
 

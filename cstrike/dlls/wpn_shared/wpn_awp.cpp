@@ -1,4 +1,5 @@
 #include "extdll.h"
+#include "../../../common/compiler.h"
 #include "util.h"
 #include "cbase.h"
 #include "player.h"
@@ -76,12 +77,12 @@ BOOL CAWP::Deploy( void )
 void CAWP::SecondaryAttack( void )
 {
 	// Retain the block order in both this function and the copy in Reload.
-	if ( __builtin_expect( m_pPlayer->m_iFOV == 90, false ) )
+	if ( HLSDK_UNLIKELY( m_pPlayer->m_iFOV == 90 ) )
 	{
 		m_pPlayer->m_iFOV = 40;
 		m_pPlayer->pev->fov = 40;
 	}
-	else if ( __builtin_expect( m_pPlayer->m_iFOV == 40, false ) )
+	else if ( HLSDK_UNLIKELY( m_pPlayer->m_iFOV == 40 ) )
 	{
 		m_pPlayer->m_iFOV = 10;
 		m_pPlayer->pev->fov = 10;

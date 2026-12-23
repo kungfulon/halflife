@@ -14,6 +14,7 @@
 ****/
 
 #include "extdll.h"
+#include "../../common/compiler.h"
 #include "plane.h"
 #include "util.h"
 #include "cbase.h"
@@ -3857,7 +3858,7 @@ Schedule_t *CTerrorist::GetSchedule()
 			// differing bit for the long-range exclusion. The hint is inferred.
 			else if ( m_terroristBehavior != BEHAVIOR_LAW &&
 					  (distToEnemy < 128 ||
-					   __builtin_expect( (m_terroristBehavior & ~(BEHAVIOR_GRENADER ^ BEHAVIOR_LAW)) != BEHAVIOR_LAW, 1 )) )
+					   HLSDK_LIKELY( (m_terroristBehavior & ~(BEHAVIOR_GRENADER ^ BEHAVIOR_LAW)) != BEHAVIOR_LAW )) )
 				ActivateTableEntry( SCHED_RANGE_ATTACK1 );
 		}
 

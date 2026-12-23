@@ -1,11 +1,13 @@
 #ifndef VGUI_MENU_MESSAGE_MAP_INLINE_H
 #define VGUI_MENU_MESSAGE_MAP_INLINE_H
 
+#include "../../common/compiler.h"
+
 namespace vgui2
 {
 // Taskbar emits its own copy. Only constrain the order in Menu.cpp.
 #ifdef VGUI_MENU_DEFER_MESSAGE_MAP
-__attribute__((no_reorder))
+HLSDK_NO_REORDER
 #endif
 inline PanelMessageMap *Menu::GetMessageMap()
 {

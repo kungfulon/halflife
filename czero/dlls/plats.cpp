@@ -21,6 +21,7 @@
 */
 
 #include "extdll.h"
+#include "../../common/compiler.h"
 #include "util.h"
 #include "cbase.h"
 #include "trains.h"
@@ -692,7 +693,7 @@ void CFuncTrain :: KeyValue( KeyValueData *pkvd )
 // alignment keeps the original branch lengths in CFuncTrain::Activate
 // and both CFuncPlatRot moves when the assembler relaxes this unit.
 #if defined( __i386__ ) && __GNUC__ == 5 && __GNUC_MINOR__ == 4
-#define TRAIN_ENTRY __attribute__((optimize("align-functions=15")))
+#define TRAIN_ENTRY HLSDK_GCC_OPTIMIZE("align-functions=15")
 #else
 #define TRAIN_ENTRY
 #endif

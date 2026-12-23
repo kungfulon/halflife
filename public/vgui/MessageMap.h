@@ -28,7 +28,7 @@ namespace vgui2
 	struct MessageMapItem_t
 	{
 		const char * name;
-		MessageFunc_t func __attribute__((aligned(16)));
+		alignas(16) MessageFunc_t func;
 		int numParams;
 		DataType_t firstParamType;
 		const char * firstParamName;

@@ -6,7 +6,13 @@
 
 #include "wchartypes.h"
 
+#if defined( _WIN32 )
+#define PLATFORM_CLASS __declspec( dllexport )
+#elif defined( __GNUC__ ) || defined( __clang__ )
 #define PLATFORM_CLASS __attribute__( ( visibility( "default" ) ) )
+#else
+#define PLATFORM_CLASS
+#endif
 #define PLATFORM_INTERFACE extern "C" PLATFORM_CLASS
 
 typedef int int32;

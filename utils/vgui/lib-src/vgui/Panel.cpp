@@ -1,4 +1,5 @@
 #include <VGUI_Panel.h>
+#include "../../../../common/compiler.h"
 #include <VGUI_App.h>
 #include <VGUI_SurfaceBase.h>
 #include <VGUI_Border.h>
@@ -939,7 +940,7 @@ void Panel::getBgColor( int &r, int &g, int &b, int &a )
 // Scout otherwise creates an extra, discarded mouse-capture specialization
 // that renumbers both recursive traversal routines. Inferred for GCC 5 i386.
 #if defined( __i386__ ) && defined( __GNUC__ ) && __GNUC__ == 5 && !defined( __clang__ )
-__attribute__((optimize("no-ipa-cp")))
+HLSDK_GCC_OPTIMIZE("no-ipa-cp")
 #endif
 void Panel::setAsMouseCapture( bool state )
 {

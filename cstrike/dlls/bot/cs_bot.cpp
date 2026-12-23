@@ -1,4 +1,5 @@
 #include "extdll.h"
+#include "../../../common/compiler.h"
 #include "util.h"
 #include "cbase.h"
 #include "weapons.h"
@@ -240,7 +241,7 @@ bool CCSBot::StayOnNavMesh( void )
 	CNavArea *goalArea;
 
 	// Only search for a nearby area when both cached areas are missing.
-	if ( __builtin_expect( !m_currentArea && !m_lastKnownArea, false ) )
+	if ( HLSDK_UNLIKELY( !m_currentArea && !m_lastKnownArea ) )
 	{
 		goalArea = TheNavAreaGrid.GetNearestNavArea( &pev->origin );
 		PrintIfWatched( "Started off the nav mesh - moving to closest nav area...\n" );

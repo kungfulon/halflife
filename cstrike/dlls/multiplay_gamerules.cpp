@@ -14,6 +14,7 @@
 ****/
 
 #include <ctype.h>
+#include "../../common/compiler.h"
 #include "extdll.h"
 #include "util.h"
 #include "cbase.h"
@@ -1225,7 +1226,7 @@ void CHalfLifeMultiplay::CheckWinConditions( void )
 
 			EndRoundMessage( "#All_Hostages_Rescued", ROUND_ALL_HOSTAGES_RESCUED );
 			TheBots->OnEvent( EVENT_ALL_HOSTAGES_RESCUED );
-			if ( __builtin_expect( IsCareer() != 0, false ) )
+			if ( HLSDK_UNLIKELY( IsCareer() != 0 ) )
 				TheCareerTasks->HandleEvent( EVENT_ALL_HOSTAGES_RESCUED );
 			TerminateRound( 5, WINSTATUS_CTS );
 			return;

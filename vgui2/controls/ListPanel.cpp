@@ -1,6 +1,7 @@
 #define VGUI_PANEL_DEFER_MESSAGE_MAP_BODY
 #define VGUI_LIST_PANEL_DEFER_INLINE_BODIES
 #include "vgui_controls/ListPanel.h"
+#include "../../common/compiler.h"
 #include "vgui_controls/Button.h"
 #include "vgui_controls/ScrollBar.h"
 #include "vgui_controls/ImagePanel.h"
@@ -26,11 +27,13 @@
 
 using namespace vgui2;
 
-__attribute__((no_reorder)) const char *ListPanel::GetPanelClassName();
-__attribute__((no_reorder)) PanelMessageMap *Button::GetMessageMap();
-__attribute__((no_reorder)) PanelMessageMap *Panel::GetMessageMap();
-__attribute__((no_reorder)) PanelMessageMap *ListPanel::GetMessageMap();
-__attribute__((no_reorder)) void ListPanel::RemoveAll();
+#if HLSDK_GCC_NO_REORDER
+HLSDK_NO_REORDER const char *ListPanel::GetPanelClassName();
+HLSDK_NO_REORDER PanelMessageMap *Button::GetMessageMap();
+HLSDK_NO_REORDER PanelMessageMap *Panel::GetMessageMap();
+HLSDK_NO_REORDER PanelMessageMap *ListPanel::GetMessageMap();
+HLSDK_NO_REORDER void ListPanel::RemoveAll();
+#endif
 
 class ColumnButton : public Button
 {
@@ -67,8 +70,8 @@ public:
 		m_iDragPos = 0;
 	}
 	inline virtual void OnMousePressed( MouseCode code );
-	__attribute__((no_reorder)) inline virtual void OnMouseDoublePressed( MouseCode code );
-	__attribute__((no_reorder)) inline virtual void OnMouseReleased( MouseCode code );
+	HLSDK_NO_REORDER inline virtual void OnMouseDoublePressed( MouseCode code );
+	HLSDK_NO_REORDER inline virtual void OnMouseReleased( MouseCode code );
 	virtual void OnCursorMoved( int x, int y )
 	{
 		if ( m_bDragging )
@@ -98,7 +101,9 @@ private:
 	bool m_bMovable;
 };
 
-__attribute__((no_reorder)) void Dragger::SetMovable( bool state );
+#if HLSDK_GCC_NO_REORDER
+HLSDK_NO_REORDER void Dragger::SetMovable( bool state );
+#endif
 
 namespace vgui2
 {
@@ -127,7 +132,7 @@ static int DefaultSortFunc( ListPanel *pPanel, const ListPanelItem &item1, const
 
 static int FastSortFunc( ListPanel *pPanel, const ListPanelItem &item1, const ListPanelItem &item2 );
 
-__attribute__((no_reorder)) bool ListPanel::RBTreeLessFunc( IndexItem_t &item1, IndexItem_t &item2 )
+HLSDK_NO_REORDER bool ListPanel::RBTreeLessFunc( IndexItem_t &item1, IndexItem_t &item2 )
 {
 	int result = s_pSortFunc( s_pCurrentSortingListPanel, *item1.dataItem, *item2.dataItem );
 	if ( !result )
@@ -142,9 +147,9 @@ __attribute__((no_reorder)) bool ListPanel::RBTreeLessFunc( IndexItem_t &item1, 
 	return result > 0;
 }
 
-__attribute__((no_reorder)) void ListPanel::SetColumnHeaderHeight( int height ) { m_iHeaderHeight = height; }
+HLSDK_NO_REORDER void ListPanel::SetColumnHeaderHeight( int height ) { m_iHeaderHeight = height; }
 
-__attribute__((no_reorder)) void ListPanel::SetColumnHeaderText( int col, const char *text ) { m_ColumnsData[m_CurrentColumns[col]].m_pHeader->SetText( text ); }
+HLSDK_NO_REORDER void ListPanel::SetColumnHeaderText( int col, const char *text ) { m_ColumnsData[m_CurrentColumns[col]].m_pHeader->SetText( text ); }
 
 ListPanel::ListPanel( Panel *parent, const char *panelName )
 	: Panel( parent, panelName ), m_ColumnsData( 0, 0 ), m_DataItems( 0, 0 )
@@ -252,9 +257,9 @@ void ListPanel::ResetColumnHeaderCommands()
 	}
 }
 
-__attribute__((no_reorder)) void ListPanel::SetColumnHeaderText( int col, wchar_t *text ) { m_ColumnsData[m_CurrentColumns[col]].m_pHeader->SetText( text ); }
+HLSDK_NO_REORDER void ListPanel::SetColumnHeaderText( int col, wchar_t *text ) { m_ColumnsData[m_CurrentColumns[col]].m_pHeader->SetText( text ); }
 
-__attribute__((no_reorder)) void ListPanel::SetColumnVisible( int col, bool visible )
+HLSDK_NO_REORDER void ListPanel::SetColumnVisible( int col, bool visible )
 {
 	column_t &column = m_ColumnsData[m_CurrentColumns[col]];
 	bool bHidden = !visible;
@@ -275,79 +280,79 @@ __attribute__((no_reorder)) void ListPanel::SetColumnVisible( int col, bool visi
 	}
 }
 
-__attribute__((no_reorder)) int ListPanel::GetItemCount() { return m_VisibleItems.Count(); }
+HLSDK_NO_REORDER int ListPanel::GetItemCount() { return m_VisibleItems.Count(); }
 
-__attribute__((no_reorder)) int ListPanel::GetItemCurrentRow( int itemID ) { return m_VisibleItems.Find( itemID ); }
+HLSDK_NO_REORDER int ListPanel::GetItemCurrentRow( int itemID ) { return m_VisibleItems.Find( itemID ); }
 
-__attribute__((no_reorder)) int ListPanel::GetItemIDFromRow( int currentRow ) { return m_VisibleItems.IsValidIndex( currentRow ) ? m_VisibleItems[currentRow] : -1; }
+HLSDK_NO_REORDER int ListPanel::GetItemIDFromRow( int currentRow ) { return m_VisibleItems.IsValidIndex( currentRow ) ? m_VisibleItems[currentRow] : -1; }
 
-__attribute__((no_reorder)) int ListPanel::InvalidItemID() const { return m_DataItems.InvalidIndex(); }
+HLSDK_NO_REORDER int ListPanel::InvalidItemID() const { return m_DataItems.InvalidIndex(); }
 
-__attribute__((no_reorder)) void ListPanel::RereadAllItems() { InvalidateLayout( false, false ); }
+HLSDK_NO_REORDER void ListPanel::RereadAllItems() { InvalidateLayout( false, false ); }
 
-__attribute__((no_reorder)) int ListPanel::GetSelectedItemsCount() { return m_SelectedItems.Count(); }
+HLSDK_NO_REORDER int ListPanel::GetSelectedItemsCount() { return m_SelectedItems.Count(); }
 
-__attribute__((no_reorder)) int ListPanel::GetSelectedItem( int selectionIndex ) { return m_SelectedItems.IsValidIndex( selectionIndex ) ? m_SelectedItems[selectionIndex] : -1; }
+HLSDK_NO_REORDER int ListPanel::GetSelectedItem( int selectionIndex ) { return m_SelectedItems.IsValidIndex( selectionIndex ) ? m_SelectedItems[selectionIndex] : -1; }
 
-__attribute__((no_reorder)) int ListPanel::GetSelectedColumn() { return m_iSelectedColumn; }
+HLSDK_NO_REORDER int ListPanel::GetSelectedColumn() { return m_iSelectedColumn; }
 
-__attribute__((no_reorder)) void ListPanel::ClearSelectedItems() { m_SelectedItems.RemoveAll(); }
+HLSDK_NO_REORDER void ListPanel::ClearSelectedItems() { m_SelectedItems.RemoveAll(); }
 
-__attribute__((no_reorder)) void ListPanel::OnMouseWheeled( int delta )
+HLSDK_NO_REORDER void ListPanel::OnMouseWheeled( int delta )
 {
 	int val = m_vbar->GetValue();
 	m_vbar->SetValue( val - 3 * delta );
 }
 
-__attribute__((no_reorder)) void ListPanel::SetSortColumn( int column ) { m_iSortColumn = column; }
+HLSDK_NO_REORDER void ListPanel::SetSortColumn( int column ) { m_iSortColumn = column; }
 
-__attribute__((no_reorder)) void ListPanel::OnSliderMoved()
+HLSDK_NO_REORDER void ListPanel::OnSliderMoved()
 {
 	InvalidateLayout( false, false );
 	Repaint();
 }
 
-__attribute__((no_reorder)) void ListPanel::SetSelectIndividualCells( bool state ) { m_bCanSelectIndividualCells = state; }
+HLSDK_NO_REORDER void ListPanel::SetSelectIndividualCells( bool state ) { m_bCanSelectIndividualCells = state; }
 
-__attribute__((no_reorder)) void ListPanel::SetEmptyListText( const char *text )
+HLSDK_NO_REORDER void ListPanel::SetEmptyListText( const char *text )
 {
 	m_pEmptyListText->SetText( text );
 	Repaint();
 }
 
-__attribute__((no_reorder)) void ListPanel::SetEmptyListText( const wchar_t *text )
+HLSDK_NO_REORDER void ListPanel::SetEmptyListText( const wchar_t *text )
 {
 	m_pEmptyListText->SetText( text );
 	Repaint();
 }
 
-__attribute__((no_reorder)) bool ListPanel::HasUserConfigSettings() { return true; }
+HLSDK_NO_REORDER bool ListPanel::HasUserConfigSettings() { return true; }
 
-__attribute__((no_reorder)) void ListPanel::SetAllowUserModificationOfColumns( bool allowed ) { m_bAllowUserAddDeleteColumns = allowed; }
+HLSDK_NO_REORDER void ListPanel::SetAllowUserModificationOfColumns( bool allowed ) { m_bAllowUserAddDeleteColumns = allowed; }
 
-__attribute__((no_reorder)) int ListPanel::FirstItem() const { return m_DataItems.Head(); }
+HLSDK_NO_REORDER int ListPanel::FirstItem() const { return m_DataItems.Head(); }
 
-__attribute__((no_reorder)) int ListPanel::NextItem( int iItem ) const { return m_DataItems.Next( iItem ); }
+HLSDK_NO_REORDER int ListPanel::NextItem( int iItem ) const { return m_DataItems.Next( iItem ); }
 
-__attribute__((no_reorder)) int ListPanel::GetNumColumnHeaders() const { return m_CurrentColumns.Count(); }
+HLSDK_NO_REORDER int ListPanel::GetNumColumnHeaders() const { return m_CurrentColumns.Count(); }
 
-__attribute__((no_reorder)) inline Dragger::~Dragger() = default;
+HLSDK_NO_REORDER inline Dragger::~Dragger() = default;
 
-__attribute__((no_reorder)) void ListPanel::SetImageList( ImageList *imageList, bool deleteImageListWhenDone )
+HLSDK_NO_REORDER void ListPanel::SetImageList( ImageList *imageList, bool deleteImageListWhenDone )
 {
 	if ( m_pImageList && m_bDeleteImageListWhenDone ) delete m_pImageList;
 	m_bDeleteImageListWhenDone = deleteImageListWhenDone;
 	m_pImageList = imageList;
 }
 
-__attribute__((no_reorder)) void ListPanel::PaintBackground() { Panel::PaintBackground(); }
+HLSDK_NO_REORDER void ListPanel::PaintBackground() { Panel::PaintBackground(); }
 
-__attribute__((no_reorder)) inline ColumnButton::~ColumnButton() = default;
+HLSDK_NO_REORDER inline ColumnButton::~ColumnButton() = default;
 
 #undef VGUI_LIST_PANEL_DEFER_INLINE_BODIES
 #include "vgui_controls/ListPanelMessageMapInline.h"
 
-__attribute__((no_reorder)) void ListPanel::OnSizeChanged( int wide, int tall )
+HLSDK_NO_REORDER void ListPanel::OnSizeChanged( int wide, int tall )
 {
 	Panel::OnSizeChanged( wide, tall );
 	InvalidateLayout( false, false );
@@ -360,34 +365,34 @@ inline void Dragger::OnMouseDoublePressed( MouseCode code )
 		PostMessage( GetParent(), new KeyValues( "ResizeColumnToContents", "column", m_iDragger ), 0.0f );
 }
 
-__attribute__((no_reorder)) int ListPanel::FindColumn( const char *columnName )
+HLSDK_NO_REORDER int ListPanel::FindColumn( const char *columnName )
 {
 	for ( int i = 0; i < m_CurrentColumns.Count(); ++i )
 		if ( !strcasecmp( columnName, m_ColumnsData[m_CurrentColumns[i]].m_pHeader->GetName() ) ) return i;
 	return -1;
 }
 
-__attribute__((no_reorder)) int ListPanel::GetItem( const char *itemName )
+HLSDK_NO_REORDER int ListPanel::GetItem( const char *itemName )
 {
 	for ( int i = m_DataItems.Head(); i != m_DataItems.InvalidIndex(); i = m_DataItems.Next( i ) )
 		if ( !strcasecmp( m_DataItems[i]->kv->GetName(), itemName ) ) return i;
 	return m_DataItems.InvalidIndex();
 }
 
-__attribute__((no_reorder)) void ListPanel::SetColumnHeaderImage( int column, int imageListIndex )
+HLSDK_NO_REORDER void ListPanel::SetColumnHeaderImage( int column, int imageListIndex )
 {
 	m_ColumnsData[m_CurrentColumns[column]].m_pHeader->SetTextImageIndex( -1 );
 	m_ColumnsData[m_CurrentColumns[column]].m_pHeader->SetImageAtIndex( 0, m_pImageList->GetImage( imageListIndex ), 0 );
 }
 
-__attribute__((no_reorder)) void ListPanel::SetColumnHeaderTooltip( int column, const char *tooltipText )
+HLSDK_NO_REORDER void ListPanel::SetColumnHeaderTooltip( int column, const char *tooltipText )
 {
 	m_ColumnsData[m_CurrentColumns[column]].m_pHeader->GetTooltip()->SetText( tooltipText );
 	m_ColumnsData[m_CurrentColumns[column]].m_pHeader->GetTooltip()->SetTooltipFormatToSingleLine();
 	m_ColumnsData[m_CurrentColumns[column]].m_pHeader->GetTooltip()->SetTooltipDelay( 0 );
 }
 
-__attribute__((no_reorder)) void ListPanel::OnColumnResized( int col, int delta )
+HLSDK_NO_REORDER void ListPanel::OnColumnResized( int col, int delta )
 {
 	m_iColumnDraggerMoved = col;
 	column_t &column = m_ColumnsData[m_CurrentColumns[col]];
@@ -415,7 +420,7 @@ __attribute__((no_reorder)) void ListPanel::OnColumnResized( int col, int delta 
 	Repaint();
 }
 
-__attribute__((no_reorder)) void ListPanel::OnMousePressed( MouseCode code )
+HLSDK_NO_REORDER void ListPanel::OnMousePressed( MouseCode code )
 {
 	if ( code == MOUSE_LEFT || code == MOUSE_RIGHT )
 	{
@@ -591,13 +596,13 @@ __attribute__((no_reorder)) void ListPanel::OnMousePressed( MouseCode code )
 	}
 }
 
-__attribute__((no_reorder)) float ListPanel::GetRowsPerPage()
+HLSDK_NO_REORDER float ListPanel::GetRowsPerPage()
 {
 	float rowsperpage = (float)( GetTall() - m_iHeaderHeight ) / m_iRowHeight;
 	return rowsperpage;
 }
 
-__attribute__((no_reorder)) void ListPanel::OpenColumnChoiceMenu()
+HLSDK_NO_REORDER void ListPanel::OpenColumnChoiceMenu()
 {
 	if ( !m_bAllowUserAddDeleteColumns ) return;
 	Menu *menu = new Menu( this, "ContextMenu" );
@@ -616,7 +621,7 @@ __attribute__((no_reorder)) void ListPanel::OpenColumnChoiceMenu()
 	menu->SetVisible( true );
 }
 
-__attribute__((no_reorder)) void ListPanel::ApplyUserConfigSettings( KeyValues *userConfig )
+HLSDK_NO_REORDER void ListPanel::ApplyUserConfigSettings( KeyValues *userConfig )
 {
 	for ( int i = 0; i < m_CurrentColumns.Count(); ++i )
 	{
@@ -634,7 +639,7 @@ __attribute__((no_reorder)) void ListPanel::ApplyUserConfigSettings( KeyValues *
 	}
 }
 
-__attribute__((no_reorder)) void ListPanel::GetUserConfigSettings( KeyValues *userConfig )
+HLSDK_NO_REORDER void ListPanel::GetUserConfigSettings( KeyValues *userConfig )
 {
 	for ( int i = 0; i < m_CurrentColumns.Count(); ++i )
 	{
@@ -645,7 +650,7 @@ __attribute__((no_reorder)) void ListPanel::GetUserConfigSettings( KeyValues *us
 	}
 }
 
-__attribute__((no_reorder)) static int FastSortFunc( ListPanel *pPanel, const ListPanelItem &item1, const ListPanelItem &item2 )
+HLSDK_NO_REORDER static int FastSortFunc( ListPanel *pPanel, const ListPanelItem &item1, const ListPanelItem &item2 )
 {
 	const FastSortListPanelItem *p1 = (const FastSortListPanelItem *)&item1;
 	const FastSortListPanelItem *p2 = (const FastSortListPanelItem *)&item2;
@@ -656,7 +661,7 @@ __attribute__((no_reorder)) static int FastSortFunc( ListPanel *pPanel, const Li
 	return p1 < p2 ? 1 : -1;
 }
 
-__attribute__((no_reorder)) static int DefaultSortFunc( ListPanel *pPanel, const ListPanelItem &item1, const ListPanelItem &item2 )
+HLSDK_NO_REORDER static int DefaultSortFunc( ListPanel *pPanel, const ListPanelItem &item1, const ListPanelItem &item2 )
 {
 	const ListPanelItem *p1 = &item1;
 	const ListPanelItem *p2 = &item2;
@@ -686,13 +691,13 @@ __attribute__((no_reorder)) static int DefaultSortFunc( ListPanel *pPanel, const
 	}
 }
 
-__attribute__((no_reorder)) void ListPanel::SetColumnSortable( int col, bool sortable )
+HLSDK_NO_REORDER void ListPanel::SetColumnSortable( int col, bool sortable )
 {
 	if ( sortable ) m_ColumnsData[m_CurrentColumns[col]].m_pHeader->SetCommand( new KeyValues( "SetSortColumn", "column", col ) );
 	else m_ColumnsData[m_CurrentColumns[col]].m_pHeader->SetCommand( (const char *)NULL );
 }
 
-__attribute__((no_reorder)) void ListPanel::SetFont( HFont font )
+HLSDK_NO_REORDER void ListPanel::SetFont( HFont font )
 {
 	if ( font )
 	{
@@ -710,7 +715,7 @@ inline void Dragger::OnMouseReleased( MouseCode code )
 	}
 }
 
-__attribute__((no_reorder)) void ListPanel::AddColumnHeader( int index, const char *columnName, const char *columnText,
+HLSDK_NO_REORDER void ListPanel::AddColumnHeader( int index, const char *columnName, const char *columnText,
 	int width, int columnFlags )
 {
 	if ( ( columnFlags & ( COLUMN_FIXEDSIZE | COLUMN_RESIZEWITHWINDOW ) ) == COLUMN_FIXEDSIZE )
@@ -720,7 +725,7 @@ __attribute__((no_reorder)) void ListPanel::AddColumnHeader( int index, const ch
 			GetProportionalScaledValue( 20 ), GetProportionalScaledValue( 10000 ), columnFlags );
 }
 
-__attribute__((no_reorder)) bool ListPanel::GetColumnHeaderText( int index, char *pOut, int maxLen )
+HLSDK_NO_REORDER bool ListPanel::GetColumnHeaderText( int index, char *pOut, int maxLen )
 {
 	if ( index < m_CurrentColumns.Count() )
 	{
@@ -730,7 +735,7 @@ __attribute__((no_reorder)) bool ListPanel::GetColumnHeaderText( int index, char
 	return false;
 }
 
-__attribute__((no_reorder)) inline void Dragger::OnMousePressed( MouseCode code )
+HLSDK_NO_REORDER inline void Dragger::OnMousePressed( MouseCode code )
 {
 	if ( m_bMovable )
 	{
@@ -742,7 +747,7 @@ __attribute__((no_reorder)) inline void Dragger::OnMousePressed( MouseCode code 
 	}
 }
 
-__attribute__((no_reorder)) inline void ColumnButton::OnMousePressed( MouseCode code )
+HLSDK_NO_REORDER inline void ColumnButton::OnMousePressed( MouseCode code )
 {
 	if ( !IsEnabled() ) return;
 	if ( code == MOUSE_RIGHT ) OpenColumnChoiceMenu();
@@ -754,14 +759,14 @@ __attribute__((no_reorder)) inline void ColumnButton::OnMousePressed( MouseCode 
 	}
 }
 
-__attribute__((no_reorder)) int ListPanel::GetItemIDFromUserData( unsigned int userData )
+HLSDK_NO_REORDER int ListPanel::GetItemIDFromUserData( unsigned int userData )
 {
 	for ( int itemID = m_DataItems.Head(); itemID != m_DataItems.InvalidIndex(); itemID = m_DataItems.Next( itemID ) )
 		if ( m_DataItems[itemID]->userData == userData ) return itemID;
 	return InvalidItemID();
 }
 
-__attribute__((no_reorder)) void ListPanel::ApplySchemeSettings( IScheme *pScheme )
+HLSDK_NO_REORDER void ListPanel::ApplySchemeSettings( IScheme *pScheme )
 {
 	m_pLabel->InvalidateLayout( true, false );
 	Panel::ApplySchemeSettings( pScheme );
@@ -776,25 +781,25 @@ __attribute__((no_reorder)) void ListPanel::ApplySchemeSettings( IScheme *pSchem
 	m_pEmptyListText->SetFont( pScheme->GetFontEx( "Default", IsProportional(), IsHDProportional() ) );
 }
 
-__attribute__((no_reorder)) bool ListPanel::IsValidItemID( int itemID ) { return m_DataItems.IsValidIndex( itemID ); }
+HLSDK_NO_REORDER bool ListPanel::IsValidItemID( int itemID ) { return m_DataItems.IsValidIndex( itemID ); }
 
-__attribute__((no_reorder)) unsigned int ListPanel::GetItemUserData( int itemID ) { return m_DataItems.IsValidIndex( itemID ) ? m_DataItems[itemID]->userData : 0; }
+HLSDK_NO_REORDER unsigned int ListPanel::GetItemUserData( int itemID ) { return m_DataItems.IsValidIndex( itemID ) ? m_DataItems[itemID]->userData : 0; }
 
-__attribute__((no_reorder)) ListPanelItem *ListPanel::GetItemData( int itemID ) { return __builtin_expect( m_DataItems.IsValidIndex( itemID ), 0 ) ? m_DataItems[itemID] : NULL; }
+HLSDK_NO_REORDER ListPanelItem *ListPanel::GetItemData( int itemID ) { return HLSDK_UNLIKELY( m_DataItems.IsValidIndex( itemID ) ) ? m_DataItems[itemID] : NULL; }
 
-__attribute__((no_reorder)) void ListPanel::SetItemDisabled( int itemID, bool state )
+HLSDK_NO_REORDER void ListPanel::SetItemDisabled( int itemID, bool state )
 {
 	if ( m_DataItems.IsValidIndex( itemID ) ) m_DataItems[itemID]->kv->SetInt( "disabled", state );
 }
 
-__attribute__((no_reorder)) KeyValues *ListPanel::GetItem( int itemID ) { return m_DataItems.IsValidIndex( itemID ) ? m_DataItems[itemID]->kv : NULL; }
+HLSDK_NO_REORDER KeyValues *ListPanel::GetItem( int itemID ) { return m_DataItems.IsValidIndex( itemID ) ? m_DataItems[itemID]->kv : NULL; }
 
-__attribute__((no_reorder)) void ListPanel::SetUserData( int itemID, unsigned int userData )
+HLSDK_NO_REORDER void ListPanel::SetUserData( int itemID, unsigned int userData )
 {
 	if ( m_DataItems.IsValidIndex( itemID ) ) m_DataItems[itemID]->userData = userData;
 }
 
-__attribute__((no_reorder)) void ListPanel::DeleteAllItems()
+HLSDK_NO_REORDER void ListPanel::DeleteAllItems()
 {
 	for ( int i = 0; i < m_ColumnsHistory.Count(); ++i )
 		m_ColumnsData[m_ColumnsHistory[i]].m_SortedTree.RemoveAll();
@@ -812,9 +817,9 @@ __attribute__((no_reorder)) void ListPanel::DeleteAllItems()
 	InvalidateLayout( false, false );
 }
 
-__attribute__((no_reorder)) int ListPanel::GetStartItem() { return GetRowsPerPage() < m_VisibleItems.Count() ? m_vbar->GetValue() : 0; }
+HLSDK_NO_REORDER int ListPanel::GetStartItem() { return GetRowsPerPage() < m_VisibleItems.Count() ? m_vbar->GetValue() : 0; }
 
-__attribute__((no_reorder)) static int AscendingSortFunc( const void *elem1, const void *elem2 )
+HLSDK_NO_REORDER static int AscendingSortFunc( const void *elem1, const void *elem2 )
 {
 	int itemID1 = *(const int *)elem1;
 	int itemID2 = *(const int *)elem2;
@@ -834,10 +839,10 @@ __attribute__((no_reorder)) static int AscendingSortFunc( const void *elem1, con
 	return result;
 }
 
-__attribute__((no_reorder)) IImage *ListPanel::GetCellImage( int itemID, int col )
+HLSDK_NO_REORDER IImage *ListPanel::GetCellImage( int itemID, int col )
 {
 	KeyValues *itemData;
-	if ( __builtin_expect( !( itemData = GetItem( itemID ) ) || col < 0 || col >= m_CurrentColumns.Count(), 0 ) ) return NULL;
+	if ( HLSDK_UNLIKELY( !( itemData = GetItem( itemID ) ) || col < 0 || col >= m_CurrentColumns.Count() ) ) return NULL;
 	const char *key = m_ColumnsData[m_CurrentColumns[col]].m_pHeader->GetName();
 	if ( !key || !*key ) return NULL;
 	if ( !m_pImageList ) return NULL;
@@ -847,7 +852,7 @@ __attribute__((no_reorder)) IImage *ListPanel::GetCellImage( int itemID, int col
 	return NULL;
 }
 
-__attribute__((no_reorder)) Panel *ListPanel::GetCellRenderer( int itemID, int col )
+HLSDK_NO_REORDER Panel *ListPanel::GetCellRenderer( int itemID, int col )
 {
 	column_t &column = m_ColumnsData[m_CurrentColumns[col]];
 	IScheme *pScheme = scheme()->GetIScheme( GetScheme() );
@@ -897,7 +902,7 @@ __attribute__((no_reorder)) Panel *ListPanel::GetCellRenderer( int itemID, int c
 	}
 }
 
-__attribute__((no_reorder)) void ListPanel::AddSelectedItem( int itemID )
+HLSDK_NO_REORDER void ListPanel::AddSelectedItem( int itemID )
 {
 	if ( !m_DataItems.IsValidIndex( itemID ) ) return;
 	m_SelectedItems.AddToTail( itemID );
@@ -905,7 +910,7 @@ __attribute__((no_reorder)) void ListPanel::AddSelectedItem( int itemID )
 	Repaint();
 }
 
-__attribute__((no_reorder)) void ListPanel::RemoveColumn( int col )
+HLSDK_NO_REORDER void ListPanel::RemoveColumn( int col )
 {
 	unsigned char columnDataIndex = m_CurrentColumns[col];
 	m_CurrentColumns.Remove( col );
@@ -1508,7 +1513,7 @@ void ListPanel::ScrollToItem( int iItemID )
 	if ( m_VisibleItems.IsValidIndex( iRow ) ) m_vbar->SetValue( iRow );
 }
 
-__attribute__((no_reorder)) ListPanel::~ListPanel()
+HLSDK_NO_REORDER ListPanel::~ListPanel()
 {
 	DeleteAllItems();
 	for ( unsigned char i = m_ColumnsData.Head(); i != m_ColumnsData.InvalidIndex(); i = m_ColumnsData.Next( i ) )
@@ -1524,7 +1529,7 @@ __attribute__((no_reorder)) ListPanel::~ListPanel()
 	delete m_pEmptyListText;
 }
 
-__attribute__((no_reorder)) void ListPanel::OnKeyCodeTyped( KeyCode code )
+HLSDK_NO_REORDER void ListPanel::OnKeyCodeTyped( KeyCode code )
 {
 	if ( !m_VisibleItems.Count() )
 	{
@@ -1612,7 +1617,7 @@ __attribute__((no_reorder)) void ListPanel::OnKeyCodeTyped( KeyCode code )
 	Repaint();
 }
 
-__attribute__((no_reorder)) bool ListPanel::GetCellAtPos( int x, int y, int &row, int &col )
+HLSDK_NO_REORDER bool ListPanel::GetCellAtPos( int x, int y, int &row, int &col )
 {
 	ScreenToLocal( x, y );
 	x -= m_iTableStartX;

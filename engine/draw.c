@@ -1,5 +1,6 @@
 #ifdef SW_ENGINE
 #include "engine_common.h"
+
 #include "model.h"
 #include "cvardef.h"
 #include "cl_entity.h"
@@ -1102,7 +1103,7 @@ void Draw_RGBAImageAdd15( int x, int y, int srcx, int srcy, int srcw, int srch, 
 	// Inferred repeated bottom check. Scout emits a single bounds comparison.
 	if ( !rgba || !globalAlphaScale || x < 0 || x + srcw > (int)vid.width ||
 		y < 0 || y + srch > (int)vid.height ||
-		__builtin_expect( y + srch > (int)vid.height, 0 ) )
+		(y + srch > (int)vid.height) )
 		return;
 
 	sourceLine = rgba + srcx * 4 + srcy * texw * 4;

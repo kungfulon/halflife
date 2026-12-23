@@ -1,4 +1,5 @@
 #include "vgui_controls/BitmapImagePanel.h"
+#include "../../common/compiler.h"
 #include "vgui_controls/Controls.h"
 #include "vgui/IImage.h"
 #include "vgui/IScheme.h"
@@ -13,9 +14,9 @@
 
 using namespace vgui2;
 
-#if !defined( CLIENT_DLL ) && !defined( HW_ENGINE )
+#if HLSDK_GCC_NO_REORDER && !defined( CLIENT_DLL ) && !defined( HW_ENGINE )
 // The GameUI build emits the shared message map before the image code.
-vgui2::PanelMessageMap *vgui2::Panel::GetMessageMap() __attribute__((no_reorder));
+vgui2::PanelMessageMap *vgui2::Panel::GetMessageMap() HLSDK_NO_REORDER;
 #endif
 
 static inline char *CloneString( const char *str )
@@ -156,7 +157,7 @@ void CBitmapImagePanel::SetContentAlignment( Label::Alignment alignment )
 }
 
 // Keep GCC 5 from splitting the position calculation into a second function.
-__attribute__((noclone)) void CBitmapImagePanel::ComputeImagePosition( int &x, int &y, int &w, int &h )
+HLSDK_NO_CLONE void CBitmapImagePanel::ComputeImagePosition( int &x, int &y, int &w, int &h )
 {
 	if ( !m_pImage )
 	{

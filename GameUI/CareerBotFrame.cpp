@@ -1,4 +1,5 @@
 #include "CareerBotFrame.h"
+#include "../common/compiler.h"
 #include "CareerGame.h"
 #include "ImageButton.h"
 #include "BitmapButton.h"
@@ -967,7 +968,7 @@ void CCareerBotFrame::AutoRoster()
 	int pointsRemaining = TheCareerGame->GetPointsRemaining();
 	int pointsPerSlot = pointsRemaining / numOpen;
 	int remainder = pointsRemaining % numOpen;
-	for ( i = 0; __builtin_expect( i < (unsigned char)numOpen, 1 ); ++i )
+	for ( i = 0; HLSDK_LIKELY( i < (unsigned char)numOpen ); ++i )
 	{
 		int points = pointsPerSlot;
 		if ( remainder )

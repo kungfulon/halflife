@@ -1,4 +1,5 @@
 #include "OptionsSubAdvanced.h"
+#include "../common/compiler.h"
 #include "ContentControlDialog.h"
 #include "CvarToggleCheckButton.h"
 #include "ModInfo.h"
@@ -101,7 +102,7 @@ void COptionsSubAdvanced::OnApplyChanges()
 	int hdmodels, addons_folder, windowed;
 	char renderer[128];
 	gameuifuncs->GetCurrentRenderer( renderer, sizeof( renderer ), &windowed, &hdmodels, &addons_folder );
-	if ( __builtin_expect( m_pOriginalModels != NULL, 1 ) )
+	if ( HLSDK_LIKELY( m_pOriginalModels != NULL ) )
 	{
 		bool checked = m_pOriginalModels->IsSelected();
 		int newval = checked ? 0 : 1;

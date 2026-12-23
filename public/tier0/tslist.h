@@ -6,11 +6,11 @@
 
 #include "threadtools.h"
 
-struct __attribute__((aligned(8))) TSLNodeBase_t
+struct alignas(8) TSLNodeBase_t
 {
 	TSLNodeBase_t *Next;
 };
-union __attribute__((aligned(8))) TSLHead_t
+union alignas(8) TSLHead_t
 {
 	struct Value_t
 	{
@@ -66,7 +66,7 @@ public:
 template <class T, bool bOptimizer = false> class CTSQueue
 {
 public:
-	struct __attribute__((aligned(8))) Node_t
+	struct alignas(8) alignas(T) Node_t
 	{
 		static void *operator new( size_t size );
 		static void operator delete( void *p );
@@ -76,7 +76,7 @@ public:
 		T elem;
 	};
 
-	union __attribute__((aligned(8))) NodeLink_t
+	union alignas(8) NodeLink_t
 	{
 		struct Value_t
 		{

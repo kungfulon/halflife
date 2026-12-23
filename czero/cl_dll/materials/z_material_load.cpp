@@ -13,6 +13,7 @@
 *
 ****/
 #include <ctype.h>
+#include "../../../common/compiler.h"
 #include "hud.h"
 #include "cl_util.h"
 #include "com_model.h"
@@ -61,7 +62,7 @@ char *MAT_FindMaterialFromTxt( char *szOriginalName )
 	}
 }
 
-__attribute__((noinline)) bool CMaterialSystem::AddMaterial( char *szTexName )
+HLSDK_NO_INLINE bool CMaterialSystem::AddMaterial( char *szTexName )
 {
 	if ( m_iElements >= MAX_DESIRED_MATERIALS || !szTexName[0] )
 		return false;
