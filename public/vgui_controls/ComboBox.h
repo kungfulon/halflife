@@ -140,7 +140,8 @@ namespace vgui2
 				chained = true;
 				map = FindOrAddPanelMessageMap( "ComboBox" );
 				map->pfnClassName = GetPanelClassName;
-				if ( map ) map->baseMap = FindOrAddPanelMessageMap( GetPanelBaseClassName() );
+				if ( map && GetPanelBaseClassName() )
+					map->baseMap = FindOrAddPanelMessageMap( GetPanelBaseClassName() );
 			}
 		}
 		virtual PanelMessageMap *GetMessageMap()

@@ -2,7 +2,7 @@
 #include "quakedef.h"
 #include "IGameServerData.h"
 #include "UtlBuffer.h"
-#include "UtlLinkedList.h"
+#include "utllinkedlist.h"
 
 extern "C"
 {

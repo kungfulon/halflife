@@ -1,0 +1,12 @@
+# Condition Zero Deleted Scenes client DLL.
+ifndef MODULE
+include Makefile.recovered
+else
+include $(TOOLS)/czeror/client.mk
+CZ_CLIENT_OUT := $(OUT)
+include $(TOOLS)/czeror/flags.mk
+UNITS := $(CZ_CLIENT_UNITS)
+INCLUDEDIRS := $(CZ_CLIENT_INCLUDES)
+STRICT_LIBS := -lm
+LIBS := $(CPP_LIB) -lSDL2 -lgcc_s -lc $(LIBGCC)
+endif

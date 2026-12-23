@@ -83,6 +83,7 @@ $(OUT)/%.o: $(SOURCE_DIR)/%.C
 
 $(TARGET): $(LINK_OBJECTS) $(EXTRA_OBJECTS) $(LINK_DEPS) $(CONFIG)
 	@echo "  Linking $(OUTPUT)"
+	@mkdir -p $(@D)
 ifdef STRICT_LIBS
 	@set -e; trap 'rm -f "$@.check"' EXIT; $(LINK) -z defs $(STRICT_LIBS) -o "$@.check"
 endif

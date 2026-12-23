@@ -1,0 +1,12 @@
+# Condition Zero Deleted Scenes server DLL.
+ifndef MODULE
+include Makefile.recovered
+else
+include $(TOOLS)/czeror/server.mk
+CZ_SERVER_OUT := $(OUT)
+include $(TOOLS)/czeror/flags.mk
+UNITS := $(CZ_SERVER_UNITS)
+INCLUDEDIRS := $(CZ_SERVER_INCLUDES)
+STRICT_LIBS := -lm
+LIBS := -lstdc++ -lpthread -lgcc_s -lc $(LIBGCC)
+endif

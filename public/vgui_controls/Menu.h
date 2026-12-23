@@ -7,7 +7,7 @@
 #include "vgui_controls/Panel.h"
 #include "UtlVector.h"
 #include "vgui/Dar.h"
-#include "UtlLinkedList.h"
+#include "utllinkedlist.h"
 
 class CheckImage;
 class RadioImage;

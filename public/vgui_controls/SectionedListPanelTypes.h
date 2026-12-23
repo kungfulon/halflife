@@ -4,7 +4,7 @@
 #pragma once
 #endif
 
-#include "UtlLinkedList.h"
+#include "utllinkedlist.h"
 
 namespace vgui2 { class CItemButton; }
 

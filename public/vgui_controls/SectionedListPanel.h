@@ -7,7 +7,7 @@
 #include "vgui_controls/Panel.h"
 #include "vgui_controls/PHandle.h"
 #include "UtlVector.h"
-#include "UtlLinkedList.h"
+#include "utllinkedlist.h"
 
 namespace vgui2
 {

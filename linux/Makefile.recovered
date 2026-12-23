@@ -18,7 +18,7 @@ endif
 # outside the SDK and separate from the binary comparison builds.
 override BUILD_DIR := ../../build/linux/$(CFG)
 GAME_DIR ?= ../../game
-override MODULES := gameui cs_cdll csdll engine hw sw launcher filesystem_stdio vgui vgui2 tier0 vstdlib chromehtml
+override MODULES := gameui cs_cdll csdll engine hw sw launcher filesystem_stdio vgui vgui2 tier0 vstdlib chromehtml cz_cdll czdll
 FILE.gameui := gameui.so
 FILE.cs_cdll := client.so
 FILE.csdll := cs.so
@@ -32,11 +32,16 @@ FILE.vgui2 := vgui2.so
 FILE.tier0 := libtier0.so
 FILE.vstdlib := libvstdlib.so
 FILE.chromehtml := chromehtml.so
+# Deleted Scenes and Counter-Strike each ship a different client.so.
+FILE.cz_cdll := czeror/cl_dlls/client.so
+FILE.czdll := czeror/dlls/cz.so
 DEST.gameui := valve/cl_dlls/
 DEST.cs_cdll := cstrike/cl_dlls/
 DEST.csdll := cstrike/dlls/
 ALIASES.cs_cdll := client
 ALIASES.csdll := cs
+ALIASES.cz_cdll := czeror_client
+ALIASES.czdll := cz cz.so czeror_server
 ALIASES.engine := engine_i486
 ALIASES.launcher := hl_linux
 ALIASES.filesystem_stdio := stdio filesystem
@@ -75,6 +80,9 @@ endif
 endif
 clean:
 	@set -e; $(foreach m,$(TARGETS),rm -rf -- $(BUILD_DIR)/obj/$(m); rm -f -- $(BUILD_DIR)/$(FILE.$(m));)
+ifneq ($(filter cz_cdll czdll,$(TARGETS)),)
+	@rmdir $(foreach m,$(filter cz_cdll czdll,$(TARGETS)),$(BUILD_DIR)/$(dir $(FILE.$(m)))) $(BUILD_DIR)/czeror 2>/dev/null || :
+endif
 	@rmdir $(BUILD_DIR)/obj $(BUILD_DIR) 2>/dev/null || :
 
 # Resolve host paths before entering Scout. Keep staging separate from
@@ -83,7 +91,7 @@ STAGE := $(filter install,$(GOALS))$(filter 1,$(CREATE_OUTPUT_DIRS))
 ifneq ($(STAGE),)
 export GAME_DIR
 define stage_path
-root=$$(cd ../.. && pwd -P); dest=$$(readlink -m -- "$$GAME_DIR/$(DEST.$@)"); \
+root=$$(cd ../.. && pwd -P); dest=$$(readlink -m -- "$$GAME_DIR/$(DEST.$@)$(dir $(FILE.$@))"); \
 case "$$dest/" in \
   "$$root"/hlsdk/*|"$$root"/binaries/*|"$$root"/build/*|"$$root"/) \
     echo 'GAME_DIR would overwrite protected files' >&2; exit 1;; \
@@ -156,17 +164,17 @@ cef-lib:
 	@cd ../.. && sha256sum --check --quiet tools/chromehtml/runtime.sha256
 
 # Preserve the compiler's working directory and __FILE__ diagnostics.
-ROOT_PROJECTS := gameui cs_cdll csdll engine hw sw
+ROOT_PROJECTS := gameui cs_cdll csdll engine hw sw cz_cdll czdll
 $(MODULES):
 	@echo "  $(CFG)  $(FILE.$@)"
 	+@$(MAKE) --no-print-directory $(if $(filter $@,$(ROOT_PROJECTS)),-C ../.. -f hlsdk/linux/recovered.mk,-f recovered.mk) \
 		MODULE=$@ OUTPUT=$(FILE.$@) CFG=$(CFG) all
 ifneq ($(STAGE),)
-	@set -eu; $(stage_path); file='$(FILE.$@)'; \
+	@set -eu; $(stage_path); file='$(notdir $(FILE.$@))'; \
 		mkdir -p "$$dest"; tmp=$$(mktemp -d "$$dest/.recovered.XXXXXX"); \
 		trap 'rm -rf "$$tmp"' EXIT; \
-		objcopy "$(BUILD_DIR)/$$file" "$$tmp/$$file.dbg"; \
-		objcopy --add-gnu-debuglink="$$tmp/$$file.dbg" "$(BUILD_DIR)/$$file" "$$tmp/$$file"; \
+		objcopy "$(BUILD_DIR)/$(FILE.$@)" "$$tmp/$$file.dbg"; \
+		objcopy --add-gnu-debuglink="$$tmp/$$file.dbg" "$(BUILD_DIR)/$(FILE.$@)" "$$tmp/$$file"; \
 		mv -fT "$$tmp/$$file.dbg" "$$dest/$$file.dbg"; \
 		mv -fT "$$tmp/$$file" "$$dest/$$file"
 endif
