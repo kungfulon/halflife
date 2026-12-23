@@ -1,0 +1,16 @@
+# Link-time profile for hw.so. The original imports the exception support,
+# RTTI and ordinary array operators without a version. The remaining C++
+# imports use the three tags below. Leave unnamed exports unversioned.
+GLIBCXX_3.4 {
+  global:
+    extern "C++" { std::*; };
+    _Zn*jRKSt9nothrow_t;
+};
+GLIBCXX_3.4.11 {
+  global:
+    _ZSt20__throw_system_errori;
+} GLIBCXX_3.4;
+CXXABI_1.3.8 {
+  global:
+    __cxa_throw_bad_array_new_length;
+};

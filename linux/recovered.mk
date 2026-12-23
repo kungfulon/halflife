@@ -3,17 +3,26 @@
 .DEFAULT_GOAL := all
 .DELETE_ON_ERROR:
 LINUX_DIR := $(dir $(firstword $(MAKEFILE_LIST)))
-ifeq ($(LINUX_DIR),./)
-ROOT := ../../
-SOURCE_DIR := ..
-else
-ROOT :=
-SOURCE_DIR := hlsdk
+SOURCE_DIR := $(if $(filter ./,$(LINUX_DIR)),..,$(patsubst %/linux/,%,$(LINUX_DIR)))
+
+# A native build uses the SDK's local dependency and output directories.
+# In Scout the same directories are mounted at the compiler's working
+# directory. Relative paths preserve the recorded Steamworks include names.
+ifeq ($(abspath $(LINUX_DIR)),/workspace/hlsdk/linux)
+BUILD_PREFIX :=
+ifneq ($(CURDIR),/workspace)
+BUILD_PREFIX := $(shell python3 -c 'import os; print(os.path.relpath("/workspace"))')/
 endif
-TOOLS := $(ROOT)tools
-STEAMWORKS := $(ROOT)steamworks/1.57
+BUILD_DIR := $(BUILD_PREFIX)build/linux/$(CFG)
+DEPOT := $(BUILD_PREFIX)
+else
+BUILD_DIR := $(LINUX_DIR)build/$(CFG)
+DEPOT := $(abspath $(or $(HLSDK_DEPS),$(LINUX_DIR)deps))/
+endif
+SYSROOT ?= $(abspath $(DEPOT)sysroot)
+LIBDIR := $(DEPOT)binaries
+STEAMWORKS := $(DEPOT)steamworks/1.57
 STEAM_API := $(STEAMWORKS)/redistributable_bin/linux32/libsteam_api.so
-BUILD_DIR := $(ROOT)build/linux/$(CFG)
 BUILD_OBJ_DIR := $(BUILD_DIR)/obj
 OUT := $(BUILD_OBJ_DIR)/$(MODULE)
 TARGET := $(BUILD_DIR)/$(OUTPUT)
@@ -21,8 +30,10 @@ TARGET := $(BUILD_DIR)/$(OUTPUT)
 CC := gcc-5
 CPLUS := g++-5
 CLINK := ld
+ifneq ($(MAKECMDGOALS),sources)
 GCC_DIR := $(shell dirname $$($(CPLUS) -m32 -print-libgcc-file-name))
 CRT_DIR := $(shell dirname $$($(CPLUS) -m32 -print-file-name=crti.o))
+endif
 ARCH_CFLAGS := -m32 -march=pentium-m -mfpmath=387 -gdwarf-2 -g2
 OPTIMIZE := $(if $(filter release,$(CFG)),-O3,-O0)
 CFLAGS = $(ARCH_CFLAGS) $(OPTIMIZE) -std=gnu++11 -fno-delete-null-pointer-checks \
@@ -38,6 +49,7 @@ BASE_CFLAGS := -D_LINUX -DLINUX -DPOSIX -D_POSIX -DHL1
 COMPAT := -Dstricmp=strcasecmp -D_strnicmp=strncasecmp -Dstrnicmp=strncasecmp \
 	-D_snprintf=snprintf -D_alloca=alloca
 DEFS = $(BASE_CFLAGS) -DNDEBUG $(COMPAT)
+CONTROL_INCLUDES := -I$(STEAMWORKS)/public $(addprefix -I$(SOURCE_DIR)/,public common GameUI game_shared engine pm_shared cl_dll)
 INCLUDEDIRS = $(addprefix -I$(SOURCE_DIR)/,$(INCLUDES))
 SHLIBLDFLAGS := -m elf_i386 -shared --hash-style=gnu --eh-frame-hdr --build-id=sha1 -z relro
 START := $(CRT_DIR)/crti.o $(GCC_DIR)/crtbeginS.o -L$(GCC_DIR) -L/usr/lib/i386-linux-gnu
@@ -48,13 +60,17 @@ CPP_LIB := -lstdc++ -ldl -lpthread
 # Use the checked source inventories. Do not sort these lists. Link order
 # affects static initialization, addresses and the ELF symbol tables.
 objects = $(addprefix $(OUT)/,$(addsuffix .o,$(basename $(1))))
-OBJECTS = $(call objects,$(UNITS))
+OBJECT_UNITS = $(UNITS)
+OBJECTS = $(call objects,$(OBJECT_UNITS))
 LINK_OBJECTS = $(OBJECTS)
 LINK = $(CLINK) $(SHLIBLDFLAGS) $(LDFLAGS) $(START) --no-as-needed $(LINK_OBJECTS) $(LIBS) $(END)
 include $(LINUX_DIR)Makefile.$(MODULE)
 
-CONFIG := $(filter-out %.d,$(MAKEFILE_LIST)) \
-	$(TOOLS)/steamworks.lock.json $(TOOLS)/scout/environment.lock.json
+CONFIG := $(filter-out %.d,$(MAKEFILE_LIST)) $(LINUX_DIR)scout.lock.json
+.PHONY: sources
+sources:
+	@printf '$(MODULE) %s\n' $(UNITS) $(EXTRA_SOURCES)
+
 .PHONY: all objects
 all: $(TARGET)
 objects: $(OBJECTS) $(EXTRA_OBJECTS)
@@ -89,4 +105,6 @@ ifdef STRICT_LIBS
 endif
 	$(LINK) -o $(abspath $@)
 
--include $(OBJECTS:.o=.d)
+ifneq ($(MAKECMDGOALS),sources)
+-include $(OBJECTS:.o=.d) $(EXTRA_OBJECTS:.o=.d)
+endif

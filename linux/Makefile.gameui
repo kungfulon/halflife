@@ -2,11 +2,136 @@
 ifndef MODULE
 include Makefile.recovered
 else
-# Share the inventory and includes with the verified GameUI build.
-UNITS := $(patsubst hlsdk/%,%,$(shell sed -n 's/^SOURCES := //p' Makefile))
-INCLUDEDIRS := $(shell sed -n 's/^CPPFLAGS := //p' Makefile)
+UNITS := \
+	GameUI/CareerBaseFrame.cpp \
+	GameUI/CareerBotFrame.cpp \
+	GameUI/CareerBox.cpp \
+	GameUI/CareerGame.cpp \
+	GameUI/CareerGameTasks.cpp \
+	GameUI/CareerMapFrame.cpp \
+	GameUI/CareerProfile.cpp \
+	GameUI/CareerProfileFrame.cpp \
+	GameUI/BackgroundMenuButton.cpp \
+	GameUI/BasePanel.cpp \
+	GameUI/BitmapButton.cpp \
+	GameUI/CDKeyEntryDialog.cpp \
+	GameUI/CreateMultiplayerGameBotPage.cpp \
+	GameUI/CreateMultiplayerGameDialog.cpp \
+	GameUI/CreateMultiplayerGameGameplayPage.cpp \
+	GameUI/CreateMultiplayerGameServerPage.cpp \
+	GameUI/CvarLatch.cpp \
+	GameUI/DemoEditDialog.cpp \
+	GameUI/DemoEventsDialog.cpp \
+	GameUI/DemoPlayerDialog.cpp \
+	GameUI/DemoPlayerFileDialog.cpp \
+	GameUI/DottedLabel.cpp \
+	GameUI/GameConsole.cpp \
+	GameUI/GameUI_Interface.cpp \
+	GameUI/ImageButton.cpp \
+	GameUI/labelslidercombo.cpp \
+	GameUI/LoadingDialog.cpp \
+	GameUI/LogoFile.cpp \
+	GameUI/ModInfo.cpp \
+	GameUI/MusicManager.cpp \
+	GameUI/RefreshSteamLogin.cpp \
+	GameUI/RunGameEngine.cpp \
+	GameUI/ScriptObject.cpp \
+	GameUI/Sys_Utils.cpp \
+	GameUI/Taskbar.cpp \
+	GameUI/TaskButton.cpp \
+	GameUI/TextEntryBox.cpp \
+	GameUI/VGuiSystemModuleLoader.cpp \
+	GameUI/BitmapImagePanel.cpp \
+	GameUI/CommandCheckButton.cpp \
+	GameUI/CvarNegateCheckButton.cpp \
+	GameUI/CvarSlider.cpp \
+	GameUI/CvarTextEntry.cpp \
+	GameUI/CvarToggleCheckButton.cpp \
+	GameUI/KeyToggleCheckButton.cpp \
+	GameUI/LabeledCommandComboBox.cpp \
+	GameUI/PanelListPanel.cpp \
+	GameUI/vcontrolslistpanel.cpp \
+	GameUI/ContentControlDialog.cpp \
+	GameUI/GameConsoleDialog.cpp \
+	GameUI/HelpDialog.cpp \
+	GameUI/LoadGameDialog.cpp \
+	GameUI/MultiplayerAdvancedDialog.cpp \
+	GameUI/NewGameDialog.cpp \
+	GameUI/PlayerListDialog.cpp \
+	GameUI/SaveGameDialog.cpp \
+	GameUI/OptionsDialog.cpp \
+	GameUI/OptionsSubAdvanced.cpp \
+	GameUI/OptionsSubAudio.cpp \
+	GameUI/OptionsSubKeyboard.cpp \
+	GameUI/OptionsSubMouse.cpp \
+	GameUI/OptionsSubMultiplayer.cpp \
+	GameUI/OptionsSubVideo.cpp \
+	GameUI/OptionsSubVoice.cpp \
+	public/interface.cpp \
+	public/checksum_md5.cpp \
+	public/UtlBuffer.cpp \
+	public/utlsymbol.cpp \
+	common/BaseSystemModule.cpp \
+	common/ObjectList.cpp \
+	common/parsemsg.cpp \
+	common/Random.cpp \
+	game_shared/shared_util.cpp \
+	game_shared/bot/bot_profile.cpp \
+	HLTV/common/DirectorCmd.cpp \
+	HLTV/common/byteorder.cpp \
+	HLTV/common/BitBuffer.cpp \
+	HLTV/common/common.cpp \
+	GameUI/CareerDefinitions.cpp \
+	GameUI/CareerProfileButton.cpp \
+	vgui2/controls/BitmapImagePanel.cpp \
+	vgui2/controls/BuildGroup.cpp \
+	vgui2/controls/Button.cpp \
+	vgui2/controls/CheckButton.cpp \
+	vgui2/controls/ComboBox.cpp \
+	vgui2/controls/controls.cpp \
+	vgui2/controls/EditablePanel.cpp \
+	vgui2/controls/FocusNavGroup.cpp \
+	vgui2/controls/Frame.cpp \
+	vgui2/controls/Image.cpp \
+	vgui2/controls/ImagePanel.cpp \
+	vgui2/controls/Label.cpp \
+	vgui2/controls/ListPanel.cpp \
+	vgui2/controls/Menu.cpp \
+	vgui2/controls/MenuButton.cpp \
+	vgui2/controls/MenuItem.cpp \
+	vgui2/controls/MessageBox.cpp \
+	vgui2/controls/Panel.cpp \
+	vgui2/controls/PanelHorizListPanel.cpp \
+	vgui2/controls/ProgressBar.cpp \
+	vgui2/controls/PropertyDialog.cpp \
+	vgui2/controls/PropertyPage.cpp \
+	vgui2/controls/PropertySheet.cpp \
+	vgui2/controls/QueryBox.cpp \
+	vgui2/controls/RadioButton.cpp \
+	vgui2/controls/RichText.cpp \
+	vgui2/controls/ScrollBar.cpp \
+	vgui2/controls/ScrollBarSlider.cpp \
+	vgui2/controls/SectionedListPanel.cpp \
+	vgui2/controls/Slider.cpp \
+	vgui2/controls/TestScriptController.cpp \
+	vgui2/controls/TextEntry.cpp \
+	vgui2/controls/TextImage.cpp \
+	vgui2/controls/ToggleButton.cpp \
+	vgui2/controls/Tooltip.cpp \
+	vgui2/controls/URLLabel.cpp \
+	public/characterset.cpp \
+	public/filesystem_helpers.cpp \
+	public/KeyValues.cpp \
+	public/MemPool.cpp \
+	vgui2/controls/AnimatingImagePanel.cpp \
+	vgui2/controls/BuildModeDialog.cpp \
+	vgui2/controls/Divider.cpp \
+	vgui2/controls/HTML.cpp \
+	vgui2/controls/ImageList.cpp \
+	vgui2/controls/PanelListPanel.cpp
+
+INCLUDEDIRS := $(CONTROL_INCLUDES)
 DEFS := -D_LINUX
-$(OBJECTS): Makefile
 $(OUT)/game_shared/bot/bot_profile.o: DEFS += -DGAMEUI_EXPORTS
 $(OUT)/game_shared/bot/bot_profile.o $(OUT)/GameUI/CareerDefinitions.o \
 $(OUT)/GameUI/CareerGame.o $(OUT)/GameUI/CareerBotFrame.o: DEFS += -DLINUX -Dstricmp=strcasecmp
@@ -17,11 +142,11 @@ BITMAP := $(OUT)/vgui2/controls/BitmapImagePanel
 ifeq ($(CFG),release)
 # These checks and literal ordering steps apply only to Scout release
 # objects. Keep the original compiler output next to each ordered input.
-SCOUT := tools/scout
+SCOUT := $(LINUX_DIR)gameui
 define order
 $(OUT)/$(1).ordered.o: $(OUT)/$(or $(3),$(1)).o $(SCOUT)/order_$(firstword $(2)).py \
 	$(SCOUT)/order_panel_literals.py $(SCOUT)/order_permutation_literals.py
-	python3 $(SCOUT)/order_$(firstword $(2)).py $(word 2,$(2)) $$< $$@ $$(@:.o=.json)
+	python3 -B $(SCOUT)/order_$(firstword $(2)).py $(word 2,$(2)) $$< $$@ $$(@:.o=.json)
 endef
 define ordered
 ORDERED += $(OUT)/$(1).o
@@ -51,9 +176,9 @@ LINK_OBJECTS := $(foreach o,$(OBJECTS),$(if $(filter $(o),$(ORDERED)),$(o:.o=.or
 
 # Adapt just the object directory in the checked section-placement script.
 LAYOUT := $(OUT)/bss-order.ld
-$(LAYOUT): $(SCOUT)/bss-order.ld $(SCOUT)/check_bss_order.py Makefile $(LINUX_DIR)Makefile.gameui
+$(LAYOUT): $(SCOUT)/bss-order.ld $(SCOUT)/check_bss_order.py $(LINUX_DIR)Makefile.gameui
 	@mkdir -p $(@D)
-	python3 $(SCOUT)/check_bss_order.py
+	python3 -B $(SCOUT)/check_bss_order.py $< $(OUT) $(LINK_OBJECTS)
 	sed 's|build/scout/|$(OUT)/|g' $< > $@
 LINK_DEPS += $(LAYOUT)
 SCRIPT := -T $(LAYOUT)

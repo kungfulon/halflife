@@ -1,0 +1,17 @@
+# VGUI's link-only Scout interface. The process loads libstdc++.so.6.
+# Keep the standard namespace and the three observed import versions.
+GLIBCXX_3.4 {
+    global:
+        extern "C++" { std::*; };
+        _Znaj; _Znwj; _ZdaPv; _ZdlPv;
+};
+CXXABI_1.3 {
+    global:
+        __cxa_guard_acquire; __cxa_guard_release;
+        __cxa_pure_virtual; __gxx_personality_v0; __dynamic_cast;
+        _ZTVN10__cxxabiv1*;
+};
+CXXABI_1.3.8 {
+    global: __cxa_throw_bad_array_new_length;
+    local: *;
+} CXXABI_1.3;

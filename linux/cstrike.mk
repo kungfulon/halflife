@@ -1,5 +1,6 @@
 # The SDK supplies pm_math.c at the shared path. Keep the cstrike object
 # name and the two CS movement sources in their original link positions.
+OBJECT_UNITS := $(patsubst pm_shared/pm_math.c,cstrike/pm_shared/pm_math.c,$(UNITS))
 $(OUT)/cstrike/pm_shared/pm_math.o: $(SOURCE_DIR)/pm_shared/pm_math.c
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $(INCLUDEDIRS) $(DEFS) -MMD -MP -c $< -o $@

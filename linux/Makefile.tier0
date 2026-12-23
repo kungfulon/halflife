@@ -2,8 +2,31 @@
 ifndef MODULE
 include Makefile.recovered
 else
-include $(TOOLS)/tier0/units.mk
-UNITS := $(TIER0_UNITS)
+UNITS := \
+	tier0/assert_dialog.cpp \
+	tier0/cpu.cpp \
+	tier0/cpu_posix.cpp \
+	tier0/dbg.cpp \
+	tier0/fasttimer.cpp \
+	tier0/mem.cpp \
+	tier0/memblockhdr.cpp \
+	tier0/memdbg.cpp \
+	tier0/memstd.cpp \
+	tier0/memvalidate.cpp \
+	tier0/mem_helpers.cpp \
+	tier0/minidump.cpp \
+	tier0/pch_tier0.cpp \
+	tier0/platform_posix.cpp \
+	tier0/pme_posix.cpp \
+	tier0/testthread.cpp \
+	tier0/thread.cpp \
+	tier0/threadtools.cpp \
+	tier0/tier0.cpp \
+	tier0/validator.cpp \
+	tier0/valobject.cpp \
+	tier0/vcrmode_posix.cpp \
+	tier0/vprof.cpp
+
 INCLUDES := tier0 public common external
 DEFS := $(BASE_CFLAGS) -DNDEBUG -DTIER0_DLL_EXPORT $(COMPAT)
 EXCEPTIONS := -fexceptions

@@ -2,11 +2,86 @@
 ifndef MODULE
 include Makefile.recovered
 else
-include $(TOOLS)/engine/units.mk
-ENGINE_SOURCES := $(ENGINE_UNITS)
+UNITS := \
+	engine/buildnum.c \
+	engine/cmd.c \
+	engine/cmodel.c \
+	engine/com_custom.c \
+	engine/common.c \
+	engine/cvar.c \
+	engine/crc.c \
+	engine/cl_null.c \
+	engine/draw.c \
+	engine/decals.c \
+	engine/delta.c \
+	engine/filesystem_internal.cpp \
+	engine/filesystem.cpp \
+	engine/LoadBlob.cpp \
+	engine/hashpak.c \
+	engine/host.c \
+	engine/host_cmd.c \
+	engine/info.c \
+	engine/l_studio.c \
+	engine/mathlib.c \
+	engine/mem.c \
+	engine/model.c \
+	engine/module.cpp \
+	engine/net_chan.c \
+	engine/pmove.c \
+	engine/pmovetst.c \
+	engine/pr_cmds.c \
+	engine/pr_edict.c \
+	engine/r_studio.c \
+	engine/snd_null.c \
+	engine/sv_secure.c \
+	engine/sys_dll.c \
+	engine/sys_dll2.cpp \
+	engine/SystemWrapper.cpp \
+	engine/sys_engine.cpp \
+	engine/sys_linuxwind.cpp \
+	engine/sv_log.c \
+	engine/sv_main.c \
+	engine/sv_move.c \
+	engine/sv_pmove.c \
+	engine/sv_phys.c \
+	engine/sv_upld.c \
+	engine/sv_user.c \
+	engine/tmessage.c \
+	engine/textures.c \
+	engine/wad.c \
+	engine/world.c \
+	engine/zone.c \
+	engine/net_ws.c \
+	engine/vid_null.c \
+	engine/traceinit.cpp \
+	engine/sv_remoteaccess.cpp \
+	engine/physics.c \
+	engine/pr_exec.c \
+	engine/sys_meta.c \
+	engine/update.c \
+	engine/ipratelimit.cpp \
+	engine/ipratelimitWrapper.cpp \
+	engine/download.cpp \
+	engine/czmodelcheck.cpp \
+	engine/sv_steam3.cpp \
+	engine/unicode_strtools.cpp \
+	common/ObjectList.cpp \
+	common/TokenLine.cpp \
+	common/BaseSystemModule.cpp \
+	common/steamid.cpp \
+	public/interface.cpp \
+	public/UtlBuffer.cpp \
+	public/registry.cpp \
+	utils/bzip2/bzlib.c \
+	utils/bzip2/crctable.c \
+	utils/bzip2/randtable.c \
+	utils/bzip2/compress.c \
+	utils/bzip2/decompress.c \
+	utils/bzip2/blocksort.c \
+	utils/bzip2/huffman.c
+
 ENGINE_DEFS := -DSWDS -DDEDICATED
 include $(LINUX_DIR)engine.mk
-UNITS := $(ENGINE_SOURCES)
 LINK_DEPS := $(STEAM_API)
 LIBS := $(STEAM_API) -ldl -lm -lstdc++ -lpthread -lgcc_s -lc $(LIBGCC)
 # HLDS supplies clock_gettime at run time.

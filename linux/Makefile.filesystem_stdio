@@ -2,8 +2,16 @@
 ifndef MODULE
 include Makefile.recovered
 else
-include $(TOOLS)/filesystem/units.mk
-UNITS := $(FS_UNITS)
+UNITS := \
+	filesystem/FileSystem_Stdio/linux_support.cpp \
+	filesystem/FileSystem_Stdio/BaseFileSystem.cpp \
+	filesystem/FileSystem_Stdio/FileSystem_Stdio.cpp \
+	public/interface.cpp \
+	public/utlsymbol.cpp \
+	public/characterset.cpp \
+	filesystem/FileSystem_Stdio/pathmatch.cpp \
+	dbg/dbg.cpp
+
 INCLUDES := filesystem/FileSystem_Stdio public common external/SDL2
 INCLUDEDIRS := -I$(STEAMWORKS)/public $(INCLUDEDIRS)
 WRAP := freopen fopen fopen64 open open64 creat access stat lstat scandir opendir \

@@ -2,10 +2,18 @@
 ifndef MODULE
 include Makefile.recovered
 else
-include $(TOOLS)/chromehtml/units.mk
-include $(TOOLS)/chromehtml/cef.mk
-include $(TOOLS)/chromehtml/protobuf.mk
-UNITS := $(CHROMEHTML_UNITS)
+UNITS := \
+	vgui2/chromehtml/chromewrapper.cpp \
+	vgui2/chromehtml/html_chrome.cpp \
+	vgui2/chromehtml/hltmserializer_hl.cpp \
+	public/html/htmlprotobuf.cpp \
+	public/html/htmlmessages.pb.cc \
+	tier1/interface.cpp \
+	tier1/utlbuffer.cpp
+
+include $(LINUX_DIR)cef.mk
+include $(LINUX_DIR)protobuf.mk
+EXTRA_SOURCES := $(addprefix $(PB_ROOT)/,$(PB_FILES)) $(addprefix $(CEF_ROOT)/,$(CEF_FILES))
 EXTRA_OBJECTS := $(PB_OBJECTS) $(CEF_OBJECTS)
 INCLUDES := vgui2/chromehtml public/html external/cef tier1 public common external
 INCLUDEDIRS := -I$(STEAMWORKS)/public $(INCLUDEDIRS)
@@ -19,10 +27,10 @@ $(OUT)/vgui2/chromehtml/html_chrome.o: CFLAGS += --param inline-unit-growth=0 \
 endif
 
 # Scout's 32-bit BFD name hashes affect the order of long template names.
-BINUTILS := $(TOOLS)/sysroot/chromehtml-binutils/usr
+BINUTILS := $(SYSROOT)/chromehtml-binutils/usr
 CLINK := env LD_LIBRARY_PATH=$(BINUTILS)/lib $(BINUTILS)/bin/ld.bfd
-LINK_DEPS := $(BINUTILS)/../build.json $(BUILD_DIR)/libtier0.so $(BUILD_DIR)/libvstdlib.so ../../binaries/libcef.so
+LINK_DEPS := $(BINUTILS)/../build.json $(BUILD_DIR)/libtier0.so $(BUILD_DIR)/libvstdlib.so $(LIBDIR)/libcef.so
 LINK = $(CLINK) $(SHLIBLDFLAGS) $(START) $(OBJECTS) $(CPP_LIB) \
-	-L$(BUILD_DIR) -L../../binaries -lcef -ltier0 -lvstdlib $(EXTRA_OBJECTS) \
+	-L$(BUILD_DIR) -L$(LIBDIR) -lcef -ltier0 -lvstdlib $(EXTRA_OBJECTS) \
 	-lgcc -lgcc_s -lc $(CRT_DIR)/libc_nonshared.a -lgcc -lgcc_s $(GCC_DIR)/crtendS.o $(CRT_DIR)/crtn.o
 endif

@@ -2,7 +2,7 @@
 # make -f Makefile.recovered -j2 [all | gameui | cs_cdll | cs | ...]
 .DEFAULT_GOAL := all
 ifneq ($(abspath $(dir $(firstword $(MAKEFILE_LIST)))),$(CURDIR))
-$(error Run make -C hlsdk/linux -f Makefile.recovered from the workspace root)
+$(error Run make -f Makefile.recovered from the SDK linux directory)
 endif
 ifneq ($(shell uname -s),Linux)
 $(error The recovered SDK targets require Linux)
@@ -14,10 +14,29 @@ $(error Use CFG=release or CFG=debug)
 endif
 endif
 
-# The SDK ships release/vgui.so. Keep both configurations and their objects
-# outside the SDK and separate from the binary comparison builds.
-override BUILD_DIR := ../../build/linux/$(CFG)
-GAME_DIR ?= ../../game
+# A single Docker invocation recreates the compiler's working directories.
+# A prepared Scout shell can run the same projects directly.
+USE_DOCKER ?= $(if $(filter 5.4.1,$(shell g++-5 -dumpversion 2>/dev/null)),0,1)
+SDK := $(abspath ..)
+ifeq ($(MAKECMDGOALS),sources)
+override BASE := .
+else ifeq ($(USE_DOCKER),1)
+override BASE := $(shell python3 -B scout.py --base)
+ifeq ($(BASE),)
+$(error Unable to locate build directories)
+endif
+else ifeq ($(SDK),/workspace/hlsdk)
+override BASE := /workspace
+else
+override BASE := $(CURDIR)
+endif
+ifeq ($(abspath $(BASE)),$(CURDIR))
+override BUILD_DIR := build/$(CFG)
+else
+override BUILD_DIR := $(BASE)/build/linux/$(CFG)
+endif
+GAME_DIR ?= $(BASE)/game
+DEPOT := $(if $(filter /workspace,$(BASE)),$(BASE),$(or $(HLSDK_DEPS),$(CURDIR)/deps))
 override MODULES := gameui cs_cdll csdll engine hw sw launcher filesystem_stdio vgui vgui2 tier0 vstdlib chromehtml cz_cdll czdll
 FILE.gameui := gameui.so
 FILE.cs_cdll := client.so
@@ -65,13 +84,18 @@ $(error check compares CFG=release with the supplied originals)
 endif
 endif
 
-.PHONY: help clean $(PUBLIC) all targets install check prepare
+.PHONY: help clean sources $(PUBLIC) all targets install check prepare
 help:
 	@echo 'make -f $(ENTRY) [-j2] [CFG=release|debug] [V=1] [target ...]'
-	@echo '  all (default), targets, prepare, check (release only), install, clean'
+	@echo '  all (default), targets, sources, prepare, check (release only), install, clean'
 	@$(foreach m,$(TARGETS),printf '  %-18s %s\n' '$(m)' '$(DEST.$(m))$(FILE.$(m))';)
 	@echo 'Outputs go to $(BUILD_DIR). V=1 shows full commands and compiler warnings.'
-	@echo 'Use install or CREATE_OUTPUT_DIRS=1 to stage projects in GAME_DIR (default ../../game).'
+	@echo 'Use install or CREATE_OUTPUT_DIRS=1 to stage projects in GAME_DIR (default $(GAME_DIR)).'
+
+# List source inputs in project order, with paths relative to the SDK.
+# No compiler, game files or container is needed.
+sources:
+	@set -e; $(foreach m,$(TARGETS),$(MAKE) --no-print-directory -f recovered.mk MODULE=$(m) OUTPUT=$(FILE.$(m)) sources;)
 
 ifneq ($(filter clean,$(GOALS)),)
 ifneq ($(GOALS),clean)
@@ -85,48 +109,22 @@ ifneq ($(filter cz_cdll czdll,$(TARGETS)),)
 endif
 	@rmdir $(BUILD_DIR)/obj $(BUILD_DIR) 2>/dev/null || :
 
-# Resolve host paths before entering Scout. Keep staging separate from
-# the read-only inputs, the SDK (including release/vgui.so) and build trees.
 STAGE := $(filter install,$(GOALS))$(filter 1,$(CREATE_OUTPUT_DIRS))
-ifneq ($(STAGE),)
 export GAME_DIR
-define stage_path
-root=$$(cd ../.. && pwd -P); dest=$$(readlink -m -- "$$GAME_DIR/$(DEST.$@)$(dir $(FILE.$@))"); \
-case "$$dest/" in \
-  "$$root"/hlsdk/*|"$$root"/binaries/*|"$$root"/build/*|"$$root"/) \
-    echo 'GAME_DIR would overwrite protected files' >&2; exit 1;; \
-  "$$root"/*) :;; \
-  *) echo 'Choose a GAME_DIR inside the workspace' >&2; exit 1;; \
-esac
-endef
-endif
-
-# Set up the requested toolchains on the host. Inside a prepared Scout SDK
-# the submakes run directly and share GNU make's jobserver.
-USE_DOCKER ?= $(if $(filter 5.4.1,$(shell g++-5 -dumpversion 2>/dev/null)),0,1)
 ifeq ($(USE_DOCKER),1)
 prepare:
-	@cd ../.. && python3 -B tools/steamworks.py
-ifneq ($(filter engine hw sw,$(SELECTED)),)
-	@cd ../.. && python3 -B tools/engine/prepare_gcc451.py
-endif
-ifneq ($(filter hw sw,$(SELECTED)),)
-	@cd ../.. && python3 -B tools/hw/libwebm.py --inputs-only
-endif
-ifneq ($(filter chromehtml,$(SELECTED)),)
-	@cd ../.. && python3 -B tools/chromehtml/toolchain.py
-endif
+	@python3 -B scout.py $(sort $(SELECTED))
 
 # File descriptors for the host jobserver cannot cross a container boundary.
-# Forward its job count once. Do not launch a separate container per target.
+# Forward its job count once. The launcher checks the selected inputs first.
 .PHONY: scout
 all targets install check $(PUBLIC): scout
-scout: prepare
-	@set -eu; $(if $(STAGE),$(stage_path);) \
-	sh ../../tools/scout/run.sh make -C hlsdk/linux -f $(ENTRY) USE_DOCKER=0 \
+scout:
+	@python3 -B scout.py $(if $(STAGE),--stage "$$GAME_DIR") $(sort $(SELECTED)) --run \
+		make -C hlsdk/linux -f $(ENTRY) USE_DOCKER=0 \
 		$(or $(filter -j%,$(MAKEFLAGS)),-j2) $(if $(findstring B,$(firstword -$(MAKEFLAGS))),-B) \
 		$(if $(findstring s,$(firstword -$(MAKEFLAGS))),-s) CFG=$(CFG) $(if $(filter 1,$(V)),V=1) \
-		$(if $(STAGE),"GAME_DIR=/workspace/$${dest#"$$root"/}" CREATE_OUTPUT_DIRS=1) \
+		$(if $(STAGE),GAME_DIR=/workspace/game CREATE_OUTPUT_DIRS=1) \
 		$(filter-out prepare help,$(GOALS))
 else
 prepare:
@@ -136,13 +134,12 @@ all: targets
 targets: $(TARGETS)
 install: targets
 
-# Match the two comparisons in tools/check_recovered_files.py. Both strip
-# operations write to private files, leaving inputs and build products intact.
+# Compare private copies so inputs and build products stay intact.
 check: targets
 	@set -eu; tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
 	for file in $(foreach m,$(TARGETS),$(FILE.$(m))); do \
 		for mode in --strip-debug --strip-all; do \
-			strip "$$mode" -R .gnu_debuglink -R .note.gnu.build-id -o "$$tmp/orig" "../../binaries/$$file"; \
+			strip "$$mode" -R .gnu_debuglink -R .note.gnu.build-id -o "$$tmp/orig" "$(DEPOT)/binaries/$$file"; \
 			strip "$$mode" -R .gnu_debuglink -R .note.gnu.build-id -o "$$tmp/new" "$(BUILD_DIR)/$$file"; \
 			cmp "$$tmp/orig" "$$tmp/new" || { echo "$$file differs under $$mode" >&2; exit 1; }; \
 		done; \
@@ -153,24 +150,40 @@ check: targets
 # Vstdlib needs Tier0 in the process even though it has no DT_NEEDED for it.
 gameui vstdlib: tier0
 hw sw: vgui renderer-libs
+engine hw sw: bzip2-sources
 chromehtml: tier0 vstdlib cef-lib
 $(foreach m,$(MODULES),$(eval $(filter-out $(m),$(call names,$(m))): $(m)))
 
-# The reference VGUI is replaced here by the library built above.
-.PHONY: renderer-libs cef-lib
+# VGUI comes from the build above. Only the runtime dependencies use
+# supplied libraries. These checks also apply in a prepared Scout shell.
+.PHONY: bzip2-sources renderer-libs cef-lib
+bzip2-sources:
+	@cd .. && sha256sum --check --quiet linux/bzip2.sha256
 renderer-libs:
-	@cd ../.. && sed '\| binaries/vgui\.so$$|d' tools/hw/dependencies.sha256 | sha256sum --check --quiet -
+	@cd .. && sha256sum --check --quiet linux/renderer-sources.sha256
+	@cd "$(DEPOT)/binaries" && sha256sum --check --quiet "$(CURDIR)/renderer.sha256"
 cef-lib:
-	@cd ../.. && sha256sum --check --quiet tools/chromehtml/runtime.sha256
+	@cd "$(DEPOT)/binaries" && sha256sum --check --quiet "$(CURDIR)/cef.sha256"
 
 # Preserve the compiler's working directory and __FILE__ diagnostics.
+ifeq ($(BASE),/workspace)
 ROOT_PROJECTS := gameui cs_cdll csdll engine hw sw cz_cdll czdll
+endif
+project_makefile = $(if $(filter $(1),$(ROOT_PROJECTS)),-C $(BASE) -f hlsdk/linux/recovered.mk,-f recovered.mk)
 $(MODULES):
 	@echo "  $(CFG)  $(FILE.$@)"
-	+@$(MAKE) --no-print-directory $(if $(filter $@,$(ROOT_PROJECTS)),-C ../.. -f hlsdk/linux/recovered.mk,-f recovered.mk) \
+	+@$(MAKE) --no-print-directory $(call project_makefile,$@) \
 		MODULE=$@ OUTPUT=$(FILE.$@) CFG=$(CFG) all
 ifneq ($(STAGE),)
-	@set -eu; $(stage_path); file='$(notdir $(FILE.$@))'; \
+	@set -eu; dest=$$(readlink -m -- "$$GAME_DIR/$(DEST.$@)$(dir $(FILE.$@))"); \
+		case "$$dest/" in \
+			"$(BASE)"/|"$(BASE)"/hlsdk/*|"$(BASE)"/build/*|"$(BASE)"/release/*|"$(BASE)"/gameui/*|\
+			"$(BASE)"/deps/*|"$(BASE)"/steamworks/*|"$(BASE)"/tools/*|"$(DEPOT)"/binaries/*) \
+				echo 'GAME_DIR would overwrite protected files' >&2; exit 1;; \
+			"$(BASE)"/*) :;; \
+			*) echo 'Choose a GAME_DIR inside the build tree' >&2; exit 1;; \
+		esac; \
+		file='$(notdir $(FILE.$@))'; \
 		mkdir -p "$$dest"; tmp=$$(mktemp -d "$$dest/.recovered.XXXXXX"); \
 		trap 'rm -rf "$$tmp"' EXIT; \
 		objcopy "$(BUILD_DIR)/$(FILE.$@)" "$$tmp/$$file.dbg"; \

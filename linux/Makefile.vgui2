@@ -2,8 +2,31 @@
 ifndef MODULE
 include Makefile.recovered
 else
-include $(TOOLS)/vgui2/units.mk
-UNITS := $(VGUI2_UNITS)
+UNITS := \
+	vgui2/src/Bitmap.cpp \
+	vgui2/src/Border.cpp \
+	vgui2/src/LocalizedStringTable.cpp \
+	vgui2/src/MemoryBitmap.cpp \
+	vgui2/src/MessageListener.cpp \
+	vgui2/src/Scheme.cpp \
+	vgui2/src/VGuiKeyValues.cpp \
+	vgui2/src/VPanel.cpp \
+	vgui2/src/VPanelWrapper.cpp \
+	vgui2/src/fileimage.cpp \
+	vgui2/src/vgui.cpp \
+	vgui2/src/vgui_internal.cpp \
+	vgui2/src/inputosx.cpp \
+	vgui2/src/system_posix.cpp \
+	vgui2/vgui_surfacelib/vgui_key_translation.cpp \
+	public/characterset.cpp \
+	public/filesystem_helpers.cpp \
+	public/interface.cpp \
+	public/KeyValues.cpp \
+	public/UnicodeFileHelpers.cpp \
+	public/UtlBuffer.cpp \
+	public/utlsymbol.cpp \
+	public/MemPool.cpp
+
 INCLUDES := vgui2/src vgui2/vgui_surfacelib public common external external/SDL2 engine
 INCLUDEDIRS := -I$(STEAMWORKS)/public $(INCLUDEDIRS)
 DEFS := $(BASE_CFLAGS) -DNDEBUG -DVGUI2_LIB $(COMPAT)

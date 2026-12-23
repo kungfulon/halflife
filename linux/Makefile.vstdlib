@@ -2,8 +2,23 @@
 ifndef MODULE
 include Makefile.recovered
 else
-include $(TOOLS)/vstdlib/units.mk
-UNITS := $(VSTDLIB_UNITS)
+UNITS := \
+	vstdlib/osversion.cpp \
+	vstdlib/stringnormalize.cpp \
+	vstdlib/commandline.cpp \
+	vstdlib/cvar.cpp \
+	vstdlib/random.cpp \
+	vstdlib/strtools.cpp \
+	vstdlib/keyvaluessystem.cpp \
+	vstdlib/hl1_keyvalues.cpp \
+	public/interface.cpp \
+	public/UtlBuffer.cpp \
+	tier1/checksum_crc.cpp \
+	tier1/convar.cpp \
+	tier1/generichash.cpp \
+	tier1/KeyValues.cpp \
+	tier1/mempool.cpp
+
 INCLUDES := vstdlib tier1 public common external
 INCLUDEDIRS := -I$(STEAMWORKS)/public $(INCLUDEDIRS)
 DEFS := $(BASE_CFLAGS) -DNDEBUG -DVSTDLIB_DLL_EXPORT $(COMPAT)
