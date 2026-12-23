@@ -28,6 +28,10 @@
 #include "z_weather.h"
 #include "materials/z_materials.h"
 
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+
 extern engine_studio_api_t IEngineStudio;
 extern Vector g_vPlayerVelocity, v_origin, v_angles;
 void VectorAngles( const float *forward, float *angles );
@@ -145,11 +149,11 @@ void CEnvironment::SetGrassConstraints( const char *spriteName, float fadeDist, 
 	m_iGrassDensity = density;
 
 	if ( m_szGrassSpriteName[0] )
-		SetGrassSprites( gEngfuncs.GetSpritePointer( SPR_Load( m_szGrassSpriteName ) ),
-			gEngfuncs.GetSpritePointer( SPR_Load( m_szGrassSpriteName ) ) );
+		SetGrassSprites( const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( m_szGrassSpriteName ) ) ),
+			const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( m_szGrassSpriteName ) ) ) );
 	else
-		SetGrassSprites( gEngfuncs.GetSpritePointer( SPR_Load( "sprites/grass_01.spr" ) ),
-			gEngfuncs.GetSpritePointer( SPR_Load( "sprites/grass_03.spr" ) ) );
+		SetGrassSprites( const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( "sprites/grass_01.spr" ) ) ),
+			const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( "sprites/grass_03.spr" ) ) ) );
 
 	if ( m_fGrassMinHeight > m_fGrassMaxHeight )
 		m_fGrassMaxHeight = m_fGrassMinHeight;
@@ -295,12 +299,12 @@ void CEnvironment::CreateGrassPiece( float *origin, Vector vNormal, float scale 
 	model_s *pSprite = GetGrassSprites();
 	if ( !pSprite )
 	{
-		pSprite = gEngfuncs.GetSpritePointer( SPR_Load( "sprites/grass_03.spr" ) );
+		pSprite = const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( "sprites/grass_03.spr" ) ) );
 		if ( !pSprite )
 			return;
 	}
 
-	CGrassPiece *pGrass = new( std::nothrow ) CGrassPiece;
+	CGrassPiece *pGrass = CZ_NEW_PARTICLE( CGrassPiece );
 	if ( !pGrass )
 		return;
 
@@ -540,7 +544,7 @@ void CRainDrop::Touch( Vector pos, Vector normal, int index )
 
 	if ( WaterEntryPoint( &tr, start, pt ) )
 	{
-		CBaseParticle *pParticle = new( std::nothrow ) CBaseParticle;
+		CBaseParticle *pParticle = CZ_NEW_PARTICLE( CBaseParticle );
 		if ( pParticle )
 		{
 			pParticle->InitializeSprite( pt, vRippleAngles, g_Environment.GetRippleSprite(), 15, 110 );
@@ -558,7 +562,7 @@ void CRainDrop::Touch( Vector pos, Vector normal, int index )
 	{
 		float fTime = gEngfuncs.GetClientTime();
 
-		CBaseParticle *pParticleSplash = new( std::nothrow ) CBaseParticle;
+		CBaseParticle *pParticleSplash = CZ_NEW_PARTICLE( CBaseParticle );
 		if ( !pParticleSplash )
 			return;
 
@@ -598,7 +602,7 @@ void CEnvironment::CreateRaindrop( float *origin )
 	if ( !g_Environment.GetRainSprite() )
 		return;
 
-	CRainDrop *pParticle = new( std::nothrow ) CRainDrop;
+	CRainDrop *pParticle = CZ_NEW_PARTICLE( CRainDrop );
 	if ( !pParticle )
 		return;
 
@@ -677,7 +681,7 @@ void CEnvironment::CreateSnowFlake( float *origin )
 	if ( !g_Environment.GetSnowSprite() )
 		return;
 
-	CSnowFlake *pParticle = new( std::nothrow ) CSnowFlake;
+	CSnowFlake *pParticle = CZ_NEW_PARTICLE( CSnowFlake );
 	if ( !pParticle )
 		return;
 
@@ -775,7 +779,7 @@ void CEnvironment::CreateWindParticle( float *origin )
 	if ( !pSprite )
 		return;
 
-	CPartWind *pParticle = new( std::nothrow ) CPartWind;
+	CPartWind *pParticle = CZ_NEW_PARTICLE( CPartWind );
 	if ( !pParticle )
 		return;
 

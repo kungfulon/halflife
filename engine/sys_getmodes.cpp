@@ -3,6 +3,9 @@
 #include <SDL2/SDL_syswm.h>
 #include <algorithm>
 #include "quakedef.h"
+#ifdef _WIN32
+#include HLSDK_ALLOCA_HEADER
+#endif
 #include "qgl.h"
 #include "vid.h"
 #include "igame.h"
@@ -398,7 +401,7 @@ void CVideoMode_Common::LoadStartupGraphic( void )
 		return;
 
 	int fileSize = FS_Size( file );
-	char *buffer = (char *)_alloca( fileSize + 1 );
+	char *buffer = (char *)HLSDK_ALLOCA( fileSize + 1 );
 	memset( buffer, 0, fileSize + 1 );
 	FS_Read( buffer, fileSize, 1, file );
 	FS_Close( file );

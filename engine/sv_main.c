@@ -6,6 +6,9 @@
 
 #include "sv_main.h"
 #include "../common/compiler.h"
+#ifdef _WIN32
+#include HLSDK_ALLOCA_HEADER
+#endif
 #include "client_api.h"
 #include "usermsg.h"
 #include "keys.h"
@@ -2782,7 +2785,7 @@ void SV_FlushRedirect( void )
 	if ( sv_redirected == RD_PACKET )
 	{
 		sizebuf_t buf;
-		byte *data = (byte *)alloca( Q_strlen( outputbuf ) + 7 );
+		byte *data = (byte *)HLSDK_ALLOCA( Q_strlen( outputbuf ) + 7 );
 
 		buf.buffername = "Redirected Text";
 		buf.maxsize = Q_strlen( outputbuf ) + 7;

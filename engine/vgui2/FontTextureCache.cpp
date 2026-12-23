@@ -1,4 +1,5 @@
-#include <alloca.h>
+#include "../../common/compiler.h"
+#include HLSDK_ALLOCA_HEADER
 #include <string.h>
 #include "BaseUISurface.h"
 #include "FontTextureCache.h"
@@ -54,7 +55,7 @@ bool CFontTextureCache::GetTextureForChar( vgui2::HFont font, wchar_t wch, int *
 	int page, drawX, drawY, twide, ttall;
 	if ( !AllocatePageForChar( fontWide, fontTall, page, drawX, drawY, twide, ttall ) )
 		return false;
-	char *rgba = (char *)alloca( 4 * fontTall * fontWide );
+	char *rgba = (char *)HLSDK_ALLOCA( 4 * fontTall * fontWide );
 	memset( rgba, 0, 4 * fontTall * fontWide );
 	winFont->GetCharRGBA( wch, 0, 0, fontWide, fontTall, (unsigned char *)rgba );
 

@@ -98,14 +98,14 @@ void CPartBlowTorchPilot::Think( float flTime )
 
 void CreatePilotFlame( Vector origin )
 {
-	model_s *pSprite = gEngfuncs.GetSpritePointer( SPR_Load( "sprites/flare1.spr" ) );
+	model_s *pSprite = const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( "sprites/flare1.spr" ) ) );
 	if ( !pSprite )
 	{
 		gEngfuncs.Con_DPrintf( "Couldn't load Sprite: sprites/adrian/flare1.spr\n" );
 		return;
 	}
 
-	CPartBlowTorchPilot *pPilot = new( std::nothrow ) CPartBlowTorchPilot;
+	CPartBlowTorchPilot *pPilot = CZ_NEW_PARTICLE( CPartBlowTorchPilot );
 	if ( !pPilot )
 		return;
 
@@ -139,14 +139,14 @@ void CPartBlowTorchGlow::Think( float flTime )
 
 void CreateBlowTorchGlow()
 {
-	model_s *pSprite = gEngfuncs.GetSpritePointer( SPR_Load( "sprites/flare1.spr" ) );
+	model_s *pSprite = const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( "sprites/flare1.spr" ) ) );
 	if ( !pSprite )
 	{
 		gEngfuncs.Con_DPrintf( "Couldn't load Sprite: sprites/adrian/flare1.spr\n" );
 		return;
 	}
 
-	CPartBlowTorchGlow *pPilot = new( std::nothrow ) CPartBlowTorchGlow;
+	CPartBlowTorchGlow *pPilot = CZ_NEW_PARTICLE( CPartBlowTorchGlow );
 	if ( !pPilot )
 		return;
 

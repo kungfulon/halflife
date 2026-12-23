@@ -12,6 +12,9 @@
 typedef int (*pfnUserMsgHook)( const char *pszName, int iSize, void *pbuf );
 
 #include "cdll_int.h"
+#ifdef _WIN32
+#include "../common/compiler.h"
+#endif
 #include "igameuifuncs.h"
 
 extern cl_enginefunc_t gEngfuncs;

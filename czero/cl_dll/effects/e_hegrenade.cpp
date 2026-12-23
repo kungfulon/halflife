@@ -45,7 +45,7 @@ void CTriangleDust::Think( float flTime )
 
 void CreateDustRing( Vector origin, Vector vVelocity, float flScale )
 {
-	model_s *pSprite = gEngfuncs.GetSpritePointer( SPR_Load( "sprites/gas_puff_01.spr" ) );
+	model_s *pSprite = const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( "sprites/gas_puff_01.spr" ) ) );
 	if ( !pSprite )
 	{
 		gEngfuncs.Con_DPrintf( "Couldn't load Sprite: sprites/gas_puff_01.spr\n" );
@@ -53,7 +53,7 @@ void CreateDustRing( Vector origin, Vector vVelocity, float flScale )
 	}
 
 	float brightness = 235;
-	CTriangleDust *pSmoke = new( std::nothrow ) CTriangleDust;
+	CTriangleDust *pSmoke = CZ_NEW_PARTICLE( CTriangleDust );
 	if ( !pSmoke )
 		return;
 
@@ -125,7 +125,7 @@ void CHEGrenadeSmoke::Think( float flTime )
 
 void CreateGrenadeSmoke( Vector origin, Vector vVelocity, bool bInsideSmoke )
 {
-	model_s *pSprite = gEngfuncs.GetSpritePointer( SPR_Load( "sprites/gas_puff_01.spr" ) );
+	model_s *pSprite = const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( "sprites/gas_puff_01.spr" ) ) );
 	if ( !pSprite )
 	{
 		gEngfuncs.Con_DPrintf( "Couldn't load Sprite: sprites/gas_puff_01.spr\n" );
@@ -133,7 +133,7 @@ void CreateGrenadeSmoke( Vector origin, Vector vVelocity, bool bInsideSmoke )
 	}
 
 	float scale = gEngfuncs.pfnRandomFloat( 140, 180 );
-	CHEGrenadeSmoke *pSmoke = new( std::nothrow ) CHEGrenadeSmoke;
+	CHEGrenadeSmoke *pSmoke = CZ_NEW_PARTICLE( CHEGrenadeSmoke );
 	if ( !pSmoke )
 		return;
 
@@ -175,7 +175,7 @@ void CreateHEGrenadeFlashGlow( Vector vOrigin, int iFlare )
 {
 	char sprname[64];
 	sprintf( sprname, "sprites/flare%d.spr", iFlare );
-	model_s *pSprite = gEngfuncs.GetSpritePointer( SPR_Load( sprname ) );
+	model_s *pSprite = const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( sprname ) ) );
 	if ( !pSprite )
 	{
 		gEngfuncs.Con_DPrintf( "Couldn't load Sprite: %s\n", sprname );
@@ -183,7 +183,7 @@ void CreateHEGrenadeFlashGlow( Vector vOrigin, int iFlare )
 	}
 
 	cl_entity_t *ent = gEngfuncs.GetLocalPlayer();
-	CBaseParticle *pParticle = new( std::nothrow ) CBaseParticle;
+	CBaseParticle *pParticle = CZ_NEW_PARTICLE( CBaseParticle );
 	if ( !pParticle )
 		return;
 
@@ -209,7 +209,7 @@ void CreateHEGrenadeFlashGlow( Vector vOrigin, int iFlare )
 void CreateHEGrenadeFlash( Vector vOrigin )
 {
 	char *sprname = "sprites/zerog-frag1.spr";
-	model_s *pSprite = gEngfuncs.GetSpritePointer( SPR_Load( sprname ) );
+	model_s *pSprite = const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( sprname ) ) );
 	if ( !pSprite )
 	{
 		gEngfuncs.Con_DPrintf( "Couldn't load Sprite: %s\n", sprname );
@@ -221,7 +221,7 @@ void CreateHEGrenadeFlash( Vector vOrigin )
 	CreateHEGrenadeFlashGlow( vOrigin, 3 );
 
 	cl_entity_t *ent = gEngfuncs.GetLocalPlayer();
-	CBaseParticle *pParticle = new( std::nothrow ) CBaseParticle;
+	CBaseParticle *pParticle = CZ_NEW_PARTICLE( CBaseParticle );
 	if ( !pParticle )
 		return;
 

@@ -1,3 +1,4 @@
+#include "../../common/compiler.h"
 #include "vgui_controls/ComboBox.h"
 #include "vgui_controls/Button.h"
 #include "vgui_controls/Menu.h"
@@ -8,7 +9,7 @@
 #include "vgui/IInput.h"
 #include "vgui/Cursor.h"
 #include "vgui/KeyValues.h"
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
 #include <wchar.h>
 #include <wctype.h>
 #include "../../common/stricmp.h"
@@ -80,7 +81,7 @@ int ComboBox::AddItem( const char *itemText, const KeyValues *userData )
 }
 int ComboBox::AddItem( const wchar_t *itemText, const KeyValues *userData )
 {
-	char *text = (char *)alloca( wcslen( itemText ) + 1 );
+	char *text = (char *)HLSDK_ALLOCA( wcslen( itemText ) + 1 );
 	localize()->ConvertUnicodeToANSI( itemText, text, wcslen( itemText ) + 1 );
 	return m_pDropDown->AddMenuItem( text, new KeyValues( "SetText", "text", itemText ), this, userData );
 }
@@ -100,7 +101,7 @@ bool ComboBox::UpdateItem( int itemID, const wchar_t *itemText, const KeyValues 
 	{
 		return false;
 	}
-	char *text = (char *)alloca( wcslen( itemText ) + 1 );
+	char *text = (char *)HLSDK_ALLOCA( wcslen( itemText ) + 1 );
 	localize()->ConvertUnicodeToANSI( itemText, text, wcslen( itemText ) + 1 );
 	m_pDropDown->UpdateMenuItem( itemID, itemText, new KeyValues( "SetText", "text", text ), userData );
 	InvalidateLayout( false, false );

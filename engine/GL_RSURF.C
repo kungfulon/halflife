@@ -1,4 +1,7 @@
 #include "engine_common.h"
+#ifdef _WIN32
+#include HLSDK_ALLOCA_HEADER
+#endif
 #include "client.h"
 #include "server.h"
 #include "pr_dlls.h"
@@ -200,7 +203,7 @@ static bool R_CheckShader( GLuint shader, const char *filename )
 		Con_Printf( "ERROR: failed to compile shader \"%s\"\n", filename );
 	if ( logLength > 1 )
 	{
-		GLchar *msg = alloca( logLength );
+		GLchar *msg = HLSDK_ALLOCA( logLength );
 		qglGetShaderInfoLog( shader, logLength, NULL, msg );
 		Con_Printf( "Compiler reported: %s", msg );
 	}
@@ -248,7 +251,7 @@ static bool R_CheckProgram( GLuint program )
 		Con_Printf( "Successfully linked program!\n" );
 	if ( logLength > 1 )
 	{
-		GLchar *msg = alloca( logLength );
+		GLchar *msg = HLSDK_ALLOCA( logLength );
 		qglGetProgramInfoLog( program, logLength, NULL, msg );
 		Con_Printf( "Compiler reported: %s", msg );
 	}

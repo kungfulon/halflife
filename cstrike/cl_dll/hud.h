@@ -35,6 +35,9 @@
 #include "../../common/compiler.h"
 #include "wrect.h"
 #include "cl_dll.h"
+#ifdef _WIN32
+#include "../../common/compiler.h"
+#endif
 #include "util_vector.h"
 #include "ammo.h"
 #include <vgui/VGUI.h>

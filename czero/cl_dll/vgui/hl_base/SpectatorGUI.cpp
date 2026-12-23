@@ -1,3 +1,4 @@
+#include "../../../../common/compiler.h"
 #include "hud.h"
 #include "cl_util.h"
 #include "pm_shared.h"
@@ -18,7 +19,7 @@
 #include "vgui/IScheme.h"
 #include "vgui/ILocalize.h"
 #include "vgui/KeyValues.h"
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
 #include <stdio.h>
 #include <string.h>
 #include <wchar.h>
@@ -276,7 +277,7 @@ void CBottomBar::OnKeyCodePressed( KeyCode code )
 
 void CBottomBar::SetPlayerText( const wchar_t *text )
 {
-	char *ansiText = (char *)alloca( wcslen( text ) + 1 );
+	char *ansiText = (char *)HLSDK_ALLOCA( wcslen( text ) + 1 );
 	localize()->ConvertUnicodeToANSI( text, ansiText, wcslen( text ) + 1 );
 	m_pPlayerList->SetText( ansiText );
 }

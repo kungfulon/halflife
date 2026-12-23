@@ -3,6 +3,24 @@
 
 #include "particleman.h"
 
+// The SDK exposes the tagged pool allocation only on POSIX.
+#ifdef POSIX
+#define CZ_NEW_PARTICLE( type ) new( std::nothrow ) type
+#else
+#include <new>
+
+template <class T> T *CreateCustomParticle()
+{
+	void *storage = T::operator new( sizeof( T ) );
+	if ( !storage )
+		return NULL;
+
+	return ::new ( storage ) T;
+}
+
+#define CZ_NEW_PARTICLE( type ) CreateCustomParticle<type>()
+#endif
+
 class CTriGlass : public CBaseParticle
 {
 public:

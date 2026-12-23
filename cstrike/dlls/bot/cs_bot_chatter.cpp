@@ -37,7 +37,7 @@ void BotMeme::Transmit( CCSBot *sender ) const
 {
 	for ( int i = 1; i <= gpGlobals->maxClients; ++i )
 	{
-		CBasePlayer *player = UTIL_PlayerByIndex( i );
+		CBasePlayer *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
 		if ( !player )
 			continue;
 		if ( FNullEnt( player->pev ) )
@@ -1113,7 +1113,7 @@ BotStatement *BotChatterInterface::GetActiveStatement( void )
 
 	for ( int i = 1; i <= gpGlobals->maxClients; ++i )
 	{
-		CBasePlayer *player = UTIL_PlayerByIndex( i );
+		CBasePlayer *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
 		if ( !player )
 			continue;
 		if ( FNullEnt( player->pev ) )

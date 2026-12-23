@@ -1,10 +1,11 @@
+#include "../common/compiler.h"
 #include "LogoFile.h"
 #include "UtlBuffer.h"
 #include "FileSystem.h"
 #include "vgui_controls/Controls.h"
 #include <stdlib.h>
 #include <string.h>
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
 #include <stdio.h>
 
 using namespace vgui2;
@@ -337,7 +338,7 @@ bool LoadTGA( const char *szFilename, byte *buffer, int bufferSize, int *width, 
 	int fileLen;
 	f = filesystem()->Open( szFilename, "rb", NULL );
 	fileLen = filesystem()->Size( f );
-	tgafile_mem_buffer = (unsigned char *)alloca( fileLen );
+	tgafile_mem_buffer = (unsigned char *)HLSDK_ALLOCA( fileLen );
 	filesystem()->Read( tgafile_mem_buffer, fileLen, f );
 	filesystem()->Close( f );
 	if ( width ) *width = 0;

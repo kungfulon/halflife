@@ -1601,8 +1601,10 @@ void TextEntry::Paste()
 	if ( len <= 0 ) return;
 	SaveUndoState();
 	bool bHaveMovedFocusAwayFromCurrentEntry = false;
+#if defined( __GNUC__ ) && !defined( __clang__ ) && !defined( _WIN32 )
 	// Preserve the original indirect dispatch and subclass overrides.
 	typedef void (*InsertCharFunc_t)( TextEntry *, wchar_t );
+#endif
 	for ( int i = 0; i < len && buf[i]; ++i )
 	{
 		if ( m_bAutoProgressOnHittingCharLimit )
@@ -1619,7 +1621,11 @@ void TextEntry::Paste()
 				}
 				break;
 			}
+#if defined( __GNUC__ ) && !defined( __clang__ ) && !defined( _WIN32 )
 		((InsertCharFunc_t)(this->*&TextEntry::InsertChar))( this, buf[i] );
+#else
+		InsertChar( buf[i] );
+#endif
 	}
 	if ( m_bAutoProgressOnHittingCharLimit ) system()->SetClipboardText( buf.Base(), bufferSize );
 	_dataChanged = true;

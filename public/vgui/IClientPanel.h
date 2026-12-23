@@ -3,7 +3,7 @@
 #ifdef _WIN32
 #pragma once
 #endif
-
+#include "../../common/compiler.h"
 #include "IScheme.h"
 class KeyValues;
 namespace vgui2 { class Panel; }

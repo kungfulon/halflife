@@ -1,3 +1,4 @@
+#include "../../common/compiler.h"
 #include "game_controls/ClientScoreBoardDialog.h"
 #include "game_controls/iviewport.h"
 #include "vgui_controls/Controls.h"
@@ -8,7 +9,7 @@
 #include "vgui/IScheme.h"
 #include "vgui/KeyValues.h"
 #include "IKeyValues.h"
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
 #include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
@@ -195,7 +196,7 @@ void CClientScoreBoardDialog::UpdatePlayerInfo()
 
 			const char *oldName = playerData->GetString( "name" );
 			int bufsize = strlen( oldName ) * 2;
-			char *newName = (char *)alloca( bufsize );
+			char *newName = (char *)HLSDK_ALLOCA( bufsize );
 			gViewPortInterface->MakeSafeName( oldName, newName, bufsize );
 			playerData->SetString( "name", newName );
 

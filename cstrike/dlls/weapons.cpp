@@ -353,7 +353,7 @@ void W_Precache( void )
 	g_sModelIndexCTGhost = PRECACHE_MODEL( "sprites/b-tele1.spr" );
 	g_sModelIndexTGhost = PRECACHE_MODEL( "sprites/c-tele1.spr" );
 	g_sModelIndexC4Glow = PRECACHE_MODEL( "sprites/ledglow.spr" );
-	g_sModelIndexLaser = PRECACHE_MODEL( g_pModelNameLaser );
+	g_sModelIndexLaser = PRECACHE_MODEL( const_cast<char *>( g_pModelNameLaser ) );
 	g_sModelIndexLaserDot = PRECACHE_MODEL( "sprites/laserdot.spr" );
 	PRECACHE_MODEL( "models/grenade.mdl" );
 	PRECACHE_MODEL( "sprites/explode1.spr" );
@@ -1705,7 +1705,7 @@ void CWeaponBox::Touch( CBaseEntity *pOther )
 		{
 			if ( m_rgiszAmmo[n] )
 			{
-				pPlayer->GiveAmmo( m_rgAmmo[n], STRING( m_rgiszAmmo[n] ), MaxAmmoCarry( m_rgiszAmmo[n] ) );
+				pPlayer->GiveAmmo( m_rgAmmo[n], const_cast<char *>( STRING( m_rgiszAmmo[n] ) ), MaxAmmoCarry( m_rgiszAmmo[n] ) );
 				m_rgiszAmmo[n] = 0;
 				m_rgAmmo[n] = 0;
 			}

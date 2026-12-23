@@ -1,3 +1,4 @@
+#include "../../common/compiler.h"
 #include "game_controls/SpectatorGUI.h"
 #include "game_controls/iviewport.h"
 #include "game_controls/CreateCommandMenu.h"
@@ -13,7 +14,7 @@
 #include "vgui/IScheme.h"
 #include "vgui/ILocalize.h"
 #include "vgui/KeyValues.h"
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
 #include <stdio.h>
 #include <string.h>
 #include <wchar.h>
@@ -309,7 +310,7 @@ void CBottomBar::OnKeyCodePressed( KeyCode code )
 
 void CBottomBar::SetPlayerText( const wchar_t *text )
 {
-	char *ansiText = (char *)alloca( wcslen( text ) + 1 );
+	char *ansiText = (char *)HLSDK_ALLOCA( wcslen( text ) + 1 );
 	localize()->ConvertUnicodeToANSI( text, ansiText, wcslen( text ) + 1 );
 	m_pPlayerList->SetText( ansiText );
 }
@@ -482,7 +483,7 @@ void CSpectatorGUI::SetImage( const char *image )
 {
 	if ( image && m_pBannerImage )
 	{
-		char *fixedName = (char *)alloca( strlen( image ) + 1 );
+		char *fixedName = (char *)HLSDK_ALLOCA( strlen( image ) + 1 );
 		strcpy( fixedName, image );
 
 		char *ext = strstr( fixedName, ".tga" );
@@ -562,7 +563,7 @@ void CSpectatorGUI::GetPlayerLabelText( int playernum, wchar_t *playerText, int 
 	if ( playerInfo.name )
 	{
 		int bufsize = strlen( playerInfo.name ) * 2;
-		char *newName = (char *)alloca( bufsize );
+		char *newName = (char *)HLSDK_ALLOCA( bufsize );
 		gViewPortInterface->MakeSafeName( playerInfo.name, newName, bufsize );
 		localize()->ConvertANSIToUnicode( newName, playerName, sizeof( playerName ) );
 	}

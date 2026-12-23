@@ -1,3 +1,4 @@
+#include "../common/compiler.h"
 #include "BasePanel.h"
 #include "Taskbar.h"
 #include "ModInfo.h"
@@ -5,7 +6,7 @@
 #include "FileSystem.h"
 #include "vgui/ISurface.h"
 #include "vgui_controls/Controls.h"
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -69,7 +70,7 @@ void CBasePanel::ApplySchemeSettings( IScheme *pScheme )
 	FileHandle_t file = filesystem()->Open( pszLayout, "rt", NULL );
 	if ( !file ) return;
 	int fileSize = filesystem()->Size( file );
-	char *buffer = (char *)alloca( fileSize + 1 );
+	char *buffer = (char *)HLSDK_ALLOCA( fileSize + 1 );
 	filesystem()->Read( buffer, fileSize, file );
 	filesystem()->Close( file );
 	buffer[fileSize] = 0;

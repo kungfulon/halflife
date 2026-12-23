@@ -18,7 +18,7 @@
 #include "shared_util.h"
 #include "GameUI/ICareerUI.h"
 #include "../../../common/stricmp.h"
-
+#include "../../../common/compiler.h"
 using namespace vgui2;
 
 extern engine_studio_api_t IEngineStudio;
@@ -877,7 +877,7 @@ int CCSClientScoreBoardDialog::GetAvatarHeightForScreenHeight( int nScreenHeight
 }
 
 // Keep the height calculation inline here so Scout emits the avatar and section methods in order.
-__attribute__((flatten)) int CCSClientScoreBoardDialog::GetAvatarHeaderWidth()
+HLSDK_FLATTEN int CCSClientScoreBoardDialog::GetAvatarHeaderWidth()
 {
 	if ( ShowAvatars() )
 		return (int)( GetAvatarHeightForScreenHeight( -1 ) * 1.75f );

@@ -3,7 +3,7 @@
 #ifdef _WIN32
 #pragma once
 #endif
-
+#include "../../common/compiler.h"
 #include "interface.h"
 #include "VGUI.h"
 #include "appframework/iappsystem.h"

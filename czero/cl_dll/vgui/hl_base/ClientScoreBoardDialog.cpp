@@ -1,3 +1,4 @@
+#include "../../../../common/compiler.h"
 #include "hud.h"
 #include "cl_entity.h"
 #include "ClientScoreBoardDialog.h"
@@ -10,7 +11,7 @@
 #include "vgui/IScheme.h"
 #include "vgui/KeyValues.h"
 #include "IKeyValues.h"
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
 #include <stdlib.h>
 #include <string.h>
 #include <wchar.h>

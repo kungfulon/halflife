@@ -1,3 +1,4 @@
+#include "../common/compiler.h"
 #include "VGuiSystemModuleLoader.h"
 #include "IVGuiModule.h"
 #include "Taskbar.h"
@@ -8,7 +9,7 @@
 #include "FileSystem.h"
 #include <string.h>
 #include "../common/stricmp.h"
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
 
 using namespace vgui2;
 
@@ -44,7 +45,7 @@ bool CVGuiSystemModuleLoader::InitializeAllModules( CreateInterfaceFn *factoryli
 			bSuccess = false;
 		}
 	}
-	CreateInterfaceFn *moduleFactories = (CreateInterfaceFn *)alloca( sizeof( CreateInterfaceFn ) * ( factorycount + m_Modules.Count() ) );
+	CreateInterfaceFn *moduleFactories = (CreateInterfaceFn *)HLSDK_ALLOCA( sizeof( CreateInterfaceFn ) * ( factorycount + m_Modules.Count() ) );
 	for ( i = 0; i < factorycount; ++i ) moduleFactories[i] = factorylist[i];
 	for ( i = 0; i < m_Modules.Count(); ++i ) moduleFactories[factorycount + i] = Sys_GetFactory( m_Modules[i].module );
 	for ( i = 0; i < m_Modules.Count(); ++i )

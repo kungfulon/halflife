@@ -1,3 +1,4 @@
+#include "../common/compiler.h"
 #include "vgui/KeyValues.h"
 #include "IKeyValues.h"
 #include "color.h"
@@ -8,8 +9,12 @@
 #include <ctype.h>
 #include "FileSystem.h"
 #include "UtlBuffer.h"
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
+#ifdef _WIN32
+#include <direct.h>
+#else
 #include <sys/stat.h>
+#endif
 
 extern IKeyValues *keyvalues();
 
@@ -293,7 +298,11 @@ bool KeyValues::SaveToFile( IFileSystem *filesystem, const char *resourceName, c
 				strcat( szBuf, "\\" );
 			}
 			strncat( szBuf, currentFileName, pathSize );
+#ifdef _WIN32
+			_mkdir( szBuf );
+#else
 			mkdir( szBuf, 0777 );
+#endif
 			currentFileName += pathSize + 1;
 		}
 		f = filesystem->Open( resourceName, "wb", pathID );
@@ -321,7 +330,7 @@ static inline void WriteIndents( CUtlBuffer &buffer, int indentLevel )
 void KeyValues::WriteConvertedString( CUtlBuffer &buffer, const char *pszString )
 {
 	int len = strlen( pszString );
-	char *convertedString = (char *)alloca( ( len + 1 ) * 2 );
+	char *convertedString = (char *)HLSDK_ALLOCA( ( len + 1 ) * 2 );
 	int j = 0;
 	for ( int i = 0; i <= len; i++ )
 	{

@@ -92,7 +92,7 @@ bool CCSBot::CanSeeNoisePosition( void ) const
 {
 	TraceResult result;
 	UTIL_TraceLine( *GetEyePosition(), m_noisePosition + Vector( 0, 0, HalfHumanHeight ),
-		ignore_monsters, ignore_glass, edict(), &result );
+		ignore_monsters, ignore_glass, ENT( pev ), &result );
 	return result.flFraction == 1.0f;
 }
 

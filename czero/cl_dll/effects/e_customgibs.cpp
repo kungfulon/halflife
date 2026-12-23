@@ -67,7 +67,7 @@ void CreateCustomGib( Vector origin, Vector vNormal, const char *szSpriteName, f
 	{
 		char szSprite[64];
 		sprintf( szSprite, "%s%d.spr", pGib->m_szTextName, gEngfuncs.pfnRandomLong( 1, pGib->m_iDebriSpriteNum ) );
-		pSprite = gEngfuncs.GetSpritePointer( SPR_Load( szSprite ) );
+		pSprite = const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( szSprite ) ) );
 
 		if ( !pSprite )
 		{
@@ -77,7 +77,7 @@ void CreateCustomGib( Vector origin, Vector vNormal, const char *szSpriteName, f
 	}
 	else
 	{
-		pSprite = gEngfuncs.GetSpritePointer( SPR_Load( szSpriteName ) );
+		pSprite = const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( szSpriteName ) ) );
 
 		if ( !pSprite )
 		{
@@ -100,7 +100,7 @@ void CreateCustomGib( Vector origin, Vector vNormal, const char *szSpriteName, f
 		+ up * gEngfuncs.pfnRandomFloat( -flSpeed, flSpeed );
 	velocity.z = gEngfuncs.pfnRandomFloat( -flSpeed / 5, flSpeed * 1.25 );
 
-	CTriangleCustomGib *pCustom = new( std::nothrow ) CTriangleCustomGib;
+	CTriangleCustomGib *pCustom = CZ_NEW_PARTICLE( CTriangleCustomGib );
 	if ( !pCustom )
 		return;
 

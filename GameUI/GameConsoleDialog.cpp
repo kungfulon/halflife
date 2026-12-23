@@ -1,3 +1,4 @@
+#include "../common/compiler.h"
 #include "GameConsoleDialog.h"
 #include "EngineInterface.h"
 #include "LoadingDialog.h"
@@ -13,7 +14,7 @@
 #include "vgui/KeyValues.h"
 #include "FileSystem.h"
 #include "cvardef.h"
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -466,7 +467,7 @@ void CGameConsoleDialog::AddToHistory( const char *commandText, const char *extr
 	}
 
 	// Keep the command on the stack until SetText copies it.
-	char *command = (char *)alloca( strlen( commandText ) + 1 );
+	char *command = (char *)HLSDK_ALLOCA( strlen( commandText ) + 1 );
 
 	// Leave a terminator after the copied text.
 	memset( command, 0, strlen( commandText ) + 1 );

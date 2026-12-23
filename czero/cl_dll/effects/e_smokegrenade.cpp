@@ -141,7 +141,7 @@ void CPoisonSmoke::Think( float flTime )
 
 void CreatePoisonSmoke( Vector origin, Vector vVelocity, bool bInsideSmoke, bool bSpawnInside, bool bBlowable )
 {
-	model_s *pSprite = gEngfuncs.GetSpritePointer( SPR_Load( "sprites/gas_puff_01.spr" ) );
+	model_s *pSprite = const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( "sprites/gas_puff_01.spr" ) ) );
 
 	if ( !pSprite )
 	{
@@ -150,7 +150,7 @@ void CreatePoisonSmoke( Vector origin, Vector vVelocity, bool bInsideSmoke, bool
 	}
 
 	float scale = gEngfuncs.pfnRandomFloat( 175, 225 );
-	CPoisonSmoke *pSmoke = new( std::nothrow ) CPoisonSmoke;
+	CPoisonSmoke *pSmoke = CZ_NEW_PARTICLE( CPoisonSmoke );
 	if ( !pSmoke )
 		return;
 
@@ -254,7 +254,7 @@ void CreateGasSmoke( Vector origin, Vector vVelocity, bool bInsideSmoke, bool bS
 	}
 
 	float scale = gEngfuncs.pfnRandomFloat( 175, 225 );
-	CPartSmokeGrenade *pSmoke = new( std::nothrow ) CPartSmokeGrenade;
+	CPartSmokeGrenade *pSmoke = CZ_NEW_PARTICLE( CPartSmokeGrenade );
 	if ( !pSmoke )
 		return;
 

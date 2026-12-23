@@ -1,7 +1,7 @@
 #include "BaseFileSystem.h"
 #include "../../common/compiler.h"
 #include "characterset.h"
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
 #include <time.h>
 
 float g_flDummyFloat = 1.0f;

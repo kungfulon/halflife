@@ -51,8 +51,8 @@ void CreateTriangle( Vector pos, Vector normal, float width, float height, int i
 		{
 			origin = pos + up * i + right * j;
 			float nextTime = 0;
-			model_t *pSprite = gEngfuncs.GetSpritePointer( SPR_Load( "sprites/glass_01.spr" ) );
-			CTriGlass *pEffect = new( std::nothrow ) CTriGlass;
+			model_t *pSprite = const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( "sprites/glass_01.spr" ) ) );
+			CTriGlass *pEffect = CZ_NEW_PARTICLE( CTriGlass );
 			if ( !pEffect )
 				return;
 

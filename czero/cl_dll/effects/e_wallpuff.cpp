@@ -48,13 +48,13 @@ void CreateDebrisWallPuff( Vector origin, Vector vVelocity, Vector vColor, int i
 {
 	model_s *pSprite;
 	if ( bBlood )
-		pSprite = gEngfuncs.GetSpritePointer( SPR_Load( "sprites/large_smoke_01_ind.spr" ) );
+		pSprite = const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( "sprites/large_smoke_01_ind.spr" ) ) );
 	else
 	{
 		if ( !iPuff )
-			pSprite = gEngfuncs.GetSpritePointer( SPR_Load( "sprites/large_smoke_01_ind.spr" ) );
+			pSprite = const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( "sprites/large_smoke_01_ind.spr" ) ) );
 		else
-			pSprite = gEngfuncs.GetSpritePointer( SPR_Load( "sprites/puff.spr" ) );
+			pSprite = const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( "sprites/puff.spr" ) ) );
 	}
 
 	if ( !pSprite )
@@ -75,7 +75,7 @@ void CreateDebrisWallPuff( Vector origin, Vector vVelocity, Vector vColor, int i
 	else
 		brightness = 100;
 
-	CTriangleWallPuff *pSmoke = new( std::nothrow ) CTriangleWallPuff;
+	CTriangleWallPuff *pSmoke = CZ_NEW_PARTICLE( CTriangleWallPuff );
 	if ( !pSmoke )
 		return;
 

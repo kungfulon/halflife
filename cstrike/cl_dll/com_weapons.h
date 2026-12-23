@@ -15,6 +15,9 @@
 
 #include "../../common/compiler.h"
 #include "hud_iface.h"
+#ifdef _WIN32
+#include "../../common/compiler.h"
+#endif
 #include "Exports.h"
 
 int				CL_IsDead( void );

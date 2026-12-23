@@ -1,9 +1,10 @@
+#include "../common/compiler.h"
 #include "ModInfo.h"
 #include "EngineInterface.h"
 #include "FileSystem.h"
 #include "vgui/KeyValues.h"
 #include "vgui_controls/Controls.h"
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
 #include <string.h>
 #include "../common/stricmp.h"
 
@@ -110,7 +111,7 @@ void CModInfo::LoadCurrentGameInfo()
 		int len = vgui2::filesystem()->Size( fh );
 		if ( len > 0 )
 		{
-			char *buf = (char *)alloca( len + 1 );
+			char *buf = (char *)HLSDK_ALLOCA( len + 1 );
 			vgui2::filesystem()->Read( buf, len, fh );
 			buf[len] = 0;
 			LoadGameInfoFromBuffer( buf, len );

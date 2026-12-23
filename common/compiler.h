@@ -1,23 +1,40 @@
-// Preserve the C++ functions from the SDK's minmax.h when including Win32
-// headers. Clear the macros on each inclusion in case Windows came first.
+// Keep SDK and VGUI names visible when including Win32 headers.
+// Clear the macros on each inclusion in case Windows came first.
 #if defined( _WIN32 ) && defined( __cplusplus )
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
 #undef min
 #undef max
+#undef GetClassName
+#undef PostMessage
 #endif
 
 #ifndef HLSDK_COMPILER_H
 #define HLSDK_COMPILER_H
 
+// Use the CRT stack allocation names for each platform.
+#ifdef _WIN32
+#define HLSDK_ALLOCA_HEADER <malloc.h>
+#define HLSDK_ALLOCA _alloca
+#else
+#define HLSDK_ALLOCA_HEADER <alloca.h>
+#define HLSDK_ALLOCA alloca
+#endif
+
 // These hints control instruction layout in the recovered Linux build.
 #if defined( __GNUC__ ) || defined( __clang__ )
 #define HLSDK_LIKELY( condition ) __builtin_expect( ( condition ), 1 )
 #define HLSDK_UNLIKELY( condition ) __builtin_expect( ( condition ), 0 )
+#define HLSDK_FLATTEN __attribute__((flatten))
+#define HLSDK_FUNCTION_ALIGN( bytes ) __attribute__((aligned(bytes)))
+#define HLSDK_USED __attribute__((used))
 #else
 #define HLSDK_LIKELY( condition ) ( condition )
 #define HLSDK_UNLIKELY( condition ) ( condition )
+#define HLSDK_FLATTEN
+#define HLSDK_FUNCTION_ALIGN( bytes )
+#define HLSDK_USED
 #endif
 
 // GCC can preserve source order for individual declarations and labels.

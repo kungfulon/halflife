@@ -1,9 +1,10 @@
+#include "../common/compiler.h"
 #include <icvar.h>
 #include <tier1/convar.h>
 #include <vstdlib/icommandline.h>
 #include <vstdlib/strtools.h>
 #include <tier0/dbg.h>
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
 #include <string.h>
 
 class CDefaultCvar : public ICvar
@@ -105,7 +106,7 @@ const char *CDefaultCvar::GetCommandLineValue( const char *pVariableName )
 {
 	int nLen = strlen( pVariableName );
 	// This temporary name is retained by the original command registry.
-	char *pSearch = (char *)alloca( nLen + 2 );
+	char *pSearch = (char *)HLSDK_ALLOCA( nLen + 2 );
 	pSearch[0] = '+';
 	memcpy( pSearch + 1, pVariableName, nLen + 1 );
 	HParam hParam = CommandLine()->RegisterParam( pSearch, "CDefaultCvar cvar" );

@@ -1,7 +1,8 @@
+#include "../common/compiler.h"
 #include <tier1/convar.h>
 #include <tier0/dbg.h>
 #include <vstdlib/strtools.h>
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
 #include <stdlib.h>
 #include <string.h>
 
@@ -326,7 +327,7 @@ void ConVar::InternalSetValue( const char *value )
 
 void ConVar::ChangeStringValue( const char *tempVal )
 {
-	char *pszOldValue = (char *)alloca( m_StringLength );
+	char *pszOldValue = (char *)HLSDK_ALLOCA( m_StringLength );
 	if ( m_fnChangeCallback )
 		memcpy( pszOldValue, m_pszString, m_StringLength );
 	int len = Q_strlen( tempVal ) + 1;

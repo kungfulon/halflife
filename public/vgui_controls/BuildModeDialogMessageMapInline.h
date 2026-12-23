@@ -1,10 +1,10 @@
 #ifndef VGUI_BUILDMODEDIALOG_MESSAGE_MAP_INLINE_H
 #define VGUI_BUILDMODEDIALOG_MESSAGE_MAP_INLINE_H
-
+#include "../../common/compiler.h"
 namespace vgui2
 {
 #ifdef VGUI_BUILDMODEDIALOG_DEFER_MESSAGE_MAP
-__attribute__((used))
+HLSDK_USED
 #endif
 inline PanelMessageMap *BuildModeDialog::GetMessageMap()
 {

@@ -1,3 +1,4 @@
+#include "../../common/compiler.h"
 #include "vgui_controls/RichText.h"
 #include "vgui_controls/ScrollBar.h"
 #include "vgui_controls/Menu.h"
@@ -13,7 +14,7 @@
 #include "../../common/stricmp.h"
 #include <wctype.h>
 #include <wchar.h>
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
 
 using namespace vgui2;
 
@@ -1013,7 +1014,7 @@ void RichText::InsertString( const char *text )
 		}
 	}
 	int len = strlen( text );
-	wchar_t *unicode = (wchar_t *)alloca( ( len + 1 ) * sizeof( wchar_t ) );
+	wchar_t *unicode = (wchar_t *)HLSDK_ALLOCA( ( len + 1 ) * sizeof( wchar_t ) );
 	localize()->ConvertANSIToUnicode( text, unicode, ( len + 1 ) * sizeof( wchar_t ) );
 	InsertString( unicode );
 }
@@ -1266,7 +1267,7 @@ void RichText::InsertPossibleURLString( const char *text, Color URLTextColor, Co
 	InsertColorChange( normalTextColor );
 	int len = strlen( text ), pos = 0;
 	bool clickable = false;
-	char *resultBuf = (char *)alloca( len + 1 );
+	char *resultBuf = (char *)HLSDK_ALLOCA( len + 1 );
 	while ( pos < len )
 	{
 		pos = ParseTextStringForUrls( text, pos, resultBuf, len, clickable );

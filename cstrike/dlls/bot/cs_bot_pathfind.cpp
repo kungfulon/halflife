@@ -814,7 +814,7 @@ bool CCSBot::IsFriendInTheWay( const Vector *goalPos ) const
 	m_isFriendInTheWay = false;
 	for ( int i = 1; i <= gpGlobals->maxClients; ++i )
 	{
-		CBasePlayer *player = UTIL_PlayerByIndex( i );
+		CBasePlayer *player = static_cast<CBasePlayer *>( UTIL_PlayerByIndex( i ) );
 		if ( !player )
 			continue;
 

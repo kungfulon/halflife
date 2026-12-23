@@ -496,11 +496,21 @@ qboolean Q_StripUnprintableAndSpace( char *pch )
 	bool bStrippedAny = false;
 	bool bStrippedWhitespace = false;
 
+#ifdef _WIN32
+	int cwch = Q_UTF8ToUTF16( pch, pwch, cubDest, STRINGCONVERT_ASSERT_REPLACE ) / sizeof(wchar_t) - 1;
+#else
 	int cwch = Q_UTF8ToUTF32( pch, pwch, cubDest, STRINGCONVERT_ASSERT_REPLACE ) / sizeof(wchar_t) - 1;
+#endif
 	pwch = StripUnprintableWorker( pwch, &bStrippedAny );
 	pwch = StripWhitespaceWorker( pwch, cwch, &bStrippedWhitespace );
 	if ( bStrippedAny || bStrippedWhitespace )
+	{
+#ifdef _WIN32
+		Q_UTF16ToUTF8( pwch, pch, cch, STRINGCONVERT_ASSERT_REPLACE );
+#else
 		Q_UTF32ToUTF8( pwch, pch, cch, STRINGCONVERT_ASSERT_REPLACE );
+#endif
+	}
 	free( pwch_alloced );
 	return bStrippedAny;
 }

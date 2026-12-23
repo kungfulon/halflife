@@ -148,7 +148,7 @@ bool CCSBot::IsVisible( const Vector *pos, bool testFOV ) const
 		return false;
 
 	TraceResult result;
-	UTIL_TraceLine( *eye, *pos, ignore_monsters, ignore_glass, edict(), &result );
+	UTIL_TraceLine( *eye, *pos, ignore_monsters, ignore_glass, ENT( pev ), &result );
 	return result.flFraction == 1.0f;
 }
 
@@ -392,7 +392,7 @@ void CCSBot::UpdateLookAround( bool updateNow )
 bool CCSBot::BendLineOfSight( const Vector *eye, const Vector *point, Vector *bend ) const
 {
 	TraceResult result;
-	UTIL_TraceLine( *eye, *point + Vector( 0, 0, HalfHumanHeight ), ignore_monsters, edict(), &result );
+	UTIL_TraceLine( *eye, *point + Vector( 0, 0, HalfHumanHeight ), ignore_monsters, ENT( pev ), &result );
 	if ( result.flFraction == 1.0f && !result.fStartSolid )
 	{
 		*bend = *point;
@@ -419,7 +419,7 @@ bool CCSBot::BendLineOfSight( const Vector *eye, const Vector *point, Vector *be
 			Vector rotPoint( eye->x + length * dx, eye->y + length * dy, point->z );
 
 			TraceResult result;
-			UTIL_TraceLine( *eye, rotPoint + Vector( 0, 0, HalfHumanHeight ), ignore_monsters, edict(), &result );
+			UTIL_TraceLine( *eye, rotPoint + Vector( 0, 0, HalfHumanHeight ), ignore_monsters, ENT( pev ), &result );
 			if ( result.fStartSolid )
 				continue;
 
@@ -432,7 +432,7 @@ bool CCSBot::BendLineOfSight( const Vector *eye, const Vector *point, Vector *be
 			{
 				Vector rayPoint = *eye + ray * bendLength;
 
-				UTIL_TraceLine( rayPoint, *point + Vector( 0, 0, HalfHumanHeight ), ignore_monsters, edict(), &result );
+				UTIL_TraceLine( rayPoint, *point + Vector( 0, 0, HalfHumanHeight ), ignore_monsters, ENT( pev ), &result );
 				if ( result.flFraction == 1.0f && !result.fStartSolid )
 				{
 					if ( !GetGroundHeight( &rayPoint, &rayPoint.z ) )

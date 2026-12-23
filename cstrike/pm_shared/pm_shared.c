@@ -12,7 +12,7 @@
 *   without written permission from Valve LLC.
 *
 ****/
-
+#include "../../common/compiler.h"
 #include <assert.h>
 #include "mathlib.h"
 #include "const.h"
@@ -2247,7 +2247,7 @@ Does not change the entities velocity at all
 */
 // PM_AddGravity already ends on a 16-byte boundary. Suppress the redundant
 // alignment directive so Scout's assembler keeps the original branch lengths.
-__attribute__((aligned(1))) pmtrace_t PM_PushEntity (vec3_t push)
+HLSDK_FUNCTION_ALIGN(1) pmtrace_t PM_PushEntity (vec3_t push)
 {
 	pmtrace_t	trace;
 	vec3_t	end;

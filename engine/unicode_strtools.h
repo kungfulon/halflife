@@ -3,7 +3,7 @@
 
 #include "const.h"
 
-#if defined( _MSC_VER ) || defined( WIN32 )
+#if defined( _WIN32 ) || defined( WIN32 )
 typedef wchar_t	uchar16;
 typedef unsigned int uchar32;
 #else

@@ -35,7 +35,7 @@ float g_flOldFPSTime;
 
 void CreateSpark( Vector origin, Vector vNormal, const char *szSpriteName )
 {
-	model_s *pSprite = gEngfuncs.GetSpritePointer( SPR_Load( szSpriteName ) );
+	model_s *pSprite = const_cast<model_s *>( gEngfuncs.GetSpritePointer( SPR_Load( szSpriteName ) ) );
 	if ( !pSprite )
 	{
 		gEngfuncs.Con_DPrintf( "Couldn't load Sprite: %s\n", szSpriteName );
@@ -51,7 +51,7 @@ void CreateSpark( Vector origin, Vector vNormal, const char *szSpriteName )
 		+ right * gEngfuncs.pfnRandomFloat( -flSpeed, flSpeed )
 		+ up * gEngfuncs.pfnRandomFloat( -flSpeed, flSpeed );
 
-	CBaseParticle *pCustom = new( std::nothrow ) CBaseParticle;
+	CBaseParticle *pCustom = CZ_NEW_PARTICLE( CBaseParticle );
 	if ( !pCustom )
 		return;
 

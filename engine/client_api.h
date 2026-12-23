@@ -25,6 +25,9 @@ struct con_nprint_s;
 struct screenfade_s;
 struct tagPOINT;
 #include "cdll_int.h"
+#ifdef _WIN32
+#include "../common/compiler.h"
+#endif
 
 #ifdef __cplusplus
 }

@@ -27,6 +27,10 @@
 
 #include "triangleeffect.h"
 
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+
 #define GLOBE_RINGS 6
 #define GLOBE_SEGMENTS 12
 #define GLOBE_VERTICES ( GLOBE_RINGS * GLOBE_SEGMENTS + 2 )

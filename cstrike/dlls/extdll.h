@@ -45,6 +45,7 @@
 #include "winsani_in.h"
 #include "windows.h"
 #include "winsani_out.h"
+#include "../../common/compiler.h"
 #else // _WIN32
 #define FALSE 0
 #define TRUE (!FALSE)

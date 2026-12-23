@@ -1,3 +1,4 @@
+#include "../common/compiler.h"
 #include <vstdlib/strtools.h>
 #include <tier1/utlvector.h>
 #include <vstdlib/stringnormalize.h>
@@ -10,7 +11,7 @@
 #include <math.h>
 #include <wctype.h>
 #include <unistd.h>
-#include <alloca.h>
+#include HLSDK_ALLOCA_HEADER
 #include "../common/stricmp.h"
 
 void _Q_memset( const char *file, int line, void *dest, int fill, int count )
@@ -651,7 +652,7 @@ bool Q_StripPrecedingAndTrailingWhitespace( char *pch )
 {
 	int cch = Q_strlen( pch );
 	int cubDest = ( cch + 1 ) * sizeof( wchar_t );
-	wchar_t *pwch = (wchar_t *)alloca( cubDest );
+	wchar_t *pwch = (wchar_t *)HLSDK_ALLOCA( cubDest );
 	Q_UTF8ToUnicode( pch, pwch, cubDest );
 	bool bStrippedWhitespace = false;
 	wchar_t *pwchEnd = pwch + Q_wcslen( pwch ) - 1;
@@ -1017,7 +1018,7 @@ static bool CopyToMaxChars( char *pOut, int outSize, const char *pIn, int nChars
 bool Q_StrSubstInPlace(
     char *pchInOut, int cchInOut, const char *pMatch, const char *pReplaceWith, bool bCaseSensitive )
 {
-	char *pchT = (char *)alloca( cchInOut );
+	char *pchT = (char *)HLSDK_ALLOCA( cchInOut );
 	if ( !Q_StrSubst( pchInOut, pMatch, pReplaceWith, pchT, cchInOut, bCaseSensitive ) )
 		return false;
 	Q_strncpy( pchInOut, pchT, cchInOut );
