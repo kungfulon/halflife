@@ -6,6 +6,7 @@
 #include "vgui_controls/Menu.h"
 #include "vgui_controls/MenuItem.h"
 #include <string.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -72,7 +73,7 @@ Menu *CCreateCommandComboMenu::CreateCommandMenu( char *menuFile, int player_tea
 			{
 				iToggle = 1;
 				pfile = gViewPortInterface->GetClientDllInterface()->COM_ParseFile( pfile, token );
-				bToggleState = !strncasecmp( token, "true", 4 );
+				bToggleState = !strnicmp( token, "true", 4 );
 				pfile = gViewPortInterface->GetClientDllInterface()->COM_ParseFile( pfile, token );
 			}
 			else if ( IsCustomToken( token ) )

@@ -4,6 +4,7 @@
 #include "vgui_controls/Controls.h"
 #include "FileSystem.h"
 #include <stdio.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -34,7 +35,7 @@ CClassMenu::~CClassMenu()
 
 Panel *CClassMenu::CreateControlByName( const char *controlName )
 {
-	if ( !strcasecmp( "MouseOverPanelButton", controlName ) )
+	if ( !stricmp( "MouseOverPanelButton", controlName ) )
 	{
 		ClassHelperPanel *classPanel = new ClassHelperPanel( this, NULL );
 		classPanel->SetVisible( false );
@@ -56,7 +57,7 @@ Panel *CClassMenu::CreateControlByName( const char *controlName )
 
 void CClassMenu::OnCommand( const char *command )
 {
-	if ( strcasecmp( command, "vguicancel" ) )
+	if ( stricmp( command, "vguicancel" ) )
 		gViewPortInterface->GetClientDllInterface()->ClientCmd( command );
 	Close();
 	gViewPortInterface->HideBackGround();
@@ -81,7 +82,7 @@ void CClassMenu::Update( int *validClasses, int numClasses )
 	{
 		for ( i = 0; i < m_pClassButtons.Count(); ++i )
 		{
-			if ( !strcasecmp( m_pClassButtons[i]->GetName(), "civilian" ) )
+			if ( !stricmp( m_pClassButtons[i]->GetName(), "civilian" ) )
 				m_pClassButtons[i]->SetEnabled( true );
 			else
 				m_pClassButtons[i]->SetEnabled( false );

@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "../../../common/stricmp.h"
 #include "hud.h"
 #include "cl_util.h"
 #include "careermenus.h"
@@ -225,14 +225,14 @@ void CCSCareerMatchEndMenu::ShowMap( int tripletIndex, const char *mapName )
 
 void CCSCareerMatchEndMenu::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Credits" ) )
+	if ( !stricmp( command, "Credits" ) )
 	{
 		ShowCreditsMenu( true );
 		OnClose();
 		return;
 	}
 	gEngfuncs.pfnClientCmd( "unpause\n" );
-	if ( strcasecmp( command, "vguicancel" ) )
+	if ( stricmp( command, "vguicancel" ) )
 		gEngfuncs.pfnClientCmd( (char *)command );
 	else
 		gViewPortInterface->HideBackGround();

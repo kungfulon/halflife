@@ -11,7 +11,7 @@
 #include "shared_util.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <strings.h>
+#include "../../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -234,19 +234,19 @@ void CBuyPresetEditMenu::OnCommand( const char *command )
 	}
 
 	BuyPreset *preset = TheBuyPresets->GetEditPreset( thePresetIndex );
-	if ( !preset && strcasecmp( command, "Cancel" ) )
+	if ( !preset && stricmp( command, "Cancel" ) )
 		command = "vguicancel";
 
-	if ( !strcasecmp( commandBuf, "Cancel" ) )
+	if ( !stricmp( commandBuf, "Cancel" ) )
 	{
-		if ( numArgs == 1 && !strcasecmp( argBuf[0], "clear" ) )
+		if ( numArgs == 1 && !stricmp( argBuf[0], "clear" ) )
 			m_selectedIndex = -1;
 
 		UpdateButtons();
 		CCSCareerBaseMenu::OnCommand( command );
 		return;
 	}
-	else if ( !strcasecmp( command, "close_with_save_check" ) )
+	else if ( !stricmp( command, "close_with_save_check" ) )
 	{
 		if ( m_isDirty )
 		{
@@ -263,9 +263,9 @@ void CBuyPresetEditMenu::OnCommand( const char *command )
 		CCSCareerBaseMenu::OnCommand( command );
 		return;
 	}
-	else if ( !strcasecmp( commandBuf, "open_edit_main_menu" ) )
+	else if ( !stricmp( commandBuf, "open_edit_main_menu" ) )
 	{
-		if ( numArgs == 1 && !strcasecmp( argBuf[0], "save" ) )
+		if ( numArgs == 1 && !stricmp( argBuf[0], "save" ) )
 		{
 			wchar_t nameBuf[MaxBuyPresetName];
 			m_pPresetName->GetText( nameBuf, MaxBuyPresetName );
@@ -279,41 +279,41 @@ void CBuyPresetEditMenu::OnCommand( const char *command )
 		CCSCareerBaseMenu::OnCommand( command );
 		return;
 	}
-	else if ( !strcasecmp( commandBuf, "primary" ) && numArgs == 1 )
+	else if ( !stricmp( commandBuf, "primary" ) && numArgs == 1 )
 	{
 		EditFallback( atoi( argBuf[0] ) );
 		CCareerBaseBox *pBox = new CWeaponSelectBox( this, &m_weaponSet, false );
 		pBox->AddActionSignalTarget( this );
 		pBox->DoModal();
 	}
-	else if ( !strcasecmp( commandBuf, "secondary" ) && numArgs == 1 )
+	else if ( !stricmp( commandBuf, "secondary" ) && numArgs == 1 )
 	{
 		EditFallback( atoi( argBuf[0] ) );
 		CCareerBaseBox *pBox = new CWeaponSelectBox( this, &m_weaponSet, true );
 		pBox->AddActionSignalTarget( this );
 		pBox->DoModal();
 	}
-	else if ( !strcasecmp( commandBuf, "grenades" ) && numArgs == 1 )
+	else if ( !stricmp( commandBuf, "grenades" ) && numArgs == 1 )
 	{
 		EditFallback( atoi( argBuf[0] ) );
 		CCareerBaseBox *pBox = new CGrenadeSelectBox( this, &m_weaponSet );
 		pBox->AddActionSignalTarget( this );
 		pBox->DoModal();
 	}
-	else if ( !strcasecmp( commandBuf, "equipment" ) && numArgs == 1 )
+	else if ( !stricmp( commandBuf, "equipment" ) && numArgs == 1 )
 	{
 		EditFallback( atoi( argBuf[0] ) );
 		CCareerBaseBox *pBox = new CEquipmentSelectBox( this, &m_weaponSet );
 		pBox->AddActionSignalTarget( this );
 		pBox->DoModal();
 	}
-	else if ( !strcasecmp( commandBuf, "move" ) && numArgs == 2 )
+	else if ( !stricmp( commandBuf, "move" ) && numArgs == 2 )
 	{
 		int sourceIndex = atoi( argBuf[1] );
 		int numSets = preset->GetNumSets();
 		if ( sourceIndex >= 0 && sourceIndex < numSets )
 		{
-			if ( !strcasecmp( argBuf[0], "up" ) )
+			if ( !stricmp( argBuf[0], "up" ) )
 			{
 				// The original checks the selection here, even when the argument differs.
 				if ( m_selectedIndex != 0 )
@@ -323,7 +323,7 @@ void CBuyPresetEditMenu::OnCommand( const char *command )
 					m_selectedIndex = -1;
 				}
 			}
-			else if ( !strcasecmp( argBuf[0], "down" ) && sourceIndex < numSets - 1 )
+			else if ( !stricmp( argBuf[0], "down" ) && sourceIndex < numSets - 1 )
 			{
 				m_isDirty = true;
 				preset->SwapSet( sourceIndex, sourceIndex + 1 );
@@ -333,13 +333,13 @@ void CBuyPresetEditMenu::OnCommand( const char *command )
 			UpdateButtons();
 		}
 	}
-	else if ( !strcasecmp( command, "popup_ok" ) )
+	else if ( !stricmp( command, "popup_ok" ) )
 	{
 		m_isDirty = true;
 		FinishEditingWeaponSet();
 	}
 
-	if ( !strcasecmp( command, "vguicancel" ) )
+	if ( !stricmp( command, "vguicancel" ) )
 	{
 		*preset = m_originalBuyPreset;
 		ShowBuyPresetMainMenu( false, 2 );

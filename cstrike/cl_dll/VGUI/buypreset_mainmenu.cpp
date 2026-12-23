@@ -14,7 +14,7 @@
 #include "shared_util.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <strings.h>
+#include "../../../common/stricmp.h"
 #include <wchar.h>
 
 using namespace vgui2;
@@ -266,19 +266,19 @@ void CBuyPresetEditMainMenu::OnCommand( const char *command )
 		}
 	}
 
-	if ( !strcasecmp( command, "Cancel" ) )
+	if ( !stricmp( command, "Cancel" ) )
 	{
 		CCSCareerBaseMenu::OnCommand( command );
 		return;
 	}
-	if ( !strcasecmp( command, "save_presets" ) )
+	if ( !stricmp( command, "save_presets" ) )
 	{
 		TheBuyPresets->SetPresets( TheBuyPresets->GetEditPresets() );
 		TheBuyPresets->Save();
 		SetDirty( false );
 		command = "vguicancel";
 	}
-	else if ( !strcasecmp( command, "close_with_save_check" ) )
+	else if ( !stricmp( command, "close_with_save_check" ) )
 	{
 		if ( m_dirty )
 		{
@@ -290,7 +290,7 @@ void CBuyPresetEditMainMenu::OnCommand( const char *command )
 		}
 		command = "vguicancel";
 	}
-	else if ( !strcasecmp( command, "use_defaults" ) )
+	else if ( !stricmp( command, "use_defaults" ) )
 	{
 		CCareerQueryBox *pBox = new CCareerQueryBox( this, "BuyBoxUseDefaults" );
 		pBox->AddActionSignalTarget( this );
@@ -298,7 +298,7 @@ void CBuyPresetEditMainMenu::OnCommand( const char *command )
 		CCSCareerBaseMenu::OnCommand( command );
 		return;
 	}
-	else if ( !strcasecmp( command, "use_defaults_ok" ) )
+	else if ( !stricmp( command, "use_defaults_ok" ) )
 	{
 		TheBuyPresets->ResetEditToDefaults();
 		SetDirty( true );
@@ -306,14 +306,14 @@ void CBuyPresetEditMainMenu::OnCommand( const char *command )
 		CCSCareerBaseMenu::OnCommand( command );
 		return;
 	}
-	else if ( !strcasecmp( commandBuf, "edit_preset" ) && argBuf[0] )
+	else if ( !stricmp( commandBuf, "edit_preset" ) && argBuf[0] )
 	{
 		EditPreset( atoi( argBuf ) );
 		CCSCareerBaseMenu::OnCommand( command );
 		return;
 	}
 
-	if ( !strcasecmp( command, "vguicancel" ) )
+	if ( !stricmp( command, "vguicancel" ) )
 	{
 		if ( reopenBuyMenu )
 		{

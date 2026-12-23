@@ -14,6 +14,7 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <wctype.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -1788,14 +1789,14 @@ void TextEntry::OnSliderMoved() { Repaint(); }
 
 bool TextEntry::RequestInfo( KeyValues *outputData )
 {
-	if ( !strcasecmp( outputData->GetName(), "GetText" ) )
+	if ( !stricmp( outputData->GetName(), "GetText" ) )
 	{
 		wchar_t wbuf[256];
 		GetText( wbuf, 255 );
 		outputData->SetWString( "text", wbuf );
 		return true;
 	}
-	if ( !strcasecmp( outputData->GetName(), "GetState" ) )
+	if ( !stricmp( outputData->GetName(), "GetState" ) )
 	{
 		wchar_t wbuf[64];
 		GetText( wbuf, sizeof( wbuf ) );

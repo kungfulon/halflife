@@ -6,6 +6,7 @@
 #include "game_controls/iviewport.h"
 #include "vgui_controls/Label.h"
 #include <wchar.h>
+#include "../../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -125,14 +126,14 @@ void CCSSpectatorGUI::UpdateSpectatorPlayerList()
 		VGuiLibraryTeamInfo_t team_info = gViewPortInterface->GetPlayerTeamInfo( j );
 		if ( !team_info.name )
 			continue;
-		if ( !strcasecmp( team_info.name, "TERRORIST" ) )
+		if ( !stricmp( team_info.name, "TERRORIST" ) )
 		{
 			wchar_t frags[10];
 			swprintf( frags, 10, L"%i", team_info.frags );
 			SetLabelText( "TERScoreValue", frags );
 			bFoundT = true;
 		}
-		else if ( !strcasecmp( team_info.name, "CT" ) )
+		else if ( !stricmp( team_info.name, "CT" ) )
 		{
 			wchar_t frags[10];
 			swprintf( frags, 10, L"%i", team_info.frags );

@@ -21,7 +21,7 @@
 #include <sys/stat.h>
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -289,7 +289,7 @@ void CGameUI::ConnectToServer( const char *game, int IP, int port )
 	}
 	else
 	{
-		if ( strcasecmp( game, "valve" ) )
+		if ( stricmp( game, "valve" ) )
 			engine->pfnClientCmd( "mp3 stop\n" );
 		char cmd[128];
 		strncpy( cmd, engine->pfnGetCvarString( "ui_cmd_on_connect" ), sizeof( cmd ) );
@@ -343,7 +343,7 @@ void CGameUI::OnDisconnectFromServer( int eSteamLoginFailure, const char *userna
 void CGameUI::LoadingStarted( const char *resourceType, const char *resourceName )
 {
 	g_VModuleLoader.PostMessageToAllModules( new KeyValues( "LoadingStarted", "type", resourceType, "name", resourceName ) );
-	if ( !strcasecmp( resourceType, "transition" ) )
+	if ( !stricmp( resourceType, "transition" ) )
 		staticPanel->SetBackgroundRenderState( CBasePanel::BACKGROUND_LOADINGTRANSITION );
 	else
 		staticPanel->SetBackgroundRenderState( CBasePanel::BACKGROUND_LOADING );
@@ -367,7 +367,7 @@ void CGameUI::StartProgressBar( const char *progressType, int progressSteps )
 	g_hLoadingDialog->SetProgressRange( 0, progressSteps );
 	g_hLoadingDialog->SetProgressPoint( 0 );
 	g_hLoadingDialog->DisplayProgressBar( progressType, "invalid" );
-	if ( progressType && ( !strncasecmp( progressType, "http://", 7 ) || !strncasecmp( progressType, "https://", 8 ) ) )
+	if ( progressType && ( !strnicmp( progressType, "http://", 7 ) || !strnicmp( progressType, "https://", 8 ) ) )
 		g_hLoadingDialog->SwitchToHttpDownloadDialog( progressType );
 }
 

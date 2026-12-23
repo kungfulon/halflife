@@ -1,5 +1,5 @@
 #include "weapontype.h"
-#include <strings.h>
+#include "../../common/stricmp.h"
 
 static const WeaponAliasInfo weaponAliasInfo[] =
 {
@@ -145,7 +145,7 @@ WeaponIdType AliasToWeaponID( const char *alias )
 {
 	if ( alias )
 		for ( int i = 0; weaponAliasInfo[i].alias; ++i )
-			if ( !strcasecmp( weaponAliasInfo[i].alias, alias ) ) return weaponAliasInfo[i].id;
+			if ( !stricmp( weaponAliasInfo[i].alias, alias ) ) return weaponAliasInfo[i].id;
 	return WEAPON_NONE;
 }
 
@@ -153,7 +153,7 @@ const char *BuyAliasToWeaponID( const char *alias, WeaponIdType &id )
 {
 	if ( alias )
 		for ( int i = 0; weaponBuyAliasInfo[i].alias; ++i )
-			if ( !strcasecmp( weaponBuyAliasInfo[i].alias, alias ) )
+			if ( !stricmp( weaponBuyAliasInfo[i].alias, alias ) )
 			{
 				id = weaponBuyAliasInfo[i].id;
 				return weaponBuyAliasInfo[i].failName;
@@ -173,7 +173,7 @@ WeaponClassType AliasToWeaponClass( const char *alias )
 {
 	if ( alias )
 		for ( int i = 0; weaponClassAliasInfo[i].alias; ++i )
-			if ( !strcasecmp( weaponClassAliasInfo[i].alias, alias ) ) return weaponClassAliasInfo[i].id;
+			if ( !stricmp( weaponClassAliasInfo[i].alias, alias ) ) return weaponClassAliasInfo[i].id;
 	return WEAPONCLASS_NONE;
 }
 

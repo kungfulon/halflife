@@ -2,6 +2,7 @@
 #include "iviewport.h"
 #include "vgui_controls/TextEntry.h"
 #include "vgui_controls/Button.h"
+#include "../../../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -31,7 +32,7 @@ CVGUITextWindow::~CVGUITextWindow()
 
 void CVGUITextWindow::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "okay" ) )
+	if ( !stricmp( command, "okay" ) )
 	{
 		Close();
 		gViewPortInterface->HideBackGround();

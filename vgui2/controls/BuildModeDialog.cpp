@@ -20,7 +20,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -247,16 +247,16 @@ void BuildModeDialog::PerformLayout()
 
 void BuildModeDialog::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Save" ) )
+	if ( !stricmp( command, "Save" ) )
 	{
 		ApplyDataToControls();
 		if ( m_pBuildGroup->SaveControlSettings() ) m_pSaveButton->SetEnabled( false );
 	}
-	else if ( !strcasecmp( command, "Exit" ) ) ExitBuildMode();
-	else if ( !strcasecmp( command, "Apply" ) ) ApplyDataToControls();
-	else if ( !strcasecmp( command, "DeletePanel" ) ) OnDeletePanel();
-	else if ( !strcasecmp( command, "RevertToSaved" ) ) RevertToSaved();
-	else if ( !strcasecmp( command, "ShowHelp" ) ) ShowHelp();
+	else if ( !stricmp( command, "Exit" ) ) ExitBuildMode();
+	else if ( !stricmp( command, "Apply" ) ) ApplyDataToControls();
+	else if ( !stricmp( command, "DeletePanel" ) ) OnDeletePanel();
+	else if ( !stricmp( command, "RevertToSaved" ) ) RevertToSaved();
+	else if ( !stricmp( command, "ShowHelp" ) ) ShowHelp();
 	else Frame::OnCommand( command );
 }
 
@@ -371,11 +371,11 @@ void BuildModeDialog::SetActiveControl( Panel *controlToEdit )
 		const char *dataType = ParseTokenFromString( &controlDesc );
 		if ( !dataType[0] ) break;
 		int datat = TYPE_STRING;
-		if ( !strcasecmp( dataType, "int" ) ) datat = TYPE_STRING;
-		else if ( !strcasecmp( dataType, "alignment" ) ) datat = TYPE_ALIGNMENT;
-		else if ( !strcasecmp( dataType, "autoresize" ) ) datat = TYPE_AUTORESIZE;
-		else if ( !strcasecmp( dataType, "corner" ) ) datat = TYPE_CORNER;
-		else if ( !strcasecmp( dataType, "localize" ) ) datat = TYPE_LOCALIZEDSTRING;
+		if ( !stricmp( dataType, "int" ) ) datat = TYPE_STRING;
+		else if ( !stricmp( dataType, "alignment" ) ) datat = TYPE_ALIGNMENT;
+		else if ( !stricmp( dataType, "autoresize" ) ) datat = TYPE_AUTORESIZE;
+		else if ( !stricmp( dataType, "corner" ) ) datat = TYPE_CORNER;
+		else if ( !stricmp( dataType, "localize" ) ) datat = TYPE_LOCALIZEDSTRING;
 		const char *fieldName = ParseTokenFromString( &controlDesc );
 		Label *label = new Label( this, NULL, fieldName );
 		label->SetSize( 96, 24 );
@@ -601,7 +601,7 @@ void BuildModeDialog::OnTextChanged( Panel *panel )
 	{
 		char newFile[512];
 		m_pFileSelectionCombo->GetText( newFile, sizeof( newFile ) );
-		if ( strcasecmp( newFile, m_pBuildGroup->GetResourceName() ) )
+		if ( stricmp( newFile, m_pBuildGroup->GetResourceName() ) )
 		{
 			SetActiveControl( NULL );
 			m_pBuildGroup->ChangeControlSettingsFile( newFile );
@@ -613,7 +613,7 @@ void BuildModeDialog::OnTextChanged( Panel *panel )
 		{
 			char buf[40];
 			static_cast<ComboBox *>( panel )->GetText( buf, sizeof( buf ) );
-			if ( strcasecmp( buf, "None" ) )
+			if ( stricmp( buf, "None" ) )
 			{
 				OnNewControl( buf, 0, 0 );
 				m_pAddNewControlCombo->ActivateItemByRow( 0 );

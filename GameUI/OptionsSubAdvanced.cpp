@@ -10,12 +10,13 @@
 #include "vgui/KeyValues.h"
 #include <stdio.h>
 #include <string.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
 void COptionsSubAdvanced::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "ContentControl" ) )
+	if ( !stricmp( command, "ContentControl" ) )
 	{
 		if ( !m_pContentCheckButton->IsSelected() )
 		{

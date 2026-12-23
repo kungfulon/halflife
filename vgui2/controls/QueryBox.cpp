@@ -5,7 +5,7 @@
 #include "vgui_controls/QueryBoxMessageMapInline.h"
 #include "vgui_controls/Button.h"
 #include "vgui/KeyValues.h"
-#include <strings.h>
+#include "../../common/stricmp.h"
 #include <algorithm>
 
 using namespace vgui2;
@@ -34,13 +34,13 @@ void QueryBox::PerformLayout()
 
 void QueryBox::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "OK" ) )
+	if ( !stricmp( command, "OK" ) )
 	{
 		OnCommand( "Close" );
 		if ( m_pOkCommand ) PostActionSignal( m_pOkCommand->MakeCopy() );
 		MarkForDeletion();
 	}
-	else if ( !strcasecmp( command, "Cancel" ) )
+	else if ( !stricmp( command, "Cancel" ) )
 	{
 		OnCommand( "Close" );
 		if ( m_pCancelCommand ) PostActionSignal( m_pCancelCommand->MakeCopy() );

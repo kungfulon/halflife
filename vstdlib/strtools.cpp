@@ -11,6 +11,7 @@
 #include <wctype.h>
 #include <unistd.h>
 #include <alloca.h>
+#include "../common/stricmp.h"
 
 void _Q_memset( const char *file, int line, void *dest, int fill, int count )
 {
@@ -84,7 +85,7 @@ int _Q_stricmp( const char *file, int line, const char *s1, const char *s2 )
 {
 	AssertValidStringPtr( s1 );
 	AssertValidStringPtr( s2 );
-	return strcasecmp( s1, s2 );
+	return stricmp( s1, s2 );
 }
 
 char *_Q_strstr( const char *file, int line, const char *s1, const char *search )

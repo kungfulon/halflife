@@ -1,4 +1,5 @@
 #include "quakedef.h"
+#include "../common/stricmp.h"
 
 #define ZONEID 0x1d4a11
 #define MINFRAGMENT 64
@@ -516,7 +517,7 @@ static int CacheSystemCompare( const void *ppcs1, const void *ppcs2 )
 {
 	cache_system_t *pcs1 = *(cache_system_t **)ppcs1;
 	cache_system_t *pcs2 = *(cache_system_t **)ppcs2;
-	return strcasecmp( pcs1->name, pcs2->name );
+	return stricmp( pcs1->name, pcs2->name );
 }
 
 void Cache_Print( void )

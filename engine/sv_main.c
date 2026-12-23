@@ -13,6 +13,7 @@
 #include "info.h"
 #include "unicode_strtools_c.h"
 #include "cmd.h"
+#include "../common/stricmp.h"
 #ifdef SW_ENGINE
 #include "pm_defs.h"
 #else
@@ -1709,7 +1710,7 @@ int SV_FinishCertificateCheck( netadr_t *adr, int nAuthProtocol, char *szRawCert
 		break;
 
 	default:
-		if ( strcasecmp( szRawCertificate, "steam" ) )
+		if ( stricmp( szRawCertificate, "steam" ) )
 		{
 			SV_RejectConnection( adr, "Expecting STEAM authentication USERID ticket!\n" );
 			return 0;
@@ -4695,17 +4696,17 @@ void SetCStrikeFlags( void )
 	if ( g_bCS_CZ_Flags_Initialized )
 		return;
 
-	if ( !strcasecmp( com_gamedir, "cstrike" ) || !strcasecmp( com_gamedir, "cstrike_beta" ) )
+	if ( !stricmp( com_gamedir, "cstrike" ) || !stricmp( com_gamedir, "cstrike_beta" ) )
 		g_bIsCStrike = 1;
-	else if ( !strcasecmp( com_gamedir, "czero" ) )
+	else if ( !stricmp( com_gamedir, "czero" ) )
 		g_bIsCZero = 1;
-	else if ( !strcasecmp( com_gamedir, "czeror" ) )
+	else if ( !stricmp( com_gamedir, "czeror" ) )
 		g_bIsCZeroRitual = 1;
-	else if ( !strcasecmp( com_gamedir, "terror" ) )
+	else if ( !stricmp( com_gamedir, "terror" ) )
 		g_bIsTerrorStrike = 1;
-	else if ( !strcasecmp( com_gamedir, "tfc" ) )
+	else if ( !stricmp( com_gamedir, "tfc" ) )
 		g_bIsTFC = 1;
-	else if ( !strcasecmp( com_gamedir, "valve" ) )
+	else if ( !stricmp( com_gamedir, "valve" ) )
 		g_bIsHL1 = 1;
 	g_bCS_CZ_Flags_Initialized = 1;
 }
@@ -6419,7 +6420,7 @@ qboolean SV_CompareUserID( USERID_t *id1, USERID_t *id2 )
 		szID1[sizeof( szID1 ) - 1] = 0;
 		strncpy( szID2, SV_GetIDString( id2 ), sizeof( szID2 ) - 1 );
 		szID2[sizeof( szID2 ) - 1] = 0;
-		return !strcasecmp( szID1, szID2 );
+		return !stricmp( szID1, szID2 );
 	}
 	default:
 		return false;
@@ -6521,7 +6522,7 @@ int GetGameAppID()
 	COM_FileBase( arg, gd );
 	for ( i = 0; i < sizeof( g_GameToAppIDMap ) / sizeof( g_GameToAppIDMap[0] ); i++ )
 	{
-		if ( !strcasecmp( g_GameToAppIDMap[i].pGameDir, gd ) )
+		if ( !stricmp( g_GameToAppIDMap[i].pGameDir, gd ) )
 			return g_GameToAppIDMap[i].iAppID;
 	}
 	return 70;
@@ -6535,7 +6536,7 @@ qboolean IsGameSubscribed( const char *game )
 
 	for ( i = 0; i < sizeof( g_GameToAppIDMap ) / sizeof( g_GameToAppIDMap[0] ); ++i )
 	{
-		if ( !strcasecmp( g_GameToAppIDMap[i].pGameDir, game ) )
+		if ( !stricmp( g_GameToAppIDMap[i].pGameDir, game ) )
 		{
 			appID = g_GameToAppIDMap[i].iAppID;
 			break;
@@ -6552,7 +6553,7 @@ qboolean BIsValveGame()
 	int i;
 	for ( i = 0; i < sizeof( g_GameToAppIDMap ) / sizeof( g_GameToAppIDMap[0] ); i++ )
 	{
-		if ( !strcasecmp( g_GameToAppIDMap[i].pGameDir, com_gamedir ) )
+		if ( !stricmp( g_GameToAppIDMap[i].pGameDir, com_gamedir ) )
 			return true;
 	}
 	return false;

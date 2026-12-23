@@ -4,6 +4,7 @@
 #include "FileSystem.h"
 #include "iregistry.h"
 #include "UtlVector.h"
+#include "../common/stricmp.h"
 
 extern IFileSystem *g_pFileSystem;
 
@@ -78,7 +79,7 @@ extern "C" void Host_SetHDModels_f( void )
 		return;
 
 	bool bEnabled = registry->ReadInt( "hdmodels", 0 ) > 0;
-	if ( !strcasecmp( Cmd_Argv( 1 ), "1" ) )
+	if ( !stricmp( Cmd_Argv( 1 ), "1" ) )
 		registry->WriteInt( "hdmodels", 1 );
 	else
 		registry->WriteInt( "hdmodels", 0 );
@@ -95,7 +96,7 @@ extern "C" void Host_SetAddonsFolder_f( void )
 		return;
 
 	bool bEnabled = registry->ReadInt( "addons_folder", 0 ) > 0;
-	if ( !strcasecmp( Cmd_Argv( 1 ), "1" ) )
+	if ( !stricmp( Cmd_Argv( 1 ), "1" ) )
 		registry->WriteInt( "addons_folder", 1 );
 	else
 		registry->WriteInt( "addons_folder", 0 );
@@ -113,7 +114,7 @@ void CheckLiblistForFallbackDir( const char *pGameDir, bool bLanguage, const cha
 	g_pFileSystem->GetLocalCopy( szTemp );
 
 	FileHandle_t hFile;
-	if ( !strcasecmp( com_gamedir, pGameDir ) )
+	if ( !stricmp( com_gamedir, pGameDir ) )
 		hFile = FS_Open( "liblist.gam", "rt" );
 	else
 	{
@@ -131,7 +132,7 @@ void CheckLiblistForFallbackDir( const char *pGameDir, bool bLanguage, const cha
 			szLine[0] = 0;
 			FS_ReadLine( szLine, sizeof( szLine ) - 1, hFile );
 			szLine[sizeof( szLine ) - 1] = 0;
-			if ( !strncasecmp( szLine, "fallback_dir", 12 ) )
+			if ( !strnicmp( szLine, "fallback_dir", 12 ) )
 			{
 				char *start = strchr( szLine, '"' );
 				if ( !start )
@@ -152,7 +153,7 @@ void CheckLiblistForFallbackDir( const char *pGameDir, bool bLanguage, const cha
 			}
 		}
 
-		if ( bSuccess && strcasecmp( pGameDir, szFallback ) )
+		if ( bSuccess && stricmp( pGameDir, szFallback ) )
 		{
 			if ( bLowViolenceBuild )
 			{
@@ -247,7 +248,7 @@ extern "C" int FileSystem_SetGameDirectory( const char *pDefaultDir, const char 
 	SteamAPI_SetBreakpadAppID( GetGameAppID() );
 
 	bool bEnableHDPack = BEnabledHDAddon();
-	bool bLanguage = language[0] && strcasecmp( language, "english" );
+	bool bLanguage = language[0] && stricmp( language, "english" );
 
 	if ( !pGameDir )
 		pGameDir = pDefaultDir;
@@ -384,7 +385,7 @@ extern "C" int FileSystem_AddFallbackGameDir( const char *pGameDir )
 	else
 		strncpy( language, "english", sizeof( language ) );
 
-	if ( language[0] && strcasecmp( language, "english" ) )
+	if ( language[0] && stricmp( language, "english" ) )
 	{
 		char temp[4096];
 		snprintf( temp, sizeof( temp ), "%s/%s_%s", s_pBaseDir, pGameDir, language );

@@ -17,6 +17,7 @@
 #include "buildnum.h"
 #include <netdb.h>
 #include <unistd.h>
+#include "../common/stricmp.h"
 #ifdef HW_ENGINE
 #include "vgui/KeyCode.h"
 #include "ivideomode.h"
@@ -64,19 +65,19 @@ int (*D_SurfaceCacheForRes)( int, int );
 
 extern "C" const char *GetCurrentSteamAppName( void )
 {
-	if ( !strcasecmp( com_gamedir, "cstrike" ) || !strcasecmp( com_gamedir, "cstrike_beta" ) )
+	if ( !stricmp( com_gamedir, "cstrike" ) || !stricmp( com_gamedir, "cstrike_beta" ) )
 		return "Counter-Strike";
-	if ( !strcasecmp( com_gamedir, "valve" ) )
+	if ( !stricmp( com_gamedir, "valve" ) )
 		return "Half-Life";
-	if ( !strcasecmp( com_gamedir, "ricochet" ) )
+	if ( !stricmp( com_gamedir, "ricochet" ) )
 		return "Ricochet";
-	if ( !strcasecmp( com_gamedir, "dod" ) )
+	if ( !stricmp( com_gamedir, "dod" ) )
 		return "Day of Defeat";
-	if ( !strcasecmp( com_gamedir, "tfc" ) )
+	if ( !stricmp( com_gamedir, "tfc" ) )
 		return "Team Fortress Classic";
-	if ( !strcasecmp( com_gamedir, "dmc" ) )
+	if ( !stricmp( com_gamedir, "dmc" ) )
 		return "Deathmatch Classic";
-	if ( !strcasecmp( com_gamedir, "czero" ) )
+	if ( !stricmp( com_gamedir, "czero" ) )
 		return "Condition Zero";
 	return "Half-Life";
 }

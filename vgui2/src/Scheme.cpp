@@ -10,6 +10,7 @@
 #include "UtlVector.h"
 #include <stdio.h>
 #include <string.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -99,11 +100,11 @@ const char *CSchemeManager::s_pszSearchString = NULL;
 bool CSchemeManager::BitmapHandleSearchFunc( const CSchemeManager::CachedBitmapHandle_t &lhs, const CSchemeManager::CachedBitmapHandle_t &rhs )
 {
 	if ( lhs.bitmap && rhs.bitmap )
-		return strcasecmp( lhs.bitmap->GetName(), rhs.bitmap->GetName() ) > 0;
+		return stricmp( lhs.bitmap->GetName(), rhs.bitmap->GetName() ) > 0;
 
 	if ( lhs.bitmap )
-		return strcasecmp( lhs.bitmap->GetName(), s_pszSearchString ) > 0;
-	return strcasecmp( s_pszSearchString, rhs.bitmap->GetName() ) > 0;
+		return stricmp( lhs.bitmap->GetName(), s_pszSearchString ) > 0;
+	return stricmp( s_pszSearchString, rhs.bitmap->GetName() ) > 0;
 }
 
 CSchemeManager g_Scheme;
@@ -148,7 +149,7 @@ HScheme CSchemeManager::FindLoadedScheme( const char *fileName )
 	for ( int i = 1; i < _scheme.Count(); ++i )
 	{
 		const char *schemeFileName = _scheme[i]->GetFileName();
-		if ( !strcasecmp( schemeFileName, fileName ) )
+		if ( !stricmp( schemeFileName, fileName ) )
 			return i;
 	}
 	return 0;
@@ -378,7 +379,7 @@ HScheme CSchemeManager::GetScheme( const char *tag )
 {
 	for ( int i = 1; i < _scheme.Count(); ++i )
 	{
-		if ( !strcasecmp( tag, _scheme[i]->GetName() ) )
+		if ( !stricmp( tag, _scheme[i]->GetName() ) )
 			return i;
 	}
 	return 1;
@@ -479,7 +480,7 @@ HFont CScheme::FindFontInAliasList( const char *fontName )
 	for ( int i = _fontAliases.Count(); --i >= 0; )
 	{
 		const char *name = _fontAliases[i]._fontName;
-		if ( !strncasecmp( fontName, name, sizeof( _fontAliases[i]._fontName ) ) )
+		if ( !strnicmp( fontName, name, sizeof( _fontAliases[i]._fontName ) ) )
 			return _fontAliases[i]._font;
 	}
 	return INVALID_FONT;
@@ -552,15 +553,15 @@ int CScheme::GetAdjustedFontHeightForCurrentLanguage( int tall )
 
 	if ( language[0] || g_pSystem->GetRegistryString( "HKEY_CURRENT_USER\\Software\\Valve\\Steam\\Language", language, sizeof( language ) - 1 ) )
 	{
-		if ( ( !strcasecmp( language, "korean" ) ||
-			!strcasecmp( language, "tchinese" ) ||
-			!strcasecmp( language, "schinese" ) ||
-			!strcasecmp( language, "thai" ) ) && tall < 13 )
+		if ( ( !stricmp( language, "korean" ) ||
+			!stricmp( language, "tchinese" ) ||
+			!stricmp( language, "schinese" ) ||
+			!stricmp( language, "thai" ) ) && tall < 13 )
 		{
 			return 13;
 		}
 
-		if ( !strcasecmp( language, "russian" ) && tall > 12 )
+		if ( !stricmp( language, "russian" ) && tall > 12 )
 			return max( 12, (int)( tall * 0.9 ) );
 	}
 	return tall;

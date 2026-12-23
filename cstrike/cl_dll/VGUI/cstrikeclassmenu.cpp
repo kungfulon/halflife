@@ -4,6 +4,7 @@
 #include "vgui_controls/Controls.h"
 #include "FileSystem.h"
 #include <stdio.h>
+#include "../../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -44,7 +45,7 @@ void CCSClassMenu::Update( int *validClasses, int team )
 
 Panel *CCSClassMenu::CreateControlByName( const char *controlName )
 {
-	if ( !strcasecmp( "MouseOverPanelButton", controlName ) )
+	if ( !stricmp( "MouseOverPanelButton", controlName ) )
 	{
 		ClassHelperPanel *classPanel = new ClassHelperPanel( this, NULL );
 		classPanel->SetVisible( false );

@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "../../common/stricmp.h"
 
 int strlwr( char *src )
 {
@@ -143,7 +144,7 @@ static char fileName[PATH_MAX];
 
 int CheckName( const struct dirent *dir )
 {
-	return !strcasecmp( dir->d_name, fileName );
+	return !stricmp( dir->d_name, fileName );
 }
 
 const char *findFileInDirCaseInsensitive( const char *file )

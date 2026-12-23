@@ -12,7 +12,7 @@
 #include "vgui/IVGui.h"
 #include <wctype.h>
 #include "vgui/KeyValues.h"
-#include <strings.h>
+#include "../../common/stricmp.h"
 #include <algorithm>
 
 using namespace vgui2;
@@ -826,13 +826,13 @@ HLSDK_NO_REORDER void Menu::SetBorder( IBorder *border ) { Panel::SetBorder( bor
 HLSDK_NO_REORDER void Menu::SetItemEnabled( const char *itemName, bool state )
 {
 	for ( int i = m_MenuItems.Head(); i != m_MenuItems.InvalidIndex(); i = m_MenuItems.Next( i ) )
-		if ( !strcasecmp( itemName, m_MenuItems[i]->GetName() ) ) m_MenuItems[i]->SetEnabled( state );
+		if ( !stricmp( itemName, m_MenuItems[i]->GetName() ) ) m_MenuItems[i]->SetEnabled( state );
 }
 
 HLSDK_NO_REORDER void Menu::SetItemVisible( const char *itemName, bool state )
 {
 	for ( int i = m_MenuItems.Head(); i != m_MenuItems.InvalidIndex(); i = m_MenuItems.Next( i ) )
-		if ( !strcasecmp( itemName, m_MenuItems[i]->GetName() ) ) m_MenuItems[i]->SetVisible( state );
+		if ( !stricmp( itemName, m_MenuItems[i]->GetName() ) ) m_MenuItems[i]->SetVisible( state );
 }
 
 HLSDK_NO_REORDER void Menu::OnCursorMoved( int x, int y )

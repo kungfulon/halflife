@@ -17,6 +17,7 @@
 #include <wctype.h>
 #include "shared_util.h"
 #include "GameUI/ICareerUI.h"
+#include "../../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -285,12 +286,12 @@ void CCSClientScoreBoardDialog::UpdateTeamInfo()
 	{
 		wchar_t *teamName;
 		int sectionID;
-		if ( m_TeamInfo[i].name && !strcasecmp( m_TeamInfo[i].name, "CT" ) )
+		if ( m_TeamInfo[i].name && !stricmp( m_TeamInfo[i].name, "CT" ) )
 		{
 			teamName = localize()->Find( "#Cstrike_ScoreBoard_CT" );
 			sectionID = 2;
 		}
-		else if ( m_TeamInfo[i].name && !strcasecmp( m_TeamInfo[i].name, "TERRORIST" ) )
+		else if ( m_TeamInfo[i].name && !stricmp( m_TeamInfo[i].name, "TERRORIST" ) )
 		{
 			teamName = localize()->Find( "#Cstrike_ScoreBoard_Ter" );
 			sectionID = 1;

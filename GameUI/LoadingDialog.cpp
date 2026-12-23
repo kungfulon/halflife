@@ -16,7 +16,7 @@
 #include "vgui/ISystem.h"
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 #include <wchar.h>
 
 using namespace vgui2;
@@ -413,7 +413,7 @@ void CLoadingDialog::OnClose()
 
 void CLoadingDialog::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Cancel" ) )
+	if ( !stricmp( command, "Cancel" ) )
 	{
 		if ( m_isHttpDownloadDialog )
 		{
@@ -427,7 +427,7 @@ void CLoadingDialog::OnCommand( const char *command )
 		}
 		Close();
 	}
-	else if ( !strcasecmp( command, "StartCareer" ) )
+	else if ( !stricmp( command, "StartCareer" ) )
 	{
 		GameUI().FinishCareerLoad();
 		Close();

@@ -11,7 +11,7 @@
 #include <alloca.h>
 #include <wchar.h>
 #include <wctype.h>
-#include <strings.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -213,7 +213,7 @@ void ComboBox::OnMouseDoublePressed( MouseCode code )
 
 void ComboBox::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "ButtonClicked" ) ) DoClick();
+	if ( !stricmp( command, "ButtonClicked" ) ) DoClick();
 	Panel::OnCommand( command );
 }
 

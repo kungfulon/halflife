@@ -17,7 +17,7 @@
 #include "shared_util.h"
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 #include <algorithm>
 
 using namespace vgui2;
@@ -676,7 +676,7 @@ void CCareerMapFrame::OnCommand( const char *command )
 		return;
 	remainder = SharedParse( command );
 	const char *cmd = SharedGetToken();
-	if ( !strcasecmp( command, "close" ) )
+	if ( !stricmp( command, "close" ) )
 	{
 		OnClose();
 		engine->pfnResetTutorMessageDecayData();

@@ -1,6 +1,7 @@
 #include "engine_api.h"
 #include "cmd.h"
 #include "cvar.h"
+#include "../common/stricmp.h"
 #ifdef SW_ENGINE
 #include "studio.h"
 #include "vid.h"
@@ -1143,7 +1144,7 @@ void Mod_LoadBrushModel( model_t *mod, void *buffer )
 	Mod_LoadSurfedges( &header->lumps[LUMP_SURFEDGES] );
 
 	// Blue Shift exchanges the first two lump indices.
-	if ( !strcasecmp( com_gamedir, "bshift" ) )
+	if ( !stricmp( com_gamedir, "bshift" ) )
 	{
 		Mod_LoadEntities( &header->lumps[LUMP_PLANES] );
 		Mod_LoadTextures( &header->lumps[LUMP_TEXTURES] );

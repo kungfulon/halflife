@@ -20,7 +20,7 @@
 #include <math.h>
 #include <wctype.h>
 #include <wchar.h>
-#include <strings.h>
+#include "../../common/stricmp.h"
 #include "utlsymbol.h"
 
 using namespace vgui2;
@@ -1016,19 +1016,19 @@ void Frame::OnCloseFrameButtonPressed()
 
 void Frame::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Close" ) )
+	if ( !stricmp( command, "Close" ) )
 	{
 		Close();
 	}
-	else if ( !strcasecmp( command, "CloseModal" ) )
+	else if ( !stricmp( command, "CloseModal" ) )
 	{
 		CloseModal();
 	}
-	else if ( !strcasecmp( command, "Minimize" ) )
+	else if ( !stricmp( command, "Minimize" ) )
 	{
 		OnMinimize();
 	}
-	else if ( !strcasecmp( command, "MinimizeToSysTray" ) )
+	else if ( !stricmp( command, "MinimizeToSysTray" ) )
 	{
 		OnMinimizeToSysTray();
 	}

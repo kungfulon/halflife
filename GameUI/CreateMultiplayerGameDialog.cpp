@@ -12,7 +12,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -22,7 +22,7 @@ CCreateMultiplayerGameDialog::CCreateMultiplayerGameDialog( Panel *parent )
 	SetHDProportional( true );
 	SetSize( GetProportionalScaledValue( 448 ), GetProportionalScaledValue( 460 ) );
 	m_bBotsEnabled = false;
-	if ( !strcasecmp( ModInfo().GetGameDescription(), "Condition Zero" ) ) m_bBotsEnabled = true;
+	if ( !stricmp( ModInfo().GetGameDescription(), "Condition Zero" ) ) m_bBotsEnabled = true;
 	SetCloseSound( "sound/UI/launch_dnmenu1.wav" );
 	g_pTaskbar->AddTask( GetVPanel() );
 	SetTitle( "#GameUI_CreateServer", true );
@@ -52,7 +52,7 @@ CCreateMultiplayerGameDialog::CCreateMultiplayerGameDialog( Panel *parent )
 		m_pBotSavedData->SetString( "bot_defer_to_human", "0" );
 		m_pBotSavedData->SetString( "bot_chatter", "normal" );
 	}
-	if ( !strcasecmp( ModInfo().GetGameDescription(), "Condition Zero" ) )
+	if ( !stricmp( ModInfo().GetGameDescription(), "Condition Zero" ) )
 	{
 		m_pBotPage = new CCreateMultiplayerGameBotPage( this, "BotPage", m_pBotSavedData );
 		AddPage( m_pBotPage, "#GameUI_CPUPlayerOptions" );
@@ -142,7 +142,7 @@ void CCreateMultiplayerGameDialog::OnOK()
 		engine->pfnClientCmd( "wait\nwait\n" );
 		for ( KeyValues *key = m_pBotSavedData->GetFirstSubKey(); key; key = key->GetNextKey() )
 		{
-			if ( !strcasecmp( key->GetName(), "map" ) ) continue;
+			if ( !stricmp( key->GetName(), "map" ) ) continue;
 			static char buffer[128];
 			if ( key->GetDataType() == KeyValues::TYPE_STRING ) sprintf( buffer, "%s \"%s\"\n", key->GetName(), key->GetString() );
 			else sprintf( buffer, "%s %d\n", key->GetName(), key->GetInt() );

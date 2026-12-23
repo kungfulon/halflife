@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -128,7 +129,7 @@ void CClientScoreBoardDialog::UpdateTeamInfo()
 		int j;
 		for ( j = 1; j <= m_iNumTeams; j++ )
 		{
-			if ( !strcasecmp( playerInfo.teamname, m_TeamInfo[j].name ) )
+			if ( !stricmp( playerInfo.teamname, m_TeamInfo[j].name ) )
 				break;
 		}
 		if ( j > m_iNumTeams )

@@ -16,7 +16,7 @@
 #include "shared_util.h"
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -152,7 +152,7 @@ void CCareerBaseBox::OnKeyCodeTyped( KeyCode code )
 
 void CCareerBaseBox::OnCommand( const char *command )
 {
-	if ( strcasecmp( command, "close" ) )
+	if ( stricmp( command, "close" ) )
 		PostActionSignal( new KeyValues( "Command", "command", command ) );
 	Frame::OnCommand( command );
 	Close();
@@ -256,7 +256,7 @@ void CCareerNewProfileBox::ShowWindow()
 
 void CCareerNewProfileBox::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Ok" ) )
+	if ( !stricmp( command, "Ok" ) )
 	{
 		m_pEntry->ApplyChanges( true );
 		CCareerBaseBox::OnCommand( "CreateProfile" );

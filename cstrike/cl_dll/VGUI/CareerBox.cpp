@@ -1,7 +1,7 @@
 #include <algorithm>
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "../../../common/stricmp.h"
 #include "hud.h"
 #include "cl_util.h"
 #include "cl_entity.h"
@@ -318,7 +318,7 @@ void CCareerBaseBox::OnCommand( const char *command )
 {
 	if ( !strncmp( command, "engine ", 7 ) )
 		gEngfuncs.pfnClientCmd( SharedVarArgs( "%s\n", command + 7 ) );
-	else if ( strcasecmp( command, "close" ) )
+	else if ( stricmp( command, "close" ) )
 		PostActionSignal( new KeyValues( "Command", "command", command ) );
 	Frame::OnCommand( command );
 	Close();
@@ -391,7 +391,7 @@ void CCareerTextEntryBox::SetCommand( const char *command )
 
 void CCareerTextEntryBox::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Ok" ) )
+	if ( !stricmp( command, "Ok" ) )
 	{
 		if ( m_callback )
 			m_callback( m_pEntry );
@@ -850,7 +850,7 @@ WeaponIdType CWeaponSelectBox::GetSelectedWeaponID()
 
 void CWeaponSelectBox::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "select_weapon" ) )
+	if ( !stricmp( command, "select_weapon" ) )
 	{
 		WeaponIdType weaponID = GetSelectedWeaponID();
 		BuyPresetWeapon weapon( weaponID );
@@ -860,7 +860,7 @@ void CWeaponSelectBox::OnCommand( const char *command )
 			m_pWeaponSet->m_primaryWeapon = weapon;
 		PopulateControls();
 	}
-	else if ( !strcasecmp( command, "popup_ok" ) )
+	else if ( !stricmp( command, "popup_ok" ) )
 	{
 		if ( !m_pClips )
 			return;
@@ -959,7 +959,7 @@ void CGrenadeSelectBox::OnControlChanged()
 
 void CGrenadeSelectBox::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "popup_ok" ) )
+	if ( !stricmp( command, "popup_ok" ) )
 	{
 		m_pWeaponSet->m_HEGrenade = m_pHEGrenade->GetActiveItem() != 0;
 		m_pWeaponSet->m_smokeGrenade = m_pSmokeGrenade->GetActiveItem() != 0;
@@ -1041,7 +1041,7 @@ void CEquipmentSelectBox::OnControlChanged()
 
 void CEquipmentSelectBox::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "popup_ok" ) )
+	if ( !stricmp( command, "popup_ok" ) )
 	{
 		m_pWeaponSet->m_armor = m_pKevlar->GetActiveItem() ? 100 : 0;
 		m_pWeaponSet->m_helmet = m_pWeaponSet->m_armor && m_pHelmet->GetActiveItem();

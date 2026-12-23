@@ -21,6 +21,7 @@
 #include "pmove.h"
 #include "pr_edict.h"
 #include "delta.h"
+#include "../common/stricmp.h"
 
 #ifdef HW_ENGINE
 #define clc_stringcmd 3
@@ -324,7 +325,7 @@ void Cvar_RegisterVariable( cvar_t *variable )
 	dummy->name = " ";
 	for ( v = dummy; ( n = v->next ) != NULL; v = n )
 	{
-		if ( strcasecmp( n->name, variable->name ) > 0 )
+		if ( stricmp( n->name, variable->name ) > 0 )
 		{
 			v->next = variable;
 			variable->next = n;

@@ -4,7 +4,7 @@
 #include <tier1/utlvector.h>
 #include <tier1/utlrbtree.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 #include <tier1/utlbuffer.h>
 
 class CKeyValuesSystem : public IKeyValuesSystem
@@ -106,7 +106,7 @@ HKeySymbol CKeyValuesSystem::GetSymbolForString( const char *name )
 	hash_item_t *item = &m_HashTable[hash];
 	for ( ;; )
 	{
-		if ( !strcasecmp( name, &m_Strings[item->stringIndex] ) )
+		if ( !stricmp( name, &m_Strings[item->stringIndex] ) )
 			return item->stringIndex;
 		i++;
 		if ( !item->next )

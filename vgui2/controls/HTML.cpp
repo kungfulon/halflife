@@ -17,6 +17,7 @@
 #include "vgui/Cursor.h"
 #include "html/ichromehtmlwrapper.h"
 #include <stdlib.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -796,28 +797,28 @@ void HTML::OnKillFocus()
 
 void HTML::OnCommand( const char *pchCommand )
 {
-	if ( !strcasecmp( pchCommand, "back" ) )
+	if ( !stricmp( pchCommand, "back" ) )
 		GoBack();
-	else if ( !strcasecmp( pchCommand, "forward" ) )
+	else if ( !stricmp( pchCommand, "forward" ) )
 		GoForward();
-	else if ( !strcasecmp( pchCommand, "reload" ) )
+	else if ( !stricmp( pchCommand, "reload" ) )
 		Refresh();
-	else if ( !strcasecmp( pchCommand, "stop" ) )
+	else if ( !stricmp( pchCommand, "stop" ) )
 		StopLoading();
-	else if ( !strcasecmp( pchCommand, "viewsource" ) )
+	else if ( !stricmp( pchCommand, "viewsource" ) )
 	{
 	}
-	else if ( !strcasecmp( pchCommand, "copy" ) )
+	else if ( !stricmp( pchCommand, "copy" ) )
 	{
 	}
-	else if ( !strcasecmp( pchCommand, "paste" ) )
+	else if ( !stricmp( pchCommand, "paste" ) )
 	{
 	}
-	else if ( !strcasecmp( pchCommand, "copyurl" ) )
+	else if ( !stricmp( pchCommand, "copyurl" ) )
 	{
 		system()->SetClipboardText( m_sCurrentURL.String(), strlen( m_sCurrentURL.String() ) );
 	}
-	else if ( !strcasecmp( pchCommand, "copylink" ) )
+	else if ( !stricmp( pchCommand, "copylink" ) )
 	{
 		int x, y;
 		m_pContextMenu->GetPos( x, y );
@@ -930,11 +931,11 @@ HTML::CHTMLFindBar::CHTMLFindBar( HTML *parent ) : EditablePanel( parent, "FindB
 
 void HTML::CHTMLFindBar::OnCommand( const char *pchCmd )
 {
-	if ( !strcasecmp( pchCmd, "close" ) )
+	if ( !stricmp( pchCmd, "close" ) )
 		m_pParent->HideFindDialog();
-	else if ( !strcasecmp( pchCmd, "previous" ) )
+	else if ( !stricmp( pchCmd, "previous" ) )
 		m_pParent->FindPrevious();
-	else if ( !strcasecmp( pchCmd, "next" ) )
+	else if ( !stricmp( pchCmd, "next" ) )
 		m_pParent->FindNext();
 	else
 		Panel::OnCommand( pchCmd );
@@ -999,13 +1000,13 @@ void HTML::BrowserNeedsPaint( int textureid, int wide, int tall, const unsigned 
 
 bool HTML::OnStartRequest( const char *url, const char *target, const char *pchPostData, bool bIsRedirect )
 {
-	if ( !url || !strcasecmp( url, "about:blank" ) )
+	if ( !url || !stricmp( url, "about:blank" ) )
 		return true;
 	HideFindDialog();
 	bool bURLHandled = false;
 	for ( int i = 0; i < m_CustomURLHandlers.Count(); i++ )
 	{
-		if ( !strncasecmp( m_CustomURLHandlers[i].url, url, strlen( m_CustomURLHandlers[i].url ) ) )
+		if ( !strnicmp( m_CustomURLHandlers[i].url, url, strlen( m_CustomURLHandlers[i].url ) ) )
 		{
 			Panel *targetPanel = m_CustomURLHandlers[i].hPanel;
 			if ( targetPanel )
@@ -1018,7 +1019,7 @@ bool HTML::OnStartRequest( const char *url, const char *target, const char *pchP
 	if ( bURLHandled )
 		return false;
 	if ( m_bNewWindowsOnly && bIsRedirect )
-		return target && ( !strcasecmp( target, "_blank" ) || !strcasecmp( target, "_new" ) );
+		return target && ( !stricmp( target, "_blank" ) || !stricmp( target, "_new" ) );
 	if ( target && !*target )
 	{
 		m_sCurrentURL = url;

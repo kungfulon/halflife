@@ -6,6 +6,7 @@
 #include "igameuifuncs.h"
 #include "FileSystem.h"
 #include <wchar.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -19,7 +20,7 @@ public:
 
 	virtual bool OnStartURL( const char *url, const char *target, bool first )
 	{
-		return strncasecmp( "steam://", url, 8 ) != 0;
+		return strnicmp( "steam://", url, 8 ) != 0;
 	}
 };
 
@@ -48,7 +49,7 @@ CClientMOTD::~CClientMOTD()
 
 void CClientMOTD::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "okay" ) )
+	if ( !stricmp( command, "okay" ) )
 	{
 		if ( filesystem()->FileExists( m_szTempFileName ) )
 			filesystem()->RemoveFile( m_szTempFileName, "GAMECONFIG" );

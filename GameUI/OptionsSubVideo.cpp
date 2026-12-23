@@ -10,6 +10,7 @@
 #include "vgui/KeyValues.h"
 #include <stdio.h>
 #include <string.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -79,7 +80,7 @@ void COptionsSubVideo::PrepareResolutionList( bool bDisallowBadResolutions )
 	m_pMode->DeleteAllItems();
 	char sz[256];
 	m_pRenderer->GetText( sz, sizeof( sz ) );
-	bool bSoftwareRenderer = !strcasecmp( sz, "software" );
+	bool bSoftwareRenderer = !stricmp( sz, "software" );
 	int selectedItemID = -1;
 	for ( int i = 0; i < count; ++i, ++plist )
 	{
@@ -140,7 +141,7 @@ void COptionsSubVideo::OnResetData()
 
 void COptionsSubVideo::SetCurrentRendererComboItem()
 {
-	switch ( strcasecmp( m_CurrentSettings.renderer, "software" ) )
+	switch ( stricmp( m_CurrentSettings.renderer, "software" ) )
 	{
 	case 0: m_iStartRenderer = 0; break;
 	default: m_iStartRenderer = 1; break;
@@ -208,9 +209,9 @@ void COptionsSubVideo::ApplyVidSettings( bool bForceRefresh )
 	{
 		char sz[256];
 		m_pRenderer->GetText( sz, sizeof( sz ) );
-		if ( !strcasecmp( sz, m_pszRenderNames[0] ) ) strcpy( m_CurrentSettings.renderer, "software" );
-		else if ( !strcasecmp( sz, m_pszRenderNames[1] ) ) strcpy( m_CurrentSettings.renderer, "gl" );
-		if ( !strcasecmp( m_CurrentSettings.renderer, m_OrigSettings.renderer ) && m_OrigSettings.bpp == 16 ) m_CurrentSettings.bpp = 16;
+		if ( !stricmp( sz, m_pszRenderNames[0] ) ) strcpy( m_CurrentSettings.renderer, "software" );
+		else if ( !stricmp( sz, m_pszRenderNames[1] ) ) strcpy( m_CurrentSettings.renderer, "gl" );
+		if ( !stricmp( m_CurrentSettings.renderer, m_OrigSettings.renderer ) && m_OrigSettings.bpp == 16 ) m_CurrentSettings.bpp = 16;
 	}
 	if ( m_pWindowed ) m_CurrentSettings.windowed = m_pWindowed->IsSelected();
 	if ( m_pVsync ) m_pVsync->ApplyChanges();

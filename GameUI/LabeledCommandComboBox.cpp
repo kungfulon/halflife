@@ -4,6 +4,7 @@
 #include "vgui/KeyValues.h"
 #include "EngineInterface.h"
 #include <string.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -91,7 +92,7 @@ void CLabeledCommandComboBox::OnTextChanged( const char *text )
 {
 	for ( int i = 0; i < m_Items.Count(); ++i )
 	{
-		if ( !strcasecmp( m_Items[i].name, text ) )
+		if ( !stricmp( m_Items[i].name, text ) )
 		{
 			m_iCurrentSelection = i;
 			break;

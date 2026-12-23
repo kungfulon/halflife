@@ -14,6 +14,7 @@
 #include <string.h>
 #include <wchar.h>
 #include <iconv.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -279,7 +280,7 @@ bool CLocalizedStringTable::AddFile( IFileSystem *fileSystem, const char *szFile
 			strncpy( language, pchLang, sizeof( language ) );
 		if ( language[0] || g_pSystem->GetRegistryString( "HKEY_CURRENT_USER\\Software\\Valve\\Steam\\Language", language, sizeof( language ) - 1 ) )
 		{
-			if ( strlen( language ) > 0 && strcasecmp( language, ENGLISH_STRING ) )
+			if ( strlen( language ) > 0 && stricmp( language, ENGLISH_STRING ) )
 			{
 				offs = langptr - szFileName;
 				strncpy( fileName, szFileName, offs );
@@ -351,7 +352,7 @@ bool CLocalizedStringTable::AddFile( IFileSystem *fileSystem, const char *szFile
 		char key[128];
 		Q_UCS2ToUTF8( keytoken, ( pchNewdata - data ) * sizeof( ucs2 ), key, sizeof( key ) );
 		data = pchNewdata;
-		if ( !strncasecmp( key, "//", 2 ) )
+		if ( !strnicmp( key, "//", 2 ) )
 		{
 			data = ReadToEndOfLine( data );
 			continue;
@@ -364,30 +365,30 @@ bool CLocalizedStringTable::AddFile( IFileSystem *fileSystem, const char *szFile
 
 		if ( state == STATE_BASE )
 		{
-			if ( !strcasecmp( key, "Language" ) )
+			if ( !stricmp( key, "Language" ) )
 			{
 				char value[2048];
 				Q_UCS2ToUTF8( valuetoken, sizeof( valuetoken ), value, sizeof( value ) );
 				strncpy( m_szLanguage, value, sizeof( m_szLanguage ) - 1 );
 			}
-			else if ( !strcasecmp( key, "Tokens" ) )
+			else if ( !stricmp( key, "Tokens" ) )
 			{
 				state = STATE_TOKENS;
 			}
-			else if ( !strcasecmp( key, "}" ) )
+			else if ( !stricmp( key, "}" ) )
 			{
 				break;
 			}
 		}
 		else if ( state == STATE_TOKENS )
 		{
-			if ( !strcasecmp( key, "}" ) )
+			if ( !stricmp( key, "}" ) )
 			{
 				state = STATE_BASE;
 				continue;
 			}
 
-			if ( !bEnglishFile && !strncasecmp( key, "[english]", 9 ) )
+			if ( !bEnglishFile && !strnicmp( key, "[english]", 9 ) )
 				continue;
 
 			wchar_t fullString[2049];
@@ -521,7 +522,7 @@ bool CLocalizedStringTable::SymLess( const CLocalizedStringTable::localizedstrin
 	const char *str2 = ( i2.nameIndex == INVALID_STRING_INDEX ) ?
 		g_LessCtx.m_pUserString : &g_LessCtx.m_pTable->m_Names[i2.nameIndex];
 
-	return strcasecmp( str1, str2 ) < 0;
+	return stricmp( str1, str2 ) < 0;
 }
 
 wchar_t *CLocalizedStringTable::Find( const char *pName )

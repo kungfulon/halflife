@@ -17,7 +17,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -236,7 +236,7 @@ void CGameConsoleDialog::RebuildCompletionList( const char *text )
 	unsigned int cmd;
 	for ( cmd = engine->GetFirstCmdFunctionHandle(); cmd; cmd = engine->GetNextCmdFunctionHandle( cmd ) )
 	{
-		if ( strncasecmp( text, engine->GetCmdFunctionName( cmd ), len ) )
+		if ( strnicmp( text, engine->GetCmdFunctionName( cmd ), len ) )
 			continue;
 		int node = m_CompletionList.AddToTail();
 		CompletionItem *item = &m_CompletionList[node];
@@ -248,7 +248,7 @@ void CGameConsoleDialog::RebuildCompletionList( const char *text )
 	cvar_t *cvar;
 	for ( cvar = engine->GetFirstCvarPtr(); cvar; cvar = cvar->next )
 	{
-		if ( strncasecmp( text, cvar->name, len ) )
+		if ( strnicmp( text, cvar->name, len ) )
 			continue;
 		int node = m_CompletionList.AddToTail();
 		CompletionItem *item = &m_CompletionList[node];
@@ -507,14 +507,14 @@ void CGameConsoleDialog::AddToHistory( const char *commandText, const char *extr
 		if ( !item )
 			continue;
 
-		if ( !strcasecmp( item->GetText(), command ) )
+		if ( !stricmp( item->GetText(), command ) )
 		{
 			// If either entry has an argument, both must have the same one.
 			if ( extra || item->GetExtra() )
 			{
 				if ( item->GetExtra() && extra )
 				{
-					if ( strcasecmp( item->GetExtra(), extra ) ) continue;
+					if ( stricmp( item->GetExtra(), extra ) ) continue;
 				}
 				else continue;
 			}
@@ -533,7 +533,7 @@ void CGameConsoleDialog::AddToHistory( const char *commandText, const char *extr
 
 void CGameConsoleDialog::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Submit" ) )
+	if ( !stricmp( command, "Submit" ) )
 	{
 		char szCommand[256];
 		m_pEntry->GetText( szCommand, sizeof( szCommand ) );

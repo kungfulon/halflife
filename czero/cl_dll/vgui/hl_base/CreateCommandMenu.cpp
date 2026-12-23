@@ -5,6 +5,7 @@
 #include "vgui_controls/Menu.h"
 #include "vgui_controls/MenuItem.h"
 #include <string.h>
+#include "../../../../common/stricmp.h"
 
 #include "hud.h"
 #include "vgui/KeyValues.h"
@@ -76,7 +77,7 @@ Menu *CreateCommandMenu( char *menuFile, int player_team, Panel *parent )
 			{
 				iToggle = 1;
 				pfile = gEngfuncs.COM_ParseFile( pfile, token );
-				bToggleState = !strncasecmp( token, "true", 4 );
+				bToggleState = !strnicmp( token, "true", 4 );
 				pfile = gEngfuncs.COM_ParseFile( pfile, token );
 			}
 			else

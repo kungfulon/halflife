@@ -12,6 +12,7 @@
 #include <sys/time.h>
 #include <utime.h>
 #include "SDL_assert.h"
+#include "../../common/stricmp.h"
 
 static bool s_bShowDiag;
 
@@ -167,7 +168,7 @@ static bool Descend( char *pPath, size_t nStartIdx, bool bAllowBasenameMismatch,
 		PATH_DIAG( "\t(%zu) comparing %s with %s\n", nLevel, pEntry->d_name, (const char *)CDirTrimmer( pszComponent, cbComponent ) );
 
 		// The exact spelling has already been tried above.
-		bool bMatches = !strcasecmp( CDirTrimmer( pszComponent, cbComponent ), pEntry->d_name ) &&
+		bool bMatches = !stricmp( CDirTrimmer( pszComponent, cbComponent ), pEntry->d_name ) &&
 			strcmp( CDirTrimmer( pszComponent, cbComponent ), pEntry->d_name );
 
 		if ( bMatches )
@@ -267,7 +268,7 @@ PathMod_t pathmatch( const char *pszIn, char **ppszOut, bool bAllowBasenameMisma
 			nSteamPathLen = strlen( pszSteamPath );
 		}
 
-		if ( !strncasecmp( pPath, pszSteamPath, nSteamPathLen ) )
+		if ( !strnicmp( pPath, pszSteamPath, nSteamPathLen ) )
 		{
 			memcpy( pPath, pszSteamPath, nSteamPathLen );
 			// The original assumes a nonempty Steam content path here.

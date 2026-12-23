@@ -16,6 +16,7 @@
 #include "net_chan.h"
 #include "info.h"
 #include "bzlib.h"
+#include "../common/stricmp.h"
 
 extern cvar_t scr_downloading;
 #ifdef HW_ENGINE
@@ -1137,7 +1138,7 @@ qboolean Netchan_CopyFileFragments( netchan_t *chan )
 	filename[sizeof( filename ) - 1] = 0;
 	Q_strncpy( compressor, MSG_ReadString(), sizeof( compressor ) - 1 );
 	compressor[sizeof( compressor ) - 1] = 0;
-	if ( !strcasecmp( compressor, "bz2" ) )
+	if ( !stricmp( compressor, "bz2" ) )
 		bCompressed = true;
 	uncompressedSize = MSG_ReadLong();
 

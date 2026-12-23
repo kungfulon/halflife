@@ -34,7 +34,7 @@
 #include "vgui_controls/Controls.h"
 #include <algorithm>
 #include <stdio.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -445,7 +445,7 @@ public:
 	}
 	virtual void OnCommand( const char *command )
 	{
-		if ( !strcasecmp( command, "Open" ) )
+		if ( !stricmp( command, "Open" ) )
 		{
 			MoveToFront();
 			RequestFocus( 0 );
@@ -999,55 +999,55 @@ void CTaskbar::OnHide()
 
 void CTaskbar::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "OpenGameMenu" ) )
+	if ( !stricmp( command, "OpenGameMenu" ) )
 	{
 		if ( m_pGameMenu ) PostMessage( m_pGameMenu, new KeyValues( "Command", "command", "Open" ), 0.0f );
 	}
-	else if ( !strcasecmp( command, "OpenPlatformMenu" ) )
+	else if ( !stricmp( command, "OpenPlatformMenu" ) )
 	{
 		if ( m_pPlatformMenu && m_bShowPlatformMenu ) PostMessage( m_pPlatformMenu, new KeyValues( "Command", "command", "Open" ), 0.0f );
 	}
-	else if ( !strcasecmp( command, "OpenPlayerListDialog" ) ) OnOpenPlayerListDialog();
-	else if ( !strcasecmp( command, "OpenNewGameDialog" ) ) OnOpenNewGameDialog();
-	else if ( !strcasecmp( command, "OpenLoadGameDialog" ) ) OnOpenLoadGameDialog();
-	else if ( !strcasecmp( command, "OpenSaveGameDialog" ) ) OnOpenSaveGameDialog();
-	else if ( !strcasecmp( command, "OpenOptionsDialog" ) ) OnOpenOptionsDialog();
-	else if ( !strcasecmp( command, "OpenServerBrowser" ) ) OnOpenServerBrowser();
-	else if ( !strcasecmp( command, "OpenLoadDemoDialog" ) ) OnOpenDemoDialog();
-	else if ( !strcasecmp( command, "OpenCreateMultiplayerGameDialog" ) ) OnOpenCreateMultiplayerGameDialog();
-	else if ( !strcasecmp( command, "OpenNewCareerNameDialog" ) )
+	else if ( !stricmp( command, "OpenPlayerListDialog" ) ) OnOpenPlayerListDialog();
+	else if ( !stricmp( command, "OpenNewGameDialog" ) ) OnOpenNewGameDialog();
+	else if ( !stricmp( command, "OpenLoadGameDialog" ) ) OnOpenLoadGameDialog();
+	else if ( !stricmp( command, "OpenSaveGameDialog" ) ) OnOpenSaveGameDialog();
+	else if ( !stricmp( command, "OpenOptionsDialog" ) ) OnOpenOptionsDialog();
+	else if ( !stricmp( command, "OpenServerBrowser" ) ) OnOpenServerBrowser();
+	else if ( !stricmp( command, "OpenLoadDemoDialog" ) ) OnOpenDemoDialog();
+	else if ( !stricmp( command, "OpenCreateMultiplayerGameDialog" ) ) OnOpenCreateMultiplayerGameDialog();
+	else if ( !stricmp( command, "OpenNewCareerNameDialog" ) )
 	{
-		if ( !strcasecmp( ModInfo().GetGameDescription(), "Condition Zero" ) ) OnOpenNewCareerNameDialog();
+		if ( !stricmp( ModInfo().GetGameDescription(), "Condition Zero" ) ) OnOpenNewCareerNameDialog();
 	}
-	else if ( !strcasecmp( command, "OpenPlayOnLineDialog" ) )
+	else if ( !stricmp( command, "OpenPlayOnLineDialog" ) )
 	{
 		QueryBox *box = new QueryBox( "#CZero_PlayOnLine", "#CZero_PlayOnLineText", NULL );
 		box->AddActionSignalTarget( this );
 		box->SetOKCommand( new KeyValues( "Command", "command", "QuitToPlayOnLine" ) );
 		box->DoModal( NULL );
 	}
-	else if ( !strncasecmp( command, "OpenCareerMapDialog", 19 ) )
+	else if ( !strnicmp( command, "OpenCareerMapDialog", 19 ) )
 	{
-		if ( !strcasecmp( ModInfo().GetGameDescription(), "Condition Zero" ) ) OnOpenCareerMapDialog( !strcasecmp( command, "OpenCareerMapDialog 1" ) );
+		if ( !stricmp( ModInfo().GetGameDescription(), "Condition Zero" ) ) OnOpenCareerMapDialog( !stricmp( command, "OpenCareerMapDialog 1" ) );
 	}
-	else if ( !strcasecmp( command, "OpenCareerBotDialog" ) )
+	else if ( !stricmp( command, "OpenCareerBotDialog" ) )
 	{
-		if ( !strcasecmp( ModInfo().GetGameDescription(), "Condition Zero" ) ) OnOpenCareerBotDialog();
+		if ( !stricmp( ModInfo().GetGameDescription(), "Condition Zero" ) ) OnOpenCareerBotDialog();
 	}
-	else if ( !strcasecmp( command, "OpenCreateCareerGameDialog" ) )
+	else if ( !stricmp( command, "OpenCreateCareerGameDialog" ) )
 	{
-		if ( !strcasecmp( ModInfo().GetGameDescription(), "Condition Zero" ) ) OnOpenCreateCareerGameDialog();
+		if ( !stricmp( ModInfo().GetGameDescription(), "Condition Zero" ) ) OnOpenCreateCareerGameDialog();
 	}
-	else if ( !strcasecmp( command, "OpenChangeGameDialog" ) ) OnOpenChangeGameDialog();
-	else if ( !strcasecmp( command, "Quit" ) ) OnOpenQuitConfirmationDialog();
-	else if ( !strcasecmp( command, "QuitNoConfirm" ) )
+	else if ( !stricmp( command, "OpenChangeGameDialog" ) ) OnOpenChangeGameDialog();
+	else if ( !stricmp( command, "Quit" ) ) OnOpenQuitConfirmationDialog();
+	else if ( !stricmp( command, "QuitNoConfirm" ) )
 	{
 		if ( TheCareerGame && TheCareerGame->IsPlayingMatch() ) TheCareerGame->StopMatch( 0, 0 );
 		engine->pfnClientCmd( "quit\n" );
 		SetVisible( false );
 		surface()->RestrictPaintToSinglePanel( GetVPanel() );
 	}
-	else if ( !strcasecmp( command, "QuitToPlayOnLine" ) )
+	else if ( !stricmp( command, "QuitToPlayOnLine" ) )
 	{
 		if ( TheCareerGame && TheCareerGame->IsPlayingMatch() ) TheCareerGame->StopMatch( 0, 0 );
 		engine->pfnClientCmd( "quit\n" );
@@ -1055,11 +1055,11 @@ void CTaskbar::OnCommand( const char *command )
 		surface()->RestrictPaintToSinglePanel( GetVPanel() );
 		system()->ShellExecute( "open", "steaminstall.exe" );
 	}
-	else if ( !strcasecmp( command, "ResumeGame" ) )
+	else if ( !stricmp( command, "ResumeGame" ) )
 	{
 		if ( baseuifuncs ) baseuifuncs->HideGameUI();
 	}
-	else if ( !strcasecmp( command, "Surrender" ) )
+	else if ( !stricmp( command, "Surrender" ) )
 	{
 		QueryBox *box = new QueryBox( "#Career_Surrender", "#GameUI_QuitConfirmationText", this );
 		box->SetProportional( false );
@@ -1068,12 +1068,12 @@ void CTaskbar::OnCommand( const char *command )
 		box->SetScheme( "TrackerScheme" );
 		box->DoModal( NULL );
 	}
-	else if ( !strcasecmp( command, "ReallySurrender" ) )
+	else if ( !stricmp( command, "ReallySurrender" ) )
 	{
 		engine->pfnClientCmd( "disconnect\n" );
 		TheCareerGame->OnRoundEndMenuClose( false );
 	}
-	else if ( !strcasecmp( command, "EndRound" ) )
+	else if ( !stricmp( command, "EndRound" ) )
 	{
 		QueryBox *box = new QueryBox( "#Career_EndRound", "#Career_EndRoundText", this );
 		box->SetProportional( false );
@@ -1082,9 +1082,9 @@ void CTaskbar::OnCommand( const char *command )
 		box->SetScheme( "TrackerScheme" );
 		box->DoModal( NULL );
 	}
-	else if ( !strcasecmp( command, "Disconnect" ) ) engine->pfnClientCmd( "disconnect\n" );
-	else if ( !strcasecmp( command, "ReleaseModalWindow" ) ) surface()->RestrictPaintToSinglePanel( 0 );
-	else if ( !strcasecmp( command, "RestartCareer" ) )
+	else if ( !stricmp( command, "Disconnect" ) ) engine->pfnClientCmd( "disconnect\n" );
+	else if ( !stricmp( command, "ReleaseModalWindow" ) ) surface()->RestrictPaintToSinglePanel( 0 );
+	else if ( !stricmp( command, "RestartCareer" ) )
 	{
 		TheCareerGame->StopMatch( 0, 0 );
 		surface()->RestrictPaintToSinglePanel( 0 );

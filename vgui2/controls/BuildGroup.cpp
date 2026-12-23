@@ -12,7 +12,7 @@
 #include "vgui/ISurface.h"
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -656,7 +656,7 @@ void BuildGroup::ApplySettings( KeyValues *resourceData )
 				i--;
 				continue;
 			}
-			if ( !strcasecmp( panel->GetName(), controlKeys->GetName() ) )
+			if ( !stricmp( panel->GetName(), controlKeys->GetName() ) )
 			{
 				panel->ApplySettings( controlKeys );
 				bFound = true;
@@ -738,7 +738,7 @@ Panel *BuildGroup::FieldNameTaken( const char *fieldName )
 	for ( int i = 0; i < _panelDar.Count(); i++ )
 	{
 		Panel *panel = _panelDar[i].Get();
-		if ( panel && panel->GetName() && !strcasecmp( panel->GetName(), fieldName ) )
+		if ( panel && panel->GetName() && !stricmp( panel->GetName(), fieldName ) )
 		{
 			return panel;
 		}
@@ -769,7 +769,7 @@ void BuildGroup::GetSettings( KeyValues *resourceData )
 		}
 		if ( isRuler )
 			continue;
-		if ( !strcasecmp( panel->GetName(), "BuildDialog" ) )
+		if ( !stricmp( panel->GetName(), "BuildDialog" ) )
 			continue;
 		if ( panel->GetName() && *panel->GetName() )
 		{

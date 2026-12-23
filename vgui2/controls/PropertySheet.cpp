@@ -8,7 +8,7 @@
 #include "vgui/IVGui.h"
 #include "vgui/KeyValues.h"
 #include <string.h>
-#include <strings.h>
+#include "../../common/stricmp.h"
 #include <wchar.h>
 #include <algorithm>
 
@@ -321,7 +321,7 @@ void PropertySheet::EnDisPage( const char *title, bool state )
 		if ( _showTabs )
 		{
 			_pageTabs[i]->GetText( tmp, sizeof( tmp ) );
-			if ( !strncasecmp( title, tmp, strlen( tmp ) ) ) _pageTabs[i]->SetEnabled( state );
+			if ( !strnicmp( title, tmp, strlen( tmp ) ) ) _pageTabs[i]->SetEnabled( state );
 		}
 		else
 			_combo->SetItemEnabled( title, state );
@@ -446,7 +446,7 @@ void PropertySheet::RequestFocus( int direction )
 
 void PropertySheet::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Close" ) && GetVParent() )
+	if ( !stricmp( command, "Close" ) && GetVParent() )
 		CallParentFunction( new KeyValues( "Command", "command", command ) );
 }
 

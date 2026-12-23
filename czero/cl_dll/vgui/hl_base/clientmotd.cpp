@@ -7,6 +7,7 @@
 #include "igameuifuncs.h"
 #include "FileSystem.h"
 #include <wchar.h>
+#include "../../../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -37,7 +38,7 @@ CClientMOTD::~CClientMOTD()
 
 void CClientMOTD::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "okay" ) )
+	if ( !stricmp( command, "okay" ) )
 	{
 		if ( filesystem()->FileExists( m_szTempFileName ) )
 			filesystem()->RemoveFile( m_szTempFileName, "GAME" );

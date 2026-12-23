@@ -9,7 +9,7 @@
 #include "BaseUI/IBaseUI.h"
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -48,7 +48,7 @@ CSaveGameDialog::~CSaveGameDialog() {}
 
 void CSaveGameDialog::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Save" ) )
+	if ( !stricmp( command, "Save" ) )
 	{
 		KeyValues *item = m_pGameList->GetItem( m_pGameList->GetSelectedItem( 0 ) );
 		if ( item )
@@ -112,7 +112,7 @@ int SaveReadNameAndComment( FileHandle_t f, char *name, char *comment )
 		}
 	}
 	pFieldName = pTokenList[((short *)pData)[1]];
-	if ( strcasecmp( pFieldName, "GameHeader" ) )
+	if ( stricmp( pFieldName, "GameHeader" ) )
 	{
 		// The original mismatched-header branch leaks the token list.
 		delete[] pSaveData;
@@ -125,8 +125,8 @@ int SaveReadNameAndComment( FileHandle_t f, char *name, char *comment )
 		nFieldSize = *(short *)pData;
 		pFieldName = pTokenList[((short *)pData)[1]];
 		pData += 4;
-		if ( !strcasecmp( pFieldName, "comment" ) ) strncpy( comment, pData, nFieldSize );
-		else if ( !strcasecmp( pFieldName, "mapName" ) ) strncpy( name, pData, nFieldSize );
+		if ( !stricmp( pFieldName, "comment" ) ) strncpy( comment, pData, nFieldSize );
+		else if ( !stricmp( pFieldName, "mapName" ) ) strncpy( name, pData, nFieldSize );
 		pData += nFieldSize;
 	}
 	delete[] pTokenList;
@@ -193,7 +193,7 @@ void CSaveGameDialog::ScanSavedGames()
 	const char *pFileName = filesystem()->FindFirst( szDirectory, &handle, "GAMECONFIG" );
 	while ( pFileName )
 	{
-		if ( !strncasecmp( pFileName, "HLSave", 6 ) )
+		if ( !strnicmp( pFileName, "HLSave", 6 ) )
 		{
 			pFileName = filesystem()->FindNext( handle );
 			continue;

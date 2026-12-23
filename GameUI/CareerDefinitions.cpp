@@ -2,7 +2,7 @@
 #include "bot/bot_profile.h"
 #include <wchar.h>
 #include "shared_util.h"
-#include <strings.h>
+#include "../common/stricmp.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include "CareerGameTasks.h"
@@ -245,7 +245,7 @@ bool CareerDefinition::Init( const char *careerName )
 	m_isCT = true;
 	m_careerName = CloneString( careerName );
 	char szFileName[4096];
-	if ( !strcasecmp( careerName, "TurtleRockCounterTerrorist" ) )
+	if ( !stricmp( careerName, "TurtleRockCounterTerrorist" ) )
 		m_saveDir = CloneString( "Save" );
 	else
 	{
@@ -262,7 +262,7 @@ bool CareerDefinition::Init( const char *careerName )
 		m_asciiTitle = CloneString( overview->GetString( "GameName", overview->GetString( "Title", "<unknown>" ) ) );
 		m_description = CloneWString( overview->GetWString( "Description", L"" ) );
 		m_url = CloneString( overview->GetString( "URL", "" ) );
-		m_isCT = !strcasecmp( "CT", overview->GetString( "Team", "CT" ) );
+		m_isCT = !stricmp( "CT", overview->GetString( "Team", "CT" ) );
 		m_versionString = CloneString( overview->GetString( "Version", "1" ) );
 
 		m_bgStartColor = overview->GetColor( "BGColor1" );
@@ -369,7 +369,7 @@ CareerDefinition *CareerDefinitionManager::GetCareerDefinition( const char *care
 {
 	for ( int i = 0; i < m_careers.GetCount(); ++i )
 	{
-		if ( !strcasecmp( careerName, m_careers[i]->GetCareerName() ) )
+		if ( !stricmp( careerName, m_careers[i]->GetCareerName() ) )
 			return m_careers[i];
 	}
 	return NULL;

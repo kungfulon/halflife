@@ -25,7 +25,7 @@
 #include "vgui/ISystem.h"
 #include "vgui/KeyValues.h"
 #include <string.h>
-#include <strings.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -415,12 +415,12 @@ void EditablePanel::OnClose()
 
 bool EditablePanel::RequestInfo( KeyValues *data )
 {
-	if ( !strcasecmp( data->GetName(), "BuildDialog" ) )
+	if ( !stricmp( data->GetName(), "BuildDialog" ) )
 	{
 		data->SetPtr( "PanelPtr", new BuildModeDialog( (BuildGroup *)data->GetPtr( "BuildGroupPtr" ) ) );
 		return true;
 	}
-	if ( !strcasecmp( data->GetName(), "ControlFactory" ) )
+	if ( !stricmp( data->GetName(), "ControlFactory" ) )
 	{
 		Panel *newPanel = CreateControlByName( data->GetString( "ControlName", "" ) );
 		if ( newPanel )
@@ -659,45 +659,45 @@ KeyValues *EditablePanel::GetDialogVariables()
 
 Panel *EditablePanel::CreateControlByName( const char *controlName )
 {
-	if ( !strcasecmp( controlName, "Label" ) )
+	if ( !stricmp( controlName, "Label" ) )
 		return new Label( NULL, NULL, "Label" );
-	if ( !strcasecmp( controlName, "Button" ) )
+	if ( !stricmp( controlName, "Button" ) )
 		return new Button( NULL, NULL, "Button" );
-	if ( !strcasecmp( controlName, "CheckButton" ) )
+	if ( !stricmp( controlName, "CheckButton" ) )
 		return new CheckButton( NULL, NULL, "CheckButton" );
-	if ( !strcasecmp( controlName, "ComboBox" ) )
+	if ( !stricmp( controlName, "ComboBox" ) )
 		return new ComboBox( NULL, NULL, 5, true );
-	if ( !strcasecmp( controlName, "Menu" ) )
+	if ( !stricmp( controlName, "Menu" ) )
 		return new Menu( NULL, "Menu" );
-	if ( !strcasecmp( controlName, "MenuItem" ) )
+	if ( !stricmp( controlName, "MenuItem" ) )
 		return new MenuItem( NULL, NULL, "MenuItem", NULL, false );
-	if ( !strcasecmp( controlName, "MessageBox" ) )
+	if ( !stricmp( controlName, "MessageBox" ) )
 		return new MessageBox( "MessageBox", "MessageBoxText", NULL );
-	if ( !strcasecmp( controlName, "ProgressBar" ) )
+	if ( !stricmp( controlName, "ProgressBar" ) )
 		return new ProgressBar( NULL, NULL );
-	if ( !strcasecmp( controlName, "RadioButton" ) )
+	if ( !stricmp( controlName, "RadioButton" ) )
 		return new RadioButton( NULL, NULL, "RadioButton" );
-	if ( !strcasecmp( controlName, "ScrollBar" ) )
+	if ( !stricmp( controlName, "ScrollBar" ) )
 		return new ScrollBar( NULL, NULL, false );
-	if ( !strcasecmp( controlName, "TextEntry" ) )
+	if ( !stricmp( controlName, "TextEntry" ) )
 		return new TextEntry( NULL, NULL );
-	if ( !strcasecmp( controlName, "RichText" ) )
+	if ( !stricmp( controlName, "RichText" ) )
 		return new RichText( NULL, NULL, true );
-	if ( !strcasecmp( controlName, "ToggleButton" ) )
+	if ( !stricmp( controlName, "ToggleButton" ) )
 		return new ToggleButton( NULL, NULL, "ToggleButton" );
-	if ( !strcasecmp( controlName, "ImagePanel" ) )
+	if ( !stricmp( controlName, "ImagePanel" ) )
 		return new ImagePanel( NULL, "ResourceImagePanel" );
-	if ( !strcasecmp( controlName, "AnimatingImagePanel" ) )
+	if ( !stricmp( controlName, "AnimatingImagePanel" ) )
 		return new AnimatingImagePanel( NULL, NULL );
-	if ( !strcasecmp( controlName, "Panel" ) )
+	if ( !stricmp( controlName, "Panel" ) )
 		return new Panel( NULL, NULL );
-	if ( !strcasecmp( controlName, "Divider" ) )
+	if ( !stricmp( controlName, "Divider" ) )
 		return new Divider( NULL, "Divider" );
-	if ( !strcasecmp( controlName, "URLLabel" ) )
+	if ( !stricmp( controlName, "URLLabel" ) )
 		return new URLLabel( NULL, NULL, "URLLabel", NULL );
-	if ( !strcasecmp( controlName, "EditablePanel" ) )
+	if ( !stricmp( controlName, "EditablePanel" ) )
 		return new EditablePanel( NULL, NULL );
-	if ( !strcasecmp( controlName, "BitmapImagePanel" ) )
+	if ( !stricmp( controlName, "BitmapImagePanel" ) )
 		return new CBitmapImagePanel( NULL, "BitmapImagePanel", NULL );
 	return NULL;
 }

@@ -16,6 +16,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -42,7 +43,7 @@ CWorldMap::~CWorldMap()
 
 Panel *CWorldMap::CreateControlByName( const char *controlName )
 {
-	if ( !strcasecmp( "MissionButton", controlName ) )
+	if ( !stricmp( "MissionButton", controlName ) )
 	{
 		ClassHelperPanel *classPanel = new ClassHelperPanel( this, NULL );
 		classPanel->SetVisible( false );
@@ -292,7 +293,7 @@ void CWorldMap::OnCommand( const char *buttonCommand )
 		map = colon + 1;
 	}
 
-	if ( !strcasecmp( buttonCommand, "resume" ) || ( curMap && strstr( curMap, buttonCommand ) ) )
+	if ( !stricmp( buttonCommand, "resume" ) || ( curMap && strstr( curMap, buttonCommand ) ) )
 		snprintf( command, sizeof( command ), "unpause\n" );
 	// Inferred cold path for selection from the mission list.
 	else if ( HLSDK_UNLIKELY( map != NULL ) && mission )
@@ -310,7 +311,7 @@ void CWorldMap::Open()
 	Button *resumeButton = dynamic_cast<Button *>( FindChildByName( "Resume", false ) );
 	if ( resumeButton )
 	{
-		if ( !strcasecmp( gEngfuncs.pfnGetLevelName(), "maps/cz_worldmap.bsp" ) )
+		if ( !stricmp( gEngfuncs.pfnGetLevelName(), "maps/cz_worldmap.bsp" ) )
 			resumeButton->SetEnabled( false );
 		else
 			resumeButton->SetEnabled( true );

@@ -10,7 +10,7 @@
 #include "vgui/KeyValues.h"
 #include <wctype.h>
 #include <string.h>
-#include <strings.h>
+#include "../../common/stricmp.h"
 #include <stdio.h>
 #include <algorithm>
 
@@ -517,7 +517,7 @@ TextImage *Label::GetTextImage()
 
 bool Label::RequestInfo( KeyValues *outputData )
 {
-	if ( !strcasecmp( outputData->GetName(), "GetText" ) )
+	if ( !stricmp( outputData->GetName(), "GetText" ) )
 	{
 		wchar_t wbuf[256];
 		_textImage->GetText( wbuf, 255 );
@@ -704,7 +704,7 @@ void Label::GetSettings( KeyValues *outResourceData )
 	Panel::GetSettings( outResourceData );
 	char buf[256];
 	_textImage->GetUnlocalizedText( buf, 255 );
-	if ( !strncasecmp( buf, "#var_", 5 ) )
+	if ( !strnicmp( buf, "#var_", 5 ) )
 	{
 		outResourceData->SetString( "labelText", buf + 5 );
 	}
@@ -762,39 +762,39 @@ void Label::ApplySettings( KeyValues *inResourceData )
 	}
 	const char *alignmentString = inResourceData->GetString( "textAlignment", "" );
 	int align = -1;
-	if ( !strcasecmp( alignmentString, "north-west" ) )
+	if ( !stricmp( alignmentString, "north-west" ) )
 	{
 		align = a_northwest;
 	}
-	else if ( !strcasecmp( alignmentString, "north" ) )
+	else if ( !stricmp( alignmentString, "north" ) )
 	{
 		align = a_north;
 	}
-	else if ( !strcasecmp( alignmentString, "north-east" ) )
+	else if ( !stricmp( alignmentString, "north-east" ) )
 	{
 		align = a_northeast;
 	}
-	else if ( !strcasecmp( alignmentString, "west" ) )
+	else if ( !stricmp( alignmentString, "west" ) )
 	{
 		align = a_west;
 	}
-	else if ( !strcasecmp( alignmentString, "center" ) )
+	else if ( !stricmp( alignmentString, "center" ) )
 	{
 		align = a_center;
 	}
-	else if ( !strcasecmp( alignmentString, "east" ) )
+	else if ( !stricmp( alignmentString, "east" ) )
 	{
 		align = a_east;
 	}
-	else if ( !strcasecmp( alignmentString, "south-west" ) )
+	else if ( !stricmp( alignmentString, "south-west" ) )
 	{
 		align = a_southwest;
 	}
-	else if ( !strcasecmp( alignmentString, "south" ) )
+	else if ( !stricmp( alignmentString, "south" ) )
 	{
 		align = a_south;
 	}
-	else if ( !strcasecmp( alignmentString, "south-east" ) )
+	else if ( !stricmp( alignmentString, "south-east" ) )
 	{
 		align = a_southeast;
 	}

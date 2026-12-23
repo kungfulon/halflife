@@ -1,4 +1,5 @@
 #include "quakedef.h"
+#include "../common/stricmp.h"
 
 enum sequenceModifierType
 {
@@ -757,7 +758,7 @@ sentenceGroupEntry_s *Sequence_FindSentenceGroup( const char *groupName )
 	sentenceGroupEntry_s *groupEntry;
 	for ( groupEntry = g_sentenceGroupList; groupEntry; groupEntry = groupEntry->nextEntry )
 	{
-		if ( !strcasecmp( groupEntry->groupName, groupName ) )
+		if ( !stricmp( groupEntry->groupName, groupName ) )
 			return groupEntry;
 	}
 	return NULL;
@@ -895,7 +896,7 @@ char Sequence_ParseGlobalDataBlock( void )
 {
 	char token[256];
 	Sequence_GetNameValueString( token, sizeof( token ) );
-	if ( !strcasecmp( token, "Sentences" ) )
+	if ( !stricmp( token, "Sentences" ) )
 		return Sequence_ParseSentenceBlock();
 	Sys_Error( "Syntax error in file %s.seq on line %d: found global data block symbol '!' with unknown data type \"%s\"", g_sequenceParseFileName, g_lineNum, token );
 	return 0;
@@ -976,7 +977,7 @@ qboolean Sequence_ExpandGosubsForEntry( sequenceEntry_s *entry )
 		{
 			sequenceEntry_s *gosubEntry;
 			sequenceCommandLine_s *copyList, *scan;
-			if ( !strcasecmp( cmd->clientMessage.pName, entry->entryName ) )
+			if ( !stricmp( cmd->clientMessage.pName, entry->entryName ) )
 				Sys_Error( "Error in %s.seq: entry \"%s\" gosubs itself!\n", entry->fileName, entry->entryName );
 
 			gosubEntry = Sequence_GetEntryForName( cmd->clientMessage.pName );

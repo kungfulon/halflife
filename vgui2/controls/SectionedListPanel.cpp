@@ -11,7 +11,7 @@
 #include "vgui/ILocalize.h"
 #include "vgui/KeyValues.h"
 #include <string.h>
-#include <strings.h>
+#include "../../common/stricmp.h"
 #include <wchar.h>
 
 namespace vgui2
@@ -682,7 +682,7 @@ bool SectionedListPanel::ModifyColumn( int sectionID, const char *columnName, co
 	int columnIndex;
 	for ( columnIndex = 0; columnIndex < section.m_Columns.Count(); ++columnIndex )
 	{
-		if ( !strcasecmp( section.m_Columns[columnIndex].m_szColumnName, columnName ) ) break;
+		if ( !stricmp( section.m_Columns[columnIndex].m_szColumnName, columnName ) ) break;
 	}
 	if ( !section.m_Columns.IsValidIndex( columnIndex ) ) return false;
 	column_t &column = section.m_Columns[columnIndex];

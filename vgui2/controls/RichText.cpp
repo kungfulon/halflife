@@ -10,7 +10,7 @@
 #include "vgui/KeyValues.h"
 #include "vgui/Cursor.h"
 #include <stdio.h>
-#include <strings.h>
+#include "../../common/stricmp.h"
 #include <wctype.h>
 #include <wchar.h>
 #include <alloca.h>
@@ -1159,7 +1159,7 @@ void RichText::OnSliderMoved()
 
 bool RichText::RequestInfo( KeyValues *outputData )
 {
-	if ( !strcasecmp( outputData->GetName(), "GetText" ) )
+	if ( !stricmp( outputData->GetName(), "GetText" ) )
 	{
 		wchar_t wbuf[512];
 		GetText( 0, wbuf, sizeof( wbuf ) );
@@ -1292,7 +1292,7 @@ int RichText::ParseTextStringForUrls( const char *text, int startPos, char *resu
 	{
 		bool bURLFound = false;
 
-		if ( !strncasecmp( text + i, "www.", 4 ) )
+		if ( !strnicmp( text + i, "www.", 4 ) )
 		{
 			// The original scan tests the pointer, even after a NUL.
 			bool bPeriodFound = false;
@@ -1311,19 +1311,19 @@ int RichText::ParseTextStringForUrls( const char *text, int startPos, char *resu
 				bURLFound = true;
 			}
 		}
-		else if ( !strncasecmp( text + i, "http://", 7 ) )
+		else if ( !strnicmp( text + i, "http://", 7 ) )
 		{
 			bURLFound = true;
 		}
-		else if ( !strncasecmp( text + i, "ftp://", 6 ) )
+		else if ( !strnicmp( text + i, "ftp://", 6 ) )
 		{
 			bURLFound = true;
 		}
-		else if ( !strncasecmp( text + i, "mailto:", 7 ) )
+		else if ( !strnicmp( text + i, "mailto:", 7 ) )
 		{
 			bURLFound = true;
 		}
-		else if ( m_bTrustInput && !strncasecmp( text + i, "\\\\", 2 ) )
+		else if ( m_bTrustInput && !strnicmp( text + i, "\\\\", 2 ) )
 		{
 			bURLFound = true;
 		}

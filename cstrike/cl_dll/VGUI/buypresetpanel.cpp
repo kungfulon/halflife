@@ -1,4 +1,4 @@
-#include <strings.h>
+#include "../../../common/stricmp.h"
 #include "hud.h"
 #include "cl_util.h"
 #include "WeaponSetLabel.h"
@@ -98,7 +98,7 @@ void BuyPresetEditPanel::SetText( const wchar_t *text )
 
 void BuyPresetEditPanel::OnCommand( const char *command )
 {
-	if ( strcasecmp( command, "close" ) )
+	if ( stricmp( command, "close" ) )
 	{
 		PostActionSignal( new KeyValues( "Command", "command", SharedVarArgs( "%s %d", command, m_fallbackIndex ) ) );
 	}
@@ -115,7 +115,7 @@ void BuyPresetEditPanel::ApplySchemeSettings( IScheme *pScheme )
 		Panel *child = GetChild( i );
 		if ( !child )
 			continue;
-		if ( !strcasecmp( "button", child->GetClassName() ) )
+		if ( !stricmp( "button", child->GetClassName() ) )
 		{
 			Button *pButton = dynamic_cast<Button *>( child );
 			if ( pButton )
@@ -136,7 +136,7 @@ void BuyPresetEditPanel::ApplySchemeSettings( IScheme *pScheme )
 		if ( !pPanel )
 			continue;
 		pPanel->SetBorder( pBorder );
-		if ( !strcasecmp( "button", pPanel->GetClassName() ) )
+		if ( !stricmp( "button", pPanel->GetClassName() ) )
 		{
 			Button *pButton = dynamic_cast<Button *>( pPanel );
 			if ( pButton )

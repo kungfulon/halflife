@@ -5,6 +5,7 @@
 #include "vgui_controls/Controls.h"
 #include "vgui/KeyValues.h"
 #include "vgui/IVGui.h"
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -413,7 +414,7 @@ void WizardPanel::OnCancelButton()
 
 void WizardPanel::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Cancel" ) )
+	if ( !stricmp( command, "Cancel" ) )
 	{
 		if ( _cancelButton->IsEnabled() )
 			_cancelButton->DoClick();

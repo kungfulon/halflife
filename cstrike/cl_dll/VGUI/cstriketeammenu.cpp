@@ -4,6 +4,7 @@
 #include "cstriketeammenu.h"
 #include "vgui_controls/Button.h"
 #include "game_controls/iviewport.h"
+#include "../../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -47,15 +48,15 @@ void CCSTeamMenu::Update( const char *mapName, bool allowSpectators, const char 
 
 void CCSTeamMenu::OnCommand( const char *command )
 {
-	if ( strcasecmp( command, "vguicancel" ) )
+	if ( stricmp( command, "vguicancel" ) )
 		gEngfuncs.pfnClientCmd( (char *)command );
 
-	if ( !strcasecmp( command, "jointeam 6" ) )
+	if ( !stricmp( command, "jointeam 6" ) )
 	{
 		gViewPortInterface->HideBackGround();
 		gViewPortInterface->ShowSpectatorGUI();
 	}
-	else if ( !strcasecmp( command, "vguicancel" ) )
+	else if ( !stricmp( command, "vguicancel" ) )
 		gViewPortInterface->HideBackGround();
 
 	OnClose();

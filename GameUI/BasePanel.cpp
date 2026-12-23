@@ -9,6 +9,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -75,7 +76,7 @@ void CBasePanel::ApplySchemeSettings( IScheme *pScheme )
 	char token[512];
 	while ( buffer && buffer[0] && ( buffer = filesystem()->ParseFile( buffer, token, NULL ) ) && token[0] )
 	{
-		if ( !strcasecmp( token, "resolution" ) )
+		if ( !stricmp( token, "resolution" ) )
 		{
 			buffer = filesystem()->ParseFile( buffer, token, NULL );
 			m_iBaseResX = atoi( token );
@@ -91,8 +92,8 @@ void CBasePanel::ApplySchemeSettings( IScheme *pScheme )
 			surface()->DrawSetTextureFile( bimage.imageID, token, 1, false );
 			surface()->DrawGetTextureSize( bimage.imageID, bimage.width, bimage.height );
 			buffer = filesystem()->ParseFile( buffer, token, NULL );
-			bimage.scaled = !strcasecmp( token, "scaled" );
-			bimage.fit = !strcasecmp( token, "fit" );
+			bimage.scaled = !stricmp( token, "scaled" );
+			bimage.fit = !stricmp( token, "fit" );
 			buffer = filesystem()->ParseFile( buffer, token, NULL );
 			bimage.x = atoi( token );
 			buffer = filesystem()->ParseFile( buffer, token, NULL );

@@ -23,7 +23,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -161,7 +161,7 @@ COptionsSubMultiplayer::COptionsSubMultiplayer( Panel *parent )
 	int selected = 0;
 	for ( int i = 0; i < count; ++i )
 	{
-		if ( currentcolor && !strcasecmp( currentcolor, itemlist[i].name ) ) selected = i;
+		if ( currentcolor && !stricmp( currentcolor, itemlist[i].name ) ) selected = i;
 		char command[256];
 		sprintf( command, "cl_logocolor %s\n", itemlist[i].name );
 		m_pColorList->AddItem( itemlist[i].name, command );
@@ -181,10 +181,10 @@ COptionsSubMultiplayer::COptionsSubMultiplayer( Panel *parent )
 	m_displayedCrosshairColorRed = -1;
 	m_displayedCrosshairColorGreen = -1;
 	m_displayedCrosshairColorBlue = -1;
-	if ( !strcasecmp( gEngfuncs.pfnGetGameDirectory(), "czero" ) ||
-		!strcasecmp( gEngfuncs.pfnGetGameDirectory(), "terror" ) ||
-		!strcasecmp( gEngfuncs.pfnGetGameDirectory(), "cstrike" ) ||
-		!strcasecmp( gEngfuncs.pfnGetGameDirectory(), "cstrike_beta" ) )
+	if ( !stricmp( gEngfuncs.pfnGetGameDirectory(), "czero" ) ||
+		!stricmp( gEngfuncs.pfnGetGameDirectory(), "terror" ) ||
+		!stricmp( gEngfuncs.pfnGetGameDirectory(), "cstrike" ) ||
+		!stricmp( gEngfuncs.pfnGetGameDirectory(), "cstrike_beta" ) )
 	{
 		m_displayedCrosshairColorRed = 50;
 		m_displayedCrosshairColorGreen = 250;
@@ -232,12 +232,12 @@ COptionsSubMultiplayer::~COptionsSubMultiplayer() {}
 
 void COptionsSubMultiplayer::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Advanced" ) )
+	if ( !stricmp( command, "Advanced" ) )
 	{
 		if ( !m_hMultiplayerAdvancedDialog.Get() ) m_hMultiplayerAdvancedDialog.Set( new CMultiplayerAdvancedDialog( this ) );
 		m_hMultiplayerAdvancedDialog.Get()->Activate();
 	}
-	else if ( !strcasecmp( command, "ShowKeyboard" ) ) engine->pfnClientCmd( "show_osk 609 273" );
+	else if ( !stricmp( command, "ShowKeyboard" ) ) engine->pfnClientCmd( "show_osk 609 273" );
 	Panel::OnCommand( command );
 }
 
@@ -256,7 +256,7 @@ void COptionsSubMultiplayer::InitLogoList( CLabeledCommandComboBox *cb )
 	int i;
 	while ( fn )
 	{
-		if ( !strcasecmp( fn, "remapped.bmp" ) ) goto nextFile;
+		if ( !stricmp( fn, "remapped.bmp" ) ) goto nextFile;
 		if ( !fn[0] || fn[0] == '.' ) goto nextFile;
 		char filename[512];
 		strcpy( filename, fn );
@@ -270,7 +270,7 @@ nextFile:
 	for ( i = treeMapNames.FirstInorder(); i != treeMapNames.InvalidIndex(); i = treeMapNames.NextInorder( i ) )
 	{
 		cb->AddItem( treeMapNames[i].String(), "" );
-		if ( !strcasecmp( treeMapNames[i].String(), logofile ) ) cb->SetInitialItem( iItem );
+		if ( !stricmp( treeMapNames[i].String(), logofile ) ) cb->SetInitialItem( iItem );
 		++iItem;
 	}
 }
@@ -298,7 +298,7 @@ void COptionsSubMultiplayer::InitModelList( CLabeledCommandComboBox *cb )
 		if ( !filesystem()->FindIsDirectory( findHandle ) || filename[0] == '.' ) goto nextModel;
 		if ( cb->HasItem( filename ) ) goto nextModel;
 		snprintf( cmdstring, sizeof( cmdstring ), "model %s\n", filename );
-		if ( !strcasecmp( currentmodel, filename ) ) selected = c;
+		if ( !stricmp( currentmodel, filename ) ) selected = c;
 		cb->AddItem( filename, cmdstring );
 		++c;
 	nextModel:
@@ -414,10 +414,10 @@ void COptionsSubMultiplayer::InitCrosshairSizeList( CLabeledCommandComboBox *cb 
 	cb->AddItem( "#GameUI_Medium", "cl_crosshair_size medium" );
 	cb->AddItem( "#GameUI_Large", "cl_crosshair_size large" );
 	char *val = engine->pfnGetCvarString( "cl_crosshair_size" );
-	if ( !val || !strcasecmp( "auto", val ) ) cb->SetInitialItem( 0 );
-	else if ( !strcasecmp( "small", val ) ) cb->SetInitialItem( 1 );
-	else if ( !strcasecmp( "medium", val ) ) cb->SetInitialItem( 2 );
-	else if ( !strcasecmp( "large", val ) ) cb->SetInitialItem( 3 );
+	if ( !val || !stricmp( "auto", val ) ) cb->SetInitialItem( 0 );
+	else if ( !stricmp( "small", val ) ) cb->SetInitialItem( 1 );
+	else if ( !stricmp( "medium", val ) ) cb->SetInitialItem( 2 );
+	else if ( !stricmp( "large", val ) ) cb->SetInitialItem( 3 );
 	else cb->SetInitialItem( 0 );
 }
 
@@ -585,7 +585,7 @@ void COptionsSubMultiplayer::ColorForName( const char *colorname, int &r, int &g
 	int count = sizeof( itemlist ) / sizeof( itemlist[0] );
 	for ( int i = 0; i < count; ++i )
 	{
-		if ( !strncasecmp( colorname, itemlist[i].name, strlen( itemlist[i].name ) ) )
+		if ( !strnicmp( colorname, itemlist[i].name, strlen( itemlist[i].name ) ) )
 		{
 			r = itemlist[i].r;
 			g = itemlist[i].g;

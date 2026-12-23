@@ -5,7 +5,7 @@
 #include "vgui/ISystem.h"
 #include "vgui_controls/Controls.h"
 #include "vgui/KeyValues.h"
-#include <strings.h>
+#include "../common/stricmp.h"
 
 CHelpDialog::CHelpDialog() : CTaskFrame( NULL, "HelpDialog", true, false )
 {
@@ -31,7 +31,7 @@ void CHelpDialog::OnClose()
 
 void CHelpDialog::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Close" ) )
+	if ( !stricmp( command, "Close" ) )
 		PostMessage( this, new KeyValues( "Close" ), 0.0f );
 	else
 		vgui2::Frame::OnCommand( command );

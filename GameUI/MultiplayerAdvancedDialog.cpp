@@ -12,7 +12,7 @@
 #include "common.h"
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 #include <time.h>
 
 using namespace vgui2;
@@ -67,7 +67,7 @@ void CMultiplayerAdvancedDialog::OnClose()
 
 void CMultiplayerAdvancedDialog::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Ok" ) )
+	if ( !stricmp( command, "Ok" ) )
 	{
 		SaveValues();
 		OnClose();
@@ -319,11 +319,11 @@ CInfoDescription::CInfoDescription( CPanelListPanel *panel ) : CDescription( pan
 bool CInfoDescription::InitFromFile( char *pszFileName )
 {
 	bool ret = CDescription::InitFromFile( pszFileName );
-	if ( !strcasecmp( ModInfo().GetGameDescription(), "Condition Zero" ) )
+	if ( !stricmp( ModInfo().GetGameDescription(), "Condition Zero" ) )
 	{
 		for ( CScriptObject *p = pObjList; p; p = p->pNext )
 		{
-			if ( !strcasecmp( p->cvarname, "cl_tutor" ) )
+			if ( !stricmp( p->cvarname, "cl_tutor" ) )
 				strcpy( p->cvarname, "tutor_enable" );
 		}
 	}
@@ -347,7 +347,7 @@ bool CInfoDescription::InitFromFile( char *pszFileName )
 		userItem = pObjList;
 		while ( userItem )
 		{
-			if ( !strcasecmp( userItem->cvarname, defaultItem->cvarname ) )
+			if ( !stricmp( userItem->cvarname, defaultItem->cvarname ) )
 			{
 				found = true;
 				break;

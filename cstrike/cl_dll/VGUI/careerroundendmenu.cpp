@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <strings.h>
+#include "../../../common/stricmp.h"
 #include <wchar.h>
 #include "hud.h"
 #include "cl_util.h"
@@ -300,7 +300,7 @@ CCSCareerRoundEndMenu::CCSCareerRoundEndMenu( Panel *parent )
 
 Panel *CCSCareerRoundEndMenu::CreateControlByName( const char *controlName )
 {
-	if ( !strcasecmp( "TaskLabel", controlName ) )
+	if ( !stricmp( "TaskLabel", controlName ) )
 	{
 		TaskLabel *pLabel = new TaskLabel( this, NULL, "" );
 		return pLabel;
@@ -380,21 +380,21 @@ void CCSCareerRoundEndMenu::Update()
 
 void CCSCareerRoundEndMenu::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "disconnect" ) )
+	if ( !stricmp( command, "disconnect" ) )
 	{
 		CCareerQueryBox *pBox = new CCareerQueryBox( "#Career_Surrender", "#GameUI_QuitConfirmationText", "CareerBoxSurrender", this );
 		pBox->AddActionSignalTarget( this );
 		pBox->DoModal();
 		return;
 	}
-	if ( !strcasecmp( command, "surrender" ) )
+	if ( !stricmp( command, "surrender" ) )
 		command = "disconnect";
 	gEngfuncs.pfnClientCmd( "unpause\n" );
-	if ( strcasecmp( command, "vguicancel" ) )
+	if ( stricmp( command, "vguicancel" ) )
 		gEngfuncs.pfnClientCmd( (char *)command );
 	else
 		gViewPortInterface->HideBackGround();
 	OnClose();
 	CCSCareerBaseMenu::OnCommand( command );
-	OnRoundEndMenuClose( strcasecmp( command, "disconnect" ) != 0 );
+	OnRoundEndMenuClose( stricmp( command, "disconnect" ) != 0 );
 }

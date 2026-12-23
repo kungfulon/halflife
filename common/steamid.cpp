@@ -2,6 +2,7 @@
 #include <string.h>
 #include "SteamCommon.h"
 #include "../public/steam/steamclientpublic.h"
+#include "stricmp.h"
 
 CSteamID::CSteamID( const char *pchSteamID, EUniverse eDefaultUniverse )
 {
@@ -225,7 +226,7 @@ bool SteamIDFromSteam2String( const char *pchSteam2ID, EUniverse eUniverse, CSte
 
 	const char *pchTSteam2ID = pchSteam2ID;
 	const char *pchOptionalLeadString = "STEAM_";
-	if ( !strncasecmp( pchTSteam2ID, pchOptionalLeadString, strlen( pchOptionalLeadString ) ) )
+	if ( !strnicmp( pchTSteam2ID, pchOptionalLeadString, strlen( pchOptionalLeadString ) ) )
 		pchTSteam2ID += strlen( pchOptionalLeadString );
 
 	char cExtraCharCheck = 0;

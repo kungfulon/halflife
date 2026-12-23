@@ -13,6 +13,7 @@
 #include "vgui_controls/Controls.h"
 #include "buy_preset_debug.h"
 #include "buy_preset_weapon_info.h"
+#include "../../common/stricmp.h"
 
 extern ICareerUI *g_pCareerUI;
 
@@ -27,7 +28,7 @@ static bool CareerIsFlashbangTask()
 		for ( ITaskVecIt it = tv->begin(); it != tv->end(); ++it )
 		{
 			ICareerTask *task = *it;
-			if ( task && !task->IsComplete() && !strcasecmp( task->GetTaskName(), "killblind" ) )
+			if ( task && !task->IsComplete() && !stricmp( task->GetTaskName(), "killblind" ) )
 				return true;
 		}
 	}
@@ -45,8 +46,8 @@ static bool CareerIsHEGrenadeTask()
 		for ( ITaskVecIt it = tv->begin(); it != tv->end(); ++it )
 		{
 			ICareerTask *task = *it;
-			if ( task && !task->IsComplete() && (!strcasecmp( task->GetWeaponName(), "grenade" ) ||
-				 !strcasecmp( task->GetWeaponName(), "hegren" )) )
+			if ( task && !task->IsComplete() && (!stricmp( task->GetWeaponName(), "grenade" ) ||
+				 !stricmp( task->GetWeaponName(), "hegren" )) )
 				return true;
 		}
 	}
@@ -392,7 +393,7 @@ void WeaponSet::GetCurrent( int &cost, WeaponSet &ws, bool withCareer ) const
 		if ( !token || !*token )
 			return;
 
-		if ( !strcasecmp( token, "PrimaryWeapon" ) )
+		if ( !stricmp( token, "PrimaryWeapon" ) )
 		{
 			if ( m_isRebuy )
 			{
@@ -466,7 +467,7 @@ void WeaponSet::GetCurrent( int &cost, WeaponSet &ws, bool withCareer ) const
 				}
 			}
 		}
-		else if ( !strcasecmp( token, "PrimaryAmmo" ) )
+		else if ( !stricmp( token, "PrimaryAmmo" ) )
 		{
 			if ( primaryWeaponToBuy )
 			{
@@ -510,7 +511,7 @@ void WeaponSet::GetCurrent( int &cost, WeaponSet &ws, bool withCareer ) const
 				}
 			}
 		}
-		else if ( !strcasecmp( token, "SecondaryWeapon" ) )
+		else if ( !stricmp( token, "SecondaryWeapon" ) )
 		{
 			if ( (m_isRebuy || m_isSecondaryOptional) && !secondaryWeaponToBuy && !secondaryWeapons.empty() )
 			{
@@ -575,7 +576,7 @@ void WeaponSet::GetCurrent( int &cost, WeaponSet &ws, bool withCareer ) const
 				}
 			}
 		}
-		else if ( !strcasecmp( token, "SecondaryAmmo" ) )
+		else if ( !stricmp( token, "SecondaryAmmo" ) )
 		{
 			if ( secondaryWeaponToBuy )
 			{
@@ -600,7 +601,7 @@ void WeaponSet::GetCurrent( int &cost, WeaponSet &ws, bool withCareer ) const
 				}
 			}
 		}
-		else if ( !strcasecmp( token, "Defuser" ) )
+		else if ( !stricmp( token, "Defuser" ) )
 		{
 			if ( !ws.m_defuser && m_defuser && g_iTeamNumber == 2 && !TheBuyPresets->HasDefuser() )
 			{
@@ -611,7 +612,7 @@ void WeaponSet::GetCurrent( int &cost, WeaponSet &ws, bool withCareer ) const
 				}
 			}
 		}
-		else if ( !strcasecmp( token, "Armor" ) )
+		else if ( !stricmp( token, "Armor" ) )
 		{
 			if ( !ws.m_armor && m_armor > gHUD.m_Battery.GetArmorPercent() && cost + KEVLAR_PRICE <= currentCash )
 			{
@@ -625,7 +626,7 @@ void WeaponSet::GetCurrent( int &cost, WeaponSet &ws, bool withCareer ) const
 				ws.m_helmet = true;
 			}
 		}
-		else if ( !strcasecmp( token, "HEGrenade" ) )
+		else if ( !stricmp( token, "HEGrenade" ) )
 		{
 			if ( m_HEGrenade && !hasHEGrenade && cost + HEGRENADE_PRICE <= currentCash )
 			{
@@ -634,7 +635,7 @@ void WeaponSet::GetCurrent( int &cost, WeaponSet &ws, bool withCareer ) const
 				hasHEGrenade = true;
 			}
 		}
-		else if ( !strcasecmp( token, "Flashbang" ) )
+		else if ( !stricmp( token, "Flashbang" ) )
 		{
 			int remainingFlashbangs = m_flashbangs - numFlashbangs;
 			while ( remainingFlashbangs > 0 )
@@ -648,7 +649,7 @@ void WeaponSet::GetCurrent( int &cost, WeaponSet &ws, bool withCareer ) const
 				--remainingFlashbangs;
 			}
 		}
-		else if ( !strcasecmp( token, "SmokeGrenade" ) )
+		else if ( !stricmp( token, "SmokeGrenade" ) )
 		{
 			if ( m_smokeGrenade && !hasSmokeGrenade && cost + SMOKEGRENADE_PRICE <= currentCash )
 			{
@@ -657,7 +658,7 @@ void WeaponSet::GetCurrent( int &cost, WeaponSet &ws, bool withCareer ) const
 				hasSmokeGrenade = true;
 			}
 		}
-		else if ( !strcasecmp( token, "NightVision" ) )
+		else if ( !stricmp( token, "NightVision" ) )
 		{
 			if ( !ws.m_nightvision && m_nightvision && !TheBuyPresets->HasNightvision() && cost + NVG_PRICE <= currentCash )
 			{
@@ -665,7 +666,7 @@ void WeaponSet::GetCurrent( int &cost, WeaponSet &ws, bool withCareer ) const
 				ws.m_nightvision = true;
 			}
 		}
-		else if ( !strcasecmp( token, "ExtraCash" ) )
+		else if ( !stricmp( token, "ExtraCash" ) )
 		{
 			if ( !ws.m_extraCash && m_extraCash )
 			{

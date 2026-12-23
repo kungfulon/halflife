@@ -13,6 +13,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
+#include "../../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -140,7 +141,7 @@ void CWorldMapMissionSelect::Open( const char *missionName, const char *mapName 
 
 void CWorldMapMissionSelect::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "okay" ) )
+	if ( !stricmp( command, "okay" ) )
 	{
 		int difficultyLevel = 0;
 		if ( m_pEasyButton->IsSelected() )

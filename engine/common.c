@@ -14,6 +14,7 @@
 #include "unicode_strtools_c.h"
 #include "info.h"
 #include "ifilesystem.h"
+#include "../common/stricmp.h"
 
 delta_t *SV_LookupDelta( char *name );
 
@@ -155,7 +156,7 @@ int Q_strncasecmp( const char *s1, const char *s2, int n )
 		return -1;
 	if ( !s2 )
 		return 1;
-	return strncasecmp( s1, s2, n );
+	return strnicmp( s1, s2, n );
 }
 
 int Q_strcasecmp( const char *s1, const char *s2 )
@@ -2001,7 +2002,7 @@ void COM_ListMaps( char *pszSubString )
 				if ( !strstr( curDir, com_gamedir ) )
 					continue;
 
-				if ( nSubStringLen && strncasecmp( findfn, pszSubString, nSubStringLen ) )
+				if ( nSubStringLen && strnicmp( findfn, pszSubString, nSubStringLen ) )
 					continue;
 
 				memset( &header, 0, sizeof( header ) );
@@ -2303,11 +2304,11 @@ unsigned int COM_GetApproxWavePlayLength( const char *filepath )
 	FS_Close( hFile );
 	buf[128] = 0;
 
-	if ( strncasecmp( buf, "RIFF", 4 ) || strncasecmp( buf + 8, "WAVE", 4 ) )
+	if ( strnicmp( buf, "RIFF", 4 ) || strnicmp( buf + 8, "WAVE", 4 ) )
 		return 0;
 	tempFormat = (FormatChunk *)( buf + 12 );
 	format = *tempFormat;
-	found = !strncasecmp( (char *)format.chunkID, "fmt ", 4 );
+	found = !strnicmp( (char *)format.chunkID, "fmt ", 4 );
 	if ( !found )
 		return 0;
 

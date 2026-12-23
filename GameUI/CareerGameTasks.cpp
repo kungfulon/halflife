@@ -7,6 +7,7 @@
 #include <string.h>
 #include <wchar.h>
 #include "shared_util.h"
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -164,12 +165,12 @@ CCareerUITask::CCareerUITask( const char *taskName )
 		const char *token = SharedGetToken();
 		if ( !token )
 			continue;
-		if ( !strcasecmp( token, "inarow" ) )
+		if ( !stricmp( token, "inarow" ) )
 		{
 			m_inarow = true;
 			m_survive = false;
 		}
-		else if ( !strcasecmp( token, "survive" ) )
+		else if ( !stricmp( token, "survive" ) )
 		{
 			m_survive = true;
 			m_inarow = false;
@@ -192,12 +193,12 @@ CCareerUITask::CCareerUITask( const char *taskName )
 		}
 	}
 
-	if ( !strcasecmp( m_weapon, "grenade" ) && m_repeat > 1 )
+	if ( !stricmp( m_weapon, "grenade" ) && m_repeat > 1 )
 	{
 		strncpy( m_weapon, "hegren", sizeof( m_weapon ) );
 		m_weapon[sizeof( m_weapon ) - 1] = 0;
 	}
-	else if ( !strcasecmp( m_weapon, "hegren" ) && m_repeat == 1 )
+	else if ( !stricmp( m_weapon, "hegren" ) && m_repeat == 1 )
 	{
 		strncpy( m_weapon, "grenade", sizeof( m_weapon ) );
 		m_weapon[sizeof( m_weapon ) - 1] = 0;
@@ -215,7 +216,7 @@ CCareerUITask::CCareerUITask( const char *taskName )
 		sprintf( taskIdStr, "#Career_Task_%s", m_name );
 	else
 		sprintf( taskIdStr, "#Career_Task_%s_multi", m_name );
-	if ( !strcasecmp( m_name, "winfast" ) )
+	if ( !stricmp( m_name, "winfast" ) )
 		m_isWinFast = true;
 	wchar_t tmpTask[512];
 	wchar_t *localizedTaskStr = localize()->Find( taskIdStr );

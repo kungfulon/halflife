@@ -17,7 +17,7 @@
 #include "shared_util.h"
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -220,21 +220,21 @@ bool HandleDifficulty( CareerDifficultyType difficulty )
 
 void CCareerProfileFrame::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "NewProfile" ) )
+	if ( !stricmp( command, "NewProfile" ) )
 	{
 		CCareerNewProfileBox *box = new CCareerNewProfileBox( "CareerBoxNewProfile", this );
 		box->AddActionSignalTarget( this );
 		box->DoModal();
 		return;
 	}
-	if ( !strcasecmp( command, "CreateProfile" ) )
+	if ( !stricmp( command, "CreateProfile" ) )
 	{
 		bool profileExists = false;
 		ProfileVector profiles = TheCareerGame->BuildProfileList();
 		for ( ProfileVector::iterator it = profiles.begin(); it != profiles.end(); ++it )
 		{
 			CCareerProfileData *pProfile = *it;
-			if ( !strcasecmp( pProfile->name.c_str(), engine->pfnGetCvarString( "name" ) ) )
+			if ( !stricmp( pProfile->name.c_str(), engine->pfnGetCvarString( "name" ) ) )
 				profileExists = true;
 		}
 		if ( profileExists )
@@ -254,7 +254,7 @@ void CCareerProfileFrame::OnCommand( const char *command )
 		}
 		return;
 	}
-	if ( !strcasecmp( command, "ReallyCreateProfile" ) )
+	if ( !stricmp( command, "ReallyCreateProfile" ) )
 	{
 		TheCareerGame->CreateBlankProfile();
 		PopulateProfiles();

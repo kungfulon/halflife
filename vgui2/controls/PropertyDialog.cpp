@@ -3,7 +3,7 @@
 #include "vgui_controls/Button.h"
 #include "vgui_controls/FocusNavGroup.h"
 #include "vgui/KeyValues.h"
-#include <strings.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -69,14 +69,14 @@ void PropertyDialog::PerformLayout()
 
 void PropertyDialog::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "OK" ) )
+	if ( !stricmp( command, "OK" ) )
 	{
 		OnOK();
 		OnCommand( "Close" );
 	}
-	else if ( !strcasecmp( command, "Cancel" ) )
+	else if ( !stricmp( command, "Cancel" ) )
 		OnCommand( "Close" );
-	else if ( !strcasecmp( command, "Apply" ) )
+	else if ( !stricmp( command, "Apply" ) )
 	{
 		OnOK();
 		_applyButton->SetEnabled( false );

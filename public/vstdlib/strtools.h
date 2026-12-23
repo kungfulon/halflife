@@ -10,7 +10,7 @@
 #include <ctype.h>
 #include <wchar.h>
 
-#include <strings.h>
+#include "../../common/stricmp.h"
 #include <string.h>
 
 template <class T> class CUtlMemory;
@@ -33,7 +33,7 @@ inline int Q_strcmp( const char *s1, const char *s2 )
 
 inline int Q_stricmp( const char *s1, const char *s2 )
 {
-	return strcasecmp( s1, s2 );
+	return stricmp( s1, s2 );
 }
 
 inline char *_strupr( char *start )

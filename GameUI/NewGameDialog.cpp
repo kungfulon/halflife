@@ -5,7 +5,7 @@
 #include "EngineInterface.h"
 #include "ModInfo.h"
 #include <stdio.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 CNewGameDialog::CNewGameDialog( vgui2::Panel *parent ) : CTaskFrame( parent, "NewGameDialog", true, false )
 {
@@ -42,7 +42,7 @@ CNewGameDialog::CNewGameDialog( vgui2::Panel *parent ) : CTaskFrame( parent, "Ne
 	m_pHard->SetVisible( false );
 	m_pTraining->SetVisible( false );
 	LoadControlSettings( "Resource\\NewGameDialog.res", NULL );
-	if ( strcasecmp( ModInfo().GetGameDescription(), "Half-Life" ) )
+	if ( stricmp( ModInfo().GetGameDescription(), "Half-Life" ) )
 	{
 		play->SetText( "#GameUI_Play" );
 		m_pAltGameButton->SetVisible( false );
@@ -88,24 +88,24 @@ void CNewGameDialog::OnCommand( const char *command )
 		else if ( m_pMedium->IsSelected() ) m_nPlayMode = 2;
 		else if ( m_pHard->IsSelected() ) m_nPlayMode = 3;
 	}
-	if ( !strcasecmp( command, "Play" ) )
+	if ( !stricmp( command, "Play" ) )
 	{
 		if ( bNewStyleLayout || m_nPlayMode > 0 )
 			sprintf( mapcommand, "disconnect\nmaxplayers 1\ndeathmatch 0\nskill %i\nmap %s\n", m_nPlayMode, ModInfo().GetStartMap() );
 		else
 			sprintf( mapcommand, "disconnect\nmaxplayers 1\ndeathmatch 0\nmap %s\n", ModInfo().GetTrainMap() );
 		engine->pfnClientCmd( mapcommand );
-		if ( !strcasecmp( ModInfo().GetGameDescription(), "Condition-Zero" ) )
+		if ( !stricmp( ModInfo().GetGameDescription(), "Condition-Zero" ) )
 			engine->pfnClientCmd( "cl_newgame 1\n" );
 		OnClose();
 	}
-	else if ( !strcasecmp( command, "PlayGameAlt" ) )
+	else if ( !stricmp( command, "PlayGameAlt" ) )
 	{
 		sprintf( mapcommand, "disconnect\nmaxplayers 1\ndeathmatch 0\nskill %i\nmap hldemo1.bsp", m_nPlayMode );
 		engine->pfnClientCmd( mapcommand );
 		OnClose();
 	}
-	else if ( !strcasecmp( command, "PlayTraining" ) )
+	else if ( !stricmp( command, "PlayTraining" ) )
 	{
 		sprintf( mapcommand, "disconnect\nmaxplayers 1\ndeathmatch 0\nmap %s\n", ModInfo().GetTrainMap() );
 		engine->pfnClientCmd( mapcommand );

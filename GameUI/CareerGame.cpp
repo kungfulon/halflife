@@ -18,7 +18,7 @@
 #include <algorithm>
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 extern char *UTIL_va( char *format, ... );
 
@@ -389,7 +389,7 @@ bool CCareerGame::Hire( const char *name )
 	for ( CharacterVecIt it = m_availableCharacters.begin(); it != m_availableCharacters.end(); ++it )
 	{
 		CCareerCharacter *character = *it;
-		if ( !strcasecmp( name, character->GetName() ) )
+		if ( !stricmp( name, character->GetName() ) )
 		{
 			if ( character->GetPoints() > GetPointsRemaining() ) return false;
 			m_hiredCharacters.push_back( character );
@@ -406,7 +406,7 @@ bool CCareerGame::Fire( const char *name )
 	for ( CharacterVecIt it = m_hiredCharacters.begin(); it != m_hiredCharacters.end(); ++it )
 	{
 		CCareerCharacter *character = *it;
-		if ( !strcasecmp( name, character->GetName() ) )
+		if ( !stricmp( name, character->GetName() ) )
 		{
 			m_availableCharacters.push_back( character );
 			m_hiredCharacters.erase( it );
@@ -460,7 +460,7 @@ CCareerMap *CCareerGame::GetPlayableMap( const char *name )
 		for ( int i = 0; i < 3; ++i )
 		{
 			CCareerMap *map = (*it)[i];
-			if ( !strcasecmp( name, map->GetName() ) ) return map;
+			if ( !stricmp( name, map->GetName() ) ) return map;
 			if ( !map->IsDefeated() ) passedSet = false;
 		}
 		if ( !passedSet ) break;
@@ -475,7 +475,7 @@ CCareerMap *CCareerGame::GetMap( const char *name )
 		for ( int i = 0; i < 3; ++i )
 		{
 			CCareerMap *m = (*mIt)[i];
-			if ( !strcasecmp( name, m->GetName() ) ) return m;
+			if ( !stricmp( name, m->GetName() ) ) return m;
 		}
 	return NULL;
 }
@@ -489,7 +489,7 @@ int CCareerGame::GetMapTripletNum( const char *name )
 		for ( int i = 0; i < 3; ++i )
 		{
 			CCareerMap *m = (*mIt)[i];
-			if ( !strcasecmp( name, m->GetName() ) ) return tripletNum;
+			if ( !stricmp( name, m->GetName() ) ) return tripletNum;
 		}
 		++tripletNum;
 	}
@@ -503,7 +503,7 @@ int CCareerGame::GetMapTripletOffset( const char *name )
 		for ( int i = 0; i < 3; ++i )
 		{
 			CCareerMap *m = (*mIt)[i];
-			if ( !strcasecmp( name, m->GetName() ) ) return i;
+			if ( !stricmp( name, m->GetName() ) ) return i;
 		}
 	return -1;
 }
@@ -721,7 +721,7 @@ void CCareerGame::SendMatchCommand()
 			{
 				ICareerTask *task = *it;
 				sprintf( szCommand, "wait\ncareer_add_task %s \"%s\" %d %d %d %d\n", task->GetTaskName(), task->GetWeaponName(), task->GetRepeat(), task->MustSurvive(), task->InARow(), task->IsComplete() );
-				if ( !strcasecmp( task->GetTaskName(), "winfast" ) ) m_winfastLength = task->GetRepeat();
+				if ( !stricmp( task->GetTaskName(), "winfast" ) ) m_winfastLength = task->GetRepeat();
 				engine->pfnClientCmd( szCommand );
 				++it;
 			} while ( it != m_pLastMap->GetTasks()->end() );

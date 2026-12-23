@@ -9,6 +9,7 @@
 #include "GLQUAKE.H"
 #include "gl_water.h"
 #include "DetailTexture.h"
+#include "../common/stricmp.h"
 
 
 extern int g_bIsCStrike;
@@ -859,8 +860,8 @@ void Mod_LoadFaces( lump_t *l )
 			continue;
 		}
 		if ( out->texinfo->texture->name[0] == '!'
-			|| !strncasecmp( out->texinfo->texture->name, "laser", 5 )
-			|| !strncasecmp( out->texinfo->texture->name, "water", 5 ) )
+			|| !strnicmp( out->texinfo->texture->name, "laser", 5 )
+			|| !strnicmp( out->texinfo->texture->name, "water", 5 ) )
 		{
 			out->flags |= SURF_DRAWTURB;
 			GL_SubdivideSurface( out );
@@ -1161,7 +1162,7 @@ void Mod_LoadBrushModel( model_t *mod, void *buffer )
 	Mod_LoadSurfedges( &header->lumps[LUMP_SURFEDGES] );
 
 	// Blue Shift exchanges the first two lump indices.
-	if ( !strcasecmp( com_gamedir, "bshift" ) )
+	if ( !stricmp( com_gamedir, "bshift" ) )
 	{
 		Mod_LoadEntities( &header->lumps[LUMP_PLANES] );
 		Mod_LoadTextures( &header->lumps[LUMP_TEXTURES] );

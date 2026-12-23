@@ -11,6 +11,7 @@
 #include "game_controls/iviewport.h"
 #include "FileSystem.h"
 #include <stdio.h>
+#include "../../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -19,7 +20,7 @@ void MaintainBuyPresetInputFocus();
 bool IsASMapType()
 {
 	const char *pszLevel = gEngfuncs.pfnGetLevelName();
-	if ( !strncasecmp( pszLevel, "maps/as_", 8 ) )
+	if ( !strnicmp( pszLevel, "maps/as_", 8 ) )
 		return true;
 
 	return false;
@@ -28,7 +29,7 @@ bool IsASMapType()
 bool IsDEMapType()
 {
 	const char *pszLevel = gEngfuncs.pfnGetLevelName();
-	if ( !strncasecmp( pszLevel, "maps/de_", 8 ) )
+	if ( !strnicmp( pszLevel, "maps/de_", 8 ) )
 		return true;
 
 	return false;
@@ -47,7 +48,7 @@ CBuySubMenu::~CBuySubMenu()
 
 Panel *CBuySubMenu::CreateControlByName( const char *controlName )
 {
-	if ( !strcasecmp( "MouseOverPanelButton", controlName ) )
+	if ( !stricmp( "MouseOverPanelButton", controlName ) )
 	{
 		ClassHelperPanel *classPanel = new ClassHelperPanel( this, NULL );
 		classPanel->SetVisible( false );
@@ -100,7 +101,7 @@ void CBuySubMenu::OnCommand( const char *command )
 		int i;
 		for ( i = 0; i < m_SubMenus.Count(); ++i )
 		{
-			if ( !strcasecmp( m_SubMenus[i].filename, tmpname ) )
+			if ( !stricmp( m_SubMenus[i].filename, tmpname ) )
 			{
 				_nextPanel = m_SubMenus[i].panel;
 				_nextPanel->InvalidateLayout( false, false );
@@ -127,9 +128,9 @@ void CBuySubMenu::OnCommand( const char *command )
 		GetWizardPanel()->Close();
 		gViewPortInterface->HideBackGround();
 		WizardSubPanel::OnCommand( command );
-		if ( !strcasecmp( command, "buy_preset_edit" ) && gHUD.IsGame( "czero" ) )
+		if ( !stricmp( command, "buy_preset_edit" ) && gHUD.IsGame( "czero" ) )
 			ShowBuyPresetMainMenu( true, 0 );
-		else if ( strcasecmp( command, "vguicancel" ) )
+		else if ( stricmp( command, "vguicancel" ) )
 			gEngfuncs.pfnClientCmd( (char *)command );
 	}
 }

@@ -4,6 +4,7 @@
 #include "vgui_controls/Controls.h"
 #include "FileSystem.h"
 #include <stdio.h>
+#include "../../../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -34,7 +35,7 @@ CClassMenu::~CClassMenu()
 Panel *CClassMenu::CreateControlByName( const char *controlName )
 {
 	static int first = 1;
-	if ( !strcasecmp( "MouseOverPanelButton", controlName ) )
+	if ( !stricmp( "MouseOverPanelButton", controlName ) )
 	{
 		ClassHelperPanel *classPanel = new ClassHelperPanel( this, NULL );
 		classPanel->SetVisible( false );
@@ -56,7 +57,7 @@ Panel *CClassMenu::CreateControlByName( const char *controlName )
 
 void CClassMenu::OnCommand( const char *command )
 {
-	if ( strcasecmp( command, "vguicancel" ) )
+	if ( stricmp( command, "vguicancel" ) )
 		gEngfuncs.pfnClientCmd( (char *)command );
 	Close();
 	gViewPortInterface->HideBackGround();
@@ -79,7 +80,7 @@ void CClassMenu::Update( int *validClasses, int numClasses )
 	{
 		for ( i = 0; i < m_pClassButtons.Count(); ++i )
 		{
-			if ( !strcasecmp( m_pClassButtons[i]->GetName(), "civilian" ) )
+			if ( !stricmp( m_pClassButtons[i]->GetName(), "civilian" ) )
 				m_pClassButtons[i]->SetEnabled( true );
 			else
 				m_pClassButtons[i]->SetEnabled( false );
@@ -112,25 +113,25 @@ void CClassMenu::ClassHelperPanel::ApplySchemeSettings( IScheme *pScheme )
 	LoadControlSettings( GetClassPage( name ), NULL );
 	if ( m_pButton )
 	{
-		if ( !strcasecmp( "scout", name ) )
+		if ( !stricmp( "scout", name ) )
 			m_pButton->SetClass( 1 );
-		else if ( !strcasecmp( "sniper", name ) )
+		else if ( !stricmp( "sniper", name ) )
 			m_pButton->SetClass( 2 );
-		else if ( !strcasecmp( "soldier", name ) )
+		else if ( !stricmp( "soldier", name ) )
 			m_pButton->SetClass( 4 );
-		else if ( !strcasecmp( "demoman", name ) )
+		else if ( !stricmp( "demoman", name ) )
 			m_pButton->SetClass( 8 );
-		else if ( !strcasecmp( "medic", name ) )
+		else if ( !stricmp( "medic", name ) )
 			m_pButton->SetClass( 16 );
-		else if ( !strcasecmp( "hwguy", name ) )
+		else if ( !stricmp( "hwguy", name ) )
 			m_pButton->SetClass( 32 );
-		else if ( !strcasecmp( "pyro", name ) )
+		else if ( !stricmp( "pyro", name ) )
 			m_pButton->SetClass( 64 );
-		else if ( !strcasecmp( "spy", name ) )
+		else if ( !stricmp( "spy", name ) )
 			m_pButton->SetClass( 256 );
-		else if ( !strcasecmp( "engineer", name ) )
+		else if ( !stricmp( "engineer", name ) )
 			m_pButton->SetClass( 512 );
-		else if ( !strcasecmp( "randompc", name ) )
+		else if ( !stricmp( "randompc", name ) )
 			m_pButton->SetClass( 128 );
 		else
 			m_pButton->SetClass( -1 );

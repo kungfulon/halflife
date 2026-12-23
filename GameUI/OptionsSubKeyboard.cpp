@@ -13,7 +13,7 @@
 #include "../external/SDL2/SDL_keyboard.h"
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 #include <stdarg.h>
 
 using namespace vgui2;
@@ -246,20 +246,20 @@ static const char *GetButtonName( int buttons )
 
 void COptionsSubKeyboard::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Defaults" ) )
+	if ( !stricmp( command, "Defaults" ) )
 	{
 		QueryBox *box = new QueryBox( "#GameUI_KeyboardSettings", "#GameUI_KeyboardSettingsText", NULL );
 		box->Panel::AddActionSignalTarget( this );
 		box->SetOKCommand( new KeyValues( "Command", "command", "DefaultsOK" ) );
 		box->DoModal( 0 );
 	}
-	else if ( !strcasecmp( command, "DefaultsOK" ) )
+	else if ( !stricmp( command, "DefaultsOK" ) )
 	{
 		FillInDefaultBindings();
 		m_pKeyBindList->RequestFocus( 0 );
 	}
-	else if ( !m_pKeyBindList->IsCapturing() && !strcasecmp( command, "ChangeKey" ) ) m_pKeyBindList->StartCaptureMode( dc_none );
-	else if ( !m_pKeyBindList->IsCapturing() && !strcasecmp( command, "ClearKey" ) )
+	else if ( !m_pKeyBindList->IsCapturing() && !stricmp( command, "ChangeKey" ) ) m_pKeyBindList->StartCaptureMode( dc_none );
+	else if ( !m_pKeyBindList->IsCapturing() && !stricmp( command, "ClearKey" ) )
 	{
 		OnKeyCodePressed( KEY_DELETE );
 		m_pKeyBindList->RequestFocus( 0 );
@@ -458,7 +458,7 @@ void COptionsSubKeyboard::ParseActionDescriptions()
 		if ( !UTIL_GetToken()[0] ) break;
 		strcpy( szDescription, UTIL_GetToken() );
 		if ( szDescription[0] == '=' ) continue;
-		if ( !strcasecmp( szBinding, "blank" ) )
+		if ( !stricmp( szBinding, "blank" ) )
 		{
 			m_pKeyBindList->AddSection( ++sectionIndex, szDescription, NULL );
 			m_pKeyBindList->AddColumnToSection( sectionIndex, "Action", szDescription, SectionedListPanel::COLUMN_BRIGHT, GetProportionalScaledValue( 226 ), 0 );
@@ -489,7 +489,7 @@ KeyValues *COptionsSubKeyboard::GetItemForBinding( const char *binding )
 		if ( !item ) continue;
 		KeyValues *bindingItem = item->FindKey( bindingSymbol );
 		const char *bindString = bindingItem->GetString( NULL, "" );
-		if ( !strcasecmp( bindString, binding ) ) return item;
+		if ( !stricmp( bindString, binding ) ) return item;
 	}
 	return NULL;
 }
@@ -507,7 +507,7 @@ int COptionsSubKeyboard::FindKeyForName( const char *keyname )
 			{
 				if ( !strcmp( keyname, name ) ) return i;
 			}
-			else if ( !strcasecmp( keyname, name ) ) return i;
+			else if ( !stricmp( keyname, name ) ) return i;
 		}
 	}
 	return -1;
@@ -515,7 +515,7 @@ int COptionsSubKeyboard::FindKeyForName( const char *keyname )
 
 void COptionsSubKeyboard::AddBinding( KeyValues *item, const char *keyname, const char *pchKeyName )
 {
-	if ( !strcasecmp( item->GetString( "Key", "" ), keyname ) ) return;
+	if ( !stricmp( item->GetString( "Key", "" ), keyname ) ) return;
 	RemoveKeyFromBindItems( keyname );
 	item->SetString( "AltKey", item->GetString( "Key", "" ) );
 	item->SetString( "Key", keyname );
@@ -548,13 +548,13 @@ void COptionsSubKeyboard::RemoveKeyFromBindItems( const char *key )
 	{
 		KeyValues *item = m_pKeyBindList->GetItemData( m_pKeyBindList->GetItemIDFromRow( i ) );
 		if ( !item ) continue;
-		if ( !strcasecmp( key, item->GetString( "AltKey", "" ) ) )
+		if ( !stricmp( key, item->GetString( "AltKey", "" ) ) )
 		{
 			item->SetString( "AltKey", "" );
 			item->SetString( "AltCode", "" );
 			m_pKeyBindList->InvalidateItem( i );
 		}
-		if ( !strcasecmp( key, item->GetString( "Key", "" ) ) )
+		if ( !stricmp( key, item->GetString( "Key", "" ) ) )
 		{
 			item->SetString( "Key", "" );
 			item->SetString( "Code", "" );

@@ -8,7 +8,7 @@
 #include "vgui/IInput.h"
 #include "vgui/IPanel.h"
 #include "vgui/ISurface.h"
-#include <strings.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -39,7 +39,7 @@ CRefreshSteamLogin::~CRefreshSteamLogin()
 
 void CRefreshSteamLogin::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Login" ) )
+	if ( !stricmp( command, "Login" ) )
 	{
 		char password[128];
 		m_pPassword->GetText( password, sizeof( password ) );
@@ -57,11 +57,11 @@ void CRefreshSteamLogin::OnCommand( const char *command )
 		m_pPassword->SetEnabled( false );
 		m_pLoginButton->SetEnabled( false );
 	}
-	else if ( !strcasecmp( command, "Close" ) )
+	else if ( !stricmp( command, "Close" ) )
 	{
 		Close();
 	}
-	else if ( !strcasecmp( command, "errorclose" ) )
+	else if ( !stricmp( command, "errorclose" ) )
 	{
 		m_RestrictedPaintPanel = GetVPanel();
 	}

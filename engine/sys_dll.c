@@ -2,6 +2,7 @@
 #define _GNU_SOURCE
 #endif
 #include "server_internal.h"
+#include "../common/stricmp.h"
 #ifndef HW_ENGINE
 #include "client_api.h"
 #endif
@@ -828,9 +829,9 @@ void DLL_SetModKey( modinfo_t *pinfo, char *pkey, char *pvalue )
 	}
 	else if ( !Q_stricmp( pkey, "type" ) )
 	{
-		if ( !strcasecmp( pvalue, "singleplayer_only" ) )
+		if ( !stricmp( pvalue, "singleplayer_only" ) )
 			pinfo->type = SINGLEPLAYER_ONLY;
-		else if ( !strcasecmp( pvalue, "multiplayer_only" ) )
+		else if ( !stricmp( pvalue, "multiplayer_only" ) )
 			pinfo->type = MULTIPLAYER_ONLY;
 		else
 			pinfo->type = BOTH;

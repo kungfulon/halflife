@@ -2,7 +2,7 @@
 #include "CvarTextEntry.h"
 #include "vgui_controls/Label.h"
 #include "vgui_controls/TextEntry.h"
-#include <strings.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -57,7 +57,7 @@ void CTextEntryBox::PerformLayout()
 
 void CTextEntryBox::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Ok" ) && m_pCvarEntry ) m_pCvarEntry->ApplyChanges( true );
+	if ( !stricmp( command, "Ok" ) && m_pCvarEntry ) m_pCvarEntry->ApplyChanges( true );
 	QueryBox::OnCommand( command );
 }
 

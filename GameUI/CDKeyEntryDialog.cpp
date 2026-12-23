@@ -9,7 +9,7 @@
 #include "vgui/IInput.h"
 #include "vgui/IPanel.h"
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 #include <wctype.h>
 
 using namespace vgui2;
@@ -77,7 +77,7 @@ CCDKeyEntryDialog::~CCDKeyEntryDialog() {}
 
 void CCDKeyEntryDialog::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "OK" ) )
+	if ( !stricmp( command, "OK" ) )
 	{
 		if ( !IsEnteredKeyValid() )
 		{
@@ -85,7 +85,7 @@ void CCDKeyEntryDialog::OnCommand( const char *command )
 			box->ShowWindow( this );
 		}
 	}
-	else if ( !strcasecmp( command, "Cancel" ) || !strcasecmp( command, "Close" ) ) Frame::OnCommand( "Close" );
+	else if ( !stricmp( command, "Cancel" ) || !stricmp( command, "Close" ) ) Frame::OnCommand( "Close" );
 	else Frame::OnCommand( command );
 	if ( ++m_iErrCount >= MAX_CDKEY_ERRORS )
 	{

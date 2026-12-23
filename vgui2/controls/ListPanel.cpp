@@ -19,7 +19,7 @@
 #include "vgui/KeyValues.h"
 #include <stdlib.h>
 #include <stdio.h>
-#include <strings.h>
+#include "../../common/stricmp.h"
 #include <wchar.h>
 
 #undef VGUI_PANEL_DEFER_MESSAGE_MAP_BODY
@@ -368,14 +368,14 @@ inline void Dragger::OnMouseDoublePressed( MouseCode code )
 HLSDK_NO_REORDER int ListPanel::FindColumn( const char *columnName )
 {
 	for ( int i = 0; i < m_CurrentColumns.Count(); ++i )
-		if ( !strcasecmp( columnName, m_ColumnsData[m_CurrentColumns[i]].m_pHeader->GetName() ) ) return i;
+		if ( !stricmp( columnName, m_ColumnsData[m_CurrentColumns[i]].m_pHeader->GetName() ) ) return i;
 	return -1;
 }
 
 HLSDK_NO_REORDER int ListPanel::GetItem( const char *itemName )
 {
 	for ( int i = m_DataItems.Head(); i != m_DataItems.InvalidIndex(); i = m_DataItems.Next( i ) )
-		if ( !strcasecmp( m_DataItems[i]->kv->GetName(), itemName ) ) return i;
+		if ( !stricmp( m_DataItems[i]->kv->GetName(), itemName ) ) return i;
 	return m_DataItems.InvalidIndex();
 }
 
@@ -679,7 +679,7 @@ HLSDK_NO_REORDER static int DefaultSortFunc( ListPanel *pPanel, const ListPanelI
 		{
 			const char *s1 = p1->kv->GetString( col, "" );
 			const char *s2 = p2->kv->GetString( col, "" );
-			return strcasecmp( s1, s2 );
+			return stricmp( s1, s2 );
 		}
 	}
 	else

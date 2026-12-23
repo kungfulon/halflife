@@ -9,12 +9,13 @@
 #include "vgui_controls/Slider.h"
 #include "vgui/KeyValues.h"
 #include <string.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
 void COptionsSubVoice::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "TestMicrophone" ) )
+	if ( !stricmp( command, "TestMicrophone" ) )
 	{
 		if ( m_bVoiceOn ) EndTestMicrophone();
 		else StartTestMicrophone();

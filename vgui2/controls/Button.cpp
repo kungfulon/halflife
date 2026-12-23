@@ -9,7 +9,7 @@
 #include "vgui/IVGui.h"
 #include "utlsymbol.h"
 #include <string.h>
-#include <strings.h>
+#include "../../common/stricmp.h"
 #include <stdio.h>
 
 using namespace vgui2;
@@ -402,9 +402,9 @@ void Button::FireActionSignal()
 {
 	if ( _actionMessage )
 	{
-		if ( !strcasecmp( _actionMessage->GetName(), "command" ) )
+		if ( !stricmp( _actionMessage->GetName(), "command" ) )
 		{
-			if ( !strncasecmp( _actionMessage->GetString( "command", "" ), "url ", 4 ) )
+			if ( !strnicmp( _actionMessage->GetString( "command", "" ), "url ", 4 ) )
 			{
 				if ( strstr( _actionMessage->GetString( "command", "" ), "://" ) )
 				{
@@ -418,18 +418,18 @@ void Button::FireActionSignal()
 
 bool Button::RequestInfo( KeyValues *outputData )
 {
-	if ( !strcasecmp( outputData->GetName(), "CanBeDefaultButton" ) )
+	if ( !stricmp( outputData->GetName(), "CanBeDefaultButton" ) )
 	{
 default_button_query: HLSDK_HOT_LABEL;
 		outputData->SetInt( "result", CanBeDefaultButton() );
 		return true;
 	}
-	if ( !strcasecmp( outputData->GetName(), "GetState" ) )
+	if ( !stricmp( outputData->GetName(), "GetState" ) )
 	{
 		outputData->SetInt( "state", IsSelected() );
 		return true;
 	}
-	if ( strcasecmp( outputData->GetName(), "GetCommand" ) )
+	if ( stricmp( outputData->GetName(), "GetCommand" ) )
 		return Label::RequestInfo( outputData );
 	if ( _actionMessage )
 	{

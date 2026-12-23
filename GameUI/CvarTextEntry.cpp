@@ -3,7 +3,7 @@
 #include "vgui/KeyValues.h"
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 #include <stdio.h>
 
 using namespace vgui2;
@@ -66,7 +66,7 @@ bool CCvarTextEntry::HasBeenModified()
 {
 	char szText[64];
 	GetText( szText, sizeof( szText ) );
-	return strcasecmp( szText, m_pszStartValue ) != 0;
+	return stricmp( szText, m_pszStartValue ) != 0;
 }
 
 void CCvarTextEntry::ApplySchemeSettings( IScheme *pScheme )

@@ -4,7 +4,7 @@
 #include "vgui_controls/ComboBox.h"
 #include "vgui_controls/TextEntry.h"
 #include "vgui/KeyValues.h"
-#include <strings.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -33,7 +33,7 @@ void CCreateMultiplayerGameBotPage::SetJoinTeamCombo( const char *team )
 	{
 		for ( int i = 0; joinTeamArg[i]; ++i )
 		{
-			if ( !strcasecmp( team, joinTeamArg[i] ) )
+			if ( !stricmp( team, joinTeamArg[i] ) )
 			{
 				m_joinTeamCombo->ActivateItemByRow( i );
 				return;
@@ -50,7 +50,7 @@ void CCreateMultiplayerGameBotPage::SetChatterCombo( const char *chatter )
 	{
 		for ( int i = 0; chatterArg[i]; ++i )
 		{
-			if ( !strcasecmp( chatter, chatterArg[i] ) )
+			if ( !stricmp( chatter, chatterArg[i] ) )
 			{
 				m_chatterCombo->ActivateItemByRow( i );
 				return;

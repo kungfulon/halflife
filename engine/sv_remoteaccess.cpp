@@ -3,6 +3,7 @@
 #include "IGameServerData.h"
 #include "UtlBuffer.h"
 #include "utllinkedlist.h"
+#include "../common/stricmp.h"
 
 extern "C"
 {
@@ -115,14 +116,14 @@ void CServerRemoteAccess::RequestValue( int requestID, const char *variable )
 
 void CServerRemoteAccess::SetValue( const char *variable, const char *value )
 {
-	if ( !strcasecmp( variable, "map" ) )
+	if ( !stricmp( variable, "map" ) )
 	{
 		Cbuf_AddText( "changelevel " );
 		Cbuf_AddText( (char *)value );
 		Cbuf_AddText( "\n" );
 		Cbuf_Execute();
 	}
-	else if ( !strcasecmp( variable, "mapcycle" ) )
+	else if ( !stricmp( variable, "mapcycle" ) )
 	{
 		FileHandle_t f = FS_Open( mapcyclefile.string, "wt" );
 		if ( !f )
@@ -160,37 +161,37 @@ bool CServerRemoteAccess::LookupValue( const char *variable, CUtlBuffer &value )
 		value.PutString( strval );
 		value.PutChar( 0 );
 	}
-	else if ( !strcasecmp( variable, "stats" ) )
+	else if ( !stricmp( variable, "stats" ) )
 	{
 		char stats[512];
 		GetStatsString( stats, sizeof( stats ) );
 		value.PutString( stats );
 		value.PutChar( 0 );
 	}
-	else if ( !strcasecmp( variable, "banlist" ) )
+	else if ( !stricmp( variable, "banlist" ) )
 	{
 		GetUserBanList( value );
 	}
-	else if ( !strcasecmp( variable, "playerlist" ) )
+	else if ( !stricmp( variable, "playerlist" ) )
 	{
 		GetPlayerList( value );
 	}
-	else if ( !strcasecmp( variable, "maplist" ) )
+	else if ( !stricmp( variable, "maplist" ) )
 	{
 		GetMapList( value );
 	}
-	else if ( !strcasecmp( variable, "uptime" ) )
+	else if ( !stricmp( variable, "uptime" ) )
 	{
 		int timeSeconds = Sys_FloatTime() - Host_GetStartTime();
 		value.PutInt( timeSeconds );
 		value.PutChar( 0 );
 	}
-	else if ( !strcasecmp( variable, "ipaddress" ) )
+	else if ( !stricmp( variable, "ipaddress" ) )
 	{
 		value.PutString( NET_AdrToString( net_local_adr ) );
 		value.PutChar( 0 );
 	}
-	else if ( !strcasecmp( variable, "mapcycle" ) )
+	else if ( !stricmp( variable, "mapcycle" ) )
 	{
 		int len = 0;
 		void *mapcyclelist = COM_LoadFileForMe( mapcyclefile.string, &len );
@@ -217,10 +218,10 @@ const char *CServerRemoteAccess::LookupStringValue( const char *variable )
 	if ( var )
 		return var->string;
 
-	if ( !strcasecmp( variable, "map" ) )
+	if ( !stricmp( variable, "map" ) )
 		return sv.name;
 
-	if ( !strcasecmp( variable, "playercount" ) )
+	if ( !stricmp( variable, "playercount" ) )
 	{
 		int count = 0;
 		for ( int i = 0; i < svs.maxclients; i++ )
@@ -232,13 +233,13 @@ const char *CServerRemoteAccess::LookupStringValue( const char *variable )
 		return s_ReturnBuf;
 	}
 
-	if ( !strcasecmp( variable, "maxplayers" ) )
+	if ( !stricmp( variable, "maxplayers" ) )
 	{
 		snprintf( s_ReturnBuf, sizeof( s_ReturnBuf ) - 1, "%d", svs.maxclients );
 		return s_ReturnBuf;
 	}
 
-	if ( !strcasecmp( variable, "gamedescription" ) )
+	if ( !stricmp( variable, "gamedescription" ) )
 		return gEntityInterface.pfnGetGameDescription();
 
 	return NULL;

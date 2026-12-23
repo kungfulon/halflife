@@ -12,7 +12,7 @@
 #include "vgui_controls/PropertySheet.h"
 #include "vgui_controls/Controls.h"
 #include "vgui/ILocalize.h"
-#include <strings.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -29,12 +29,12 @@ COptionsDialog::COptionsDialog( Panel *parent ) : PropertyDialog( parent, "Optio
 	AddPage( new COptionsSubVideo( this ), "#GameUI_Video" );
 	AddPage( new COptionsSubMouse( this ), "#GameUI_Mouse" );
 	AddPage( new COptionsSubKeyboard( this ), "#GameUI_Keyboard" );
-	if ( !ModInfo().IsSinglePlayerOnly() || !strcasecmp( ModInfo().GetGameDescription(), "Half-Life" ) )
+	if ( !ModInfo().IsSinglePlayerOnly() || !stricmp( ModInfo().GetGameDescription(), "Half-Life" ) )
 		AddPage( new COptionsSubVoice( this ), "#GameUI_Voice" );
 	AddPage( new COptionsSubAdvanced( this ), "#GameUI_Content" );
-	if ( ModInfo().IsSinglePlayerOnly() && strcasecmp( ModInfo().GetGameDescription(), "Half-Life" ) )
+	if ( ModInfo().IsSinglePlayerOnly() && stricmp( ModInfo().GetGameDescription(), "Half-Life" ) )
 		AddPage( new CMultiplayerAdvancedPage( this ), "#GameUI_AdvancedNoEllipsis" );
-	if ( ( !ModInfo().IsMultiplayerOnly() && !ModInfo().IsSinglePlayerOnly() ) || !strcasecmp( ModInfo().GetGameDescription(), "Half-Life" ) )
+	if ( ( !ModInfo().IsMultiplayerOnly() && !ModInfo().IsSinglePlayerOnly() ) || !stricmp( ModInfo().GetGameDescription(), "Half-Life" ) )
 		AddPage( new COptionsSubMultiplayer( this ), "#GameUI_Multiplayer" );
 	SetApplyButtonVisible( true );
 	GetPropertySheet()->SetTabWidth( GetProportionalScaledValue( 72 ) );

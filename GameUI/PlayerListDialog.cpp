@@ -7,7 +7,7 @@
 #include "cl_dll/IGameClientExports.h"
 #include "EngineInterface.h"
 #include <stdio.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -77,7 +77,7 @@ void CPlayerListDialog::RefreshPlayerProperties()
 			muted = true;
 		}
 		const char *botValue = engine ? engine->PlayerInfo_ValueForKey( playerIndex, "*bot" ) : NULL;
-		bot = botValue && !strcasecmp( "1", botValue );
+		bot = botValue && !stricmp( "1", botValue );
 		if ( bot ) data->SetString( "properties", "CPU Player" );
 		else if ( muted ) data->SetString( "properties", "Muted" );
 		else data->SetString( "properties", "" );
@@ -87,7 +87,7 @@ void CPlayerListDialog::RefreshPlayerProperties()
 
 void CPlayerListDialog::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Mute" ) ) ToggleMuteStateOfSelectedUser();
+	if ( !stricmp( command, "Mute" ) ) ToggleMuteStateOfSelectedUser();
 	else Frame::OnCommand( command );
 }
 
@@ -116,7 +116,7 @@ void CPlayerListDialog::OnItemSelected()
 	{
 		KeyValues *data = m_pPlayerList->GetItem( m_pPlayerList->GetSelectedItem( 0 ) );
 		const char *botValue = data ? engine->PlayerInfo_ValueForKey( data->GetInt( "index", 0 ), "*bot" ) : NULL;
-		bool isValidPlayer = botValue && !strcasecmp( "1", botValue );
+		bool isValidPlayer = botValue && !stricmp( "1", botValue );
 		if ( !engine->PlayerInfo_ValueForKey( data->GetInt( "index", 0 ), "name" ) ) isValidPlayer = true;
 		if ( data && !isValidPlayer && GameClientExports() && GameClientExports()->IsPlayerGameVoiceMuted( data->GetInt( "index", 0 ) ) )
 			m_pMuteButton->SetText( "#GameUI_UnmuteIngameVoice" );

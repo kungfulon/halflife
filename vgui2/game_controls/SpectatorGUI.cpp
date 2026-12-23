@@ -17,6 +17,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <wchar.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -121,7 +122,7 @@ private:
 	private:
 		virtual void OnCommand( const char *pszCommand )
 		{
-			if ( !strcasecmp( pszCommand, "ButtonClicked" ) )
+			if ( !stricmp( pszCommand, "ButtonClicked" ) )
 				ComboBox::OnCommand( pszCommand );
 			else
 				gViewPortInterface->GetClientDllInterface()->ClientCmd( pszCommand );
@@ -263,9 +264,9 @@ void CBottomBar::OnTextChanged( KeyValues *data )
 
 void CBottomBar::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "playernext" ) )
+	if ( !stricmp( command, "playernext" ) )
 		gViewPortInterface->GetClientDllInterface()->FindNextPlayer( true );
-	else if ( !strcasecmp( command, "playerprev" ) )
+	else if ( !stricmp( command, "playerprev" ) )
 		gViewPortInterface->GetClientDllInterface()->FindNextPlayer( false );
 }
 
@@ -393,7 +394,7 @@ void CSpectatorGUI::OnThink()
 
 void CSpectatorGUI::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "okay" ) )
+	if ( !stricmp( command, "okay" ) )
 	{
 		m_pPlayerLabel->SetVisible( true );
 		m_pPlayerLabel->MoveToFront();

@@ -16,6 +16,7 @@
 #include "igameuifuncs.h"
 #include "pm_shared.h"
 #include "keydefs.h"
+#include "../../../../common/stricmp.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -735,7 +736,7 @@ int TeamFortressViewport::MsgFunc_TeamScore( const char *pszName, int iSize, voi
 	int i;
 	for ( i = 1; i <= m_iNumTeams; ++i )
 	{
-		if ( !strncasecmp( TeamName, g_TeamInfo[i].name, strlen( TeamName ) ) )
+		if ( !strnicmp( TeamName, g_TeamInfo[i].name, strlen( TeamName ) ) )
 			break;
 	}
 

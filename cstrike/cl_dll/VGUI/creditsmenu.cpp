@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "../../../common/stricmp.h"
 #include <cctype>
 #include "hud.h"
 #include "cl_util.h"
@@ -109,7 +109,7 @@ void CCSCreditsMenu::ReadCreditsFile()
 			--end;
 		}
 
-		if ( !strncasecmp( line, "@STYLE ", 6 ) && strlen( line ) > 7 )
+		if ( !strnicmp( line, "@STYLE ", 6 ) && strlen( line ) > 7 )
 			snprintf( style, StyleLen, "%s", line + 7 );
 		else
 		{
@@ -220,7 +220,7 @@ void CCSCreditsMenu::OnCommand( const char *command )
 	if ( elapsedTime < 3.0f )
 		return;
 	g_pMusicManager->FadeOutTrack();
-	if ( !strcasecmp( command, "close" ) )
+	if ( !stricmp( command, "close" ) )
 	{
 		if ( m_shouldDisconnect )
 		{

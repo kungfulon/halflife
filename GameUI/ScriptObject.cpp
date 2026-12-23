@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 static char token[1024];
 objtypedesc_t objtypes[4] =
@@ -260,7 +260,7 @@ objtype_t CScriptObject::GetType( char *pszType )
 	int i;
 	int nTypes = sizeof( objtypes ) / sizeof( objtypes[0] );
 	for ( i = 0; i < nTypes; ++i )
-		if ( !strcasecmp( objtypes[i].szDescription, pszType ) ) return objtypes[i].type;
+		if ( !stricmp( objtypes[i].szDescription, pszType ) ) return objtypes[i].type;
 	return O_BADTYPE;
 }
 
@@ -372,7 +372,7 @@ bool CScriptObject::ReadFromBuffer( char **pBuffer )
 	}
 	*pBuffer = engine->COM_ParseFile( *pBuffer, token );
 	if ( !token[0] ) return false;
-	if ( !strcasecmp( token, "SetInfo" ) )
+	if ( !stricmp( token, "SetInfo" ) )
 	{
 		bSetInfo = true;
 		*pBuffer = engine->COM_ParseFile( *pBuffer, token );
@@ -438,7 +438,7 @@ bool CDescription::ReadFromBuffer( char **pBuffer )
 		return false;
 
 	// Reject a missing header before consuming the version number.
-	if ( strcasecmp( token, "VERSION" ) )
+	if ( stricmp( token, "VERSION" ) )
 	{
 		engine->Con_Printf( "Expecting 'VERSION', got '%s'", token );
 		return false;
@@ -468,7 +468,7 @@ bool CDescription::ReadFromBuffer( char **pBuffer )
 		return false;
 
 	// DESCRIPTION <type> { ... }
-	if ( strcasecmp( token, "DESCRIPTION" ) )
+	if ( stricmp( token, "DESCRIPTION" ) )
 	{
 		engine->Con_Printf( "Expecting 'DESCRIPTION', got '%s'", token );
 		return false;
@@ -482,7 +482,7 @@ bool CDescription::ReadFromBuffer( char **pBuffer )
 		return false;
 	}
 
-	if ( strcasecmp( token, m_pszDescriptionType ) )
+	if ( stricmp( token, m_pszDescriptionType ) )
 	{
 		engine->Con_Printf( "Expecting %s, got %s", m_pszDescriptionType, token );
 		return false;
@@ -512,7 +512,7 @@ bool CDescription::ReadFromBuffer( char **pBuffer )
 			return false;
 
 		// Leave the cursor after the closing brace.
-		if ( !strcasecmp( token, "}" ) )
+		if ( !stricmp( token, "}" ) )
 			break;
 
 		// Leave the cursor at this object if its parse fails.

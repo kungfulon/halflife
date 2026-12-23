@@ -1,6 +1,6 @@
 #include "utlsymbol.h"
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 CUtlSymbolTable *CUtlSymbol::s_pSymbolTable = NULL;
 
@@ -64,7 +64,7 @@ bool CUtlSymbolTable::SymLessi( const unsigned int &i1, const unsigned int &i2 )
 {
 	const char *str1 = i1 == (unsigned int)-1 ? g_LessCtx.m_pUserString : &g_LessCtx.m_pTable->m_Strings[i1];
 	const char *str2 = i2 == (unsigned int)-1 ? g_LessCtx.m_pUserString : &g_LessCtx.m_pTable->m_Strings[i2];
-	return strcasecmp( str1, str2 ) < 0;
+	return stricmp( str1, str2 ) < 0;
 }
 
 CUtlSymbol CUtlSymbolTable::Find( const char *pString )

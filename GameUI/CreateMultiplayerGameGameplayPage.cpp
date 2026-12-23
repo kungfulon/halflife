@@ -14,7 +14,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 #include <time.h>
 #include <wchar.h>
 
@@ -54,7 +54,7 @@ const char *CCreateMultiplayerGameGameplayPage::GetValue( const char *cvarName, 
 	for ( mpcontrol_t *mp = m_pList; mp; mp = mp->next )
 	{
 		Panel *control = mp->pControl;
-		switch ( control ? strcasecmp( mp->GetName(), cvarName ) : -1 )
+		switch ( control ? stricmp( mp->GetName(), cvarName ) : -1 )
 		{
 		case 0:
 			KeyValues *data = new KeyValues( "GetText" );

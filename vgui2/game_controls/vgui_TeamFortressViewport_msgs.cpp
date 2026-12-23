@@ -4,6 +4,7 @@
 #include "game_controls/teammenu.h"
 #include "game_controls/classmenu.h"
 #include "vgui/ILocalize.h"
+#include "../../common/stricmp.h"
 
 #include <stdlib.h>
 #include <wchar.h>
@@ -256,7 +257,7 @@ int TeamFortressViewport::MsgFunc_TeamScore( const char *pszName, int iSize, voi
 	int i;
 	for ( i = 1; i <= m_iNumTeams; ++i )
 	{
-		if ( !strncasecmp( TeamName, m_pClientScoreBoard->GetTeamName( i ), strlen( TeamName ) ) )
+		if ( !strnicmp( TeamName, m_pClientScoreBoard->GetTeamName( i ), strlen( TeamName ) ) )
 			break;
 	}
 

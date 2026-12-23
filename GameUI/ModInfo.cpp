@@ -5,7 +5,7 @@
 #include "vgui_controls/Controls.h"
 #include <alloca.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 CModInfo &ModInfo()
 {
@@ -43,37 +43,37 @@ const char *CModInfo::GetTrainMap()
 
 bool CModInfo::IsMultiplayerOnly()
 {
-	return !strcasecmp( m_pModData->GetString( "type" ), "multiplayer_only" );
+	return !stricmp( m_pModData->GetString( "type" ), "multiplayer_only" );
 }
 
 bool CModInfo::IsSinglePlayerOnly()
 {
-	return !strcasecmp( m_pModData->GetString( "type" ), "singleplayer_only" );
+	return !stricmp( m_pModData->GetString( "type" ), "singleplayer_only" );
 }
 
 bool CModInfo::BShowAnimatedTitle()
 {
-	return !strcasecmp( m_pModData->GetString( "animated_title", "0" ), "1" );
+	return !stricmp( m_pModData->GetString( "animated_title", "0" ), "1" );
 }
 
 bool CModInfo::BHasHDBackground()
 {
-	return !strcasecmp( m_pModData->GetString( "hd_background", "0" ), "1" );
+	return !stricmp( m_pModData->GetString( "hd_background", "0" ), "1" );
 }
 
 bool CModInfo::BShowSimpleLoadingDialog()
 {
-	return IsSinglePlayerOnly() || !strcasecmp( m_pModData->GetString( "game", "0" ), "Opposing Force" );
+	return IsSinglePlayerOnly() || !stricmp( m_pModData->GetString( "game", "0" ), "Opposing Force" );
 }
 
 bool CModInfo::NoModels()
 {
-	return !strcasecmp( m_pModData->GetString( "nomodels", "0" ), "1" );
+	return !stricmp( m_pModData->GetString( "nomodels", "0" ), "1" );
 }
 
 bool CModInfo::NoHiModel()
 {
-	return !strcasecmp( m_pModData->GetString( "nohimodel", "0" ), "1" );
+	return !stricmp( m_pModData->GetString( "nohimodel", "0" ), "1" );
 }
 
 const char *CModInfo::GetFallbackDir()
@@ -83,12 +83,12 @@ const char *CModInfo::GetFallbackDir()
 
 bool CModInfo::UseFallbackDirMaps()
 {
-	return !strcasecmp( m_pModData->GetString( "fallback_maps", "1" ), "1" );
+	return !stricmp( m_pModData->GetString( "fallback_maps", "1" ), "1" );
 }
 
 bool CModInfo::GetDetailedTexture()
 {
-	return !strcasecmp( m_pModData->GetString( "detailed_textures", "0" ), "1" );
+	return !stricmp( m_pModData->GetString( "detailed_textures", "0" ), "1" );
 }
 
 const char *CModInfo::GetGameDescription()

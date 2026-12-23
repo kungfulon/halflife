@@ -12,7 +12,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -110,9 +110,9 @@ void TestScriptController::ExecuteNextScriptCommand()
 	}
 	else if ( command.cmd == SCRIPTCOMMAND_REGISTRYSET )
 	{
-		if ( !strcasecmp( command.msg->GetName(), "Set" ) )
+		if ( !stricmp( command.msg->GetName(), "Set" ) )
 			system()->SetRegistryString( command.msg->GetString( "key", "" ), command.msg->GetString( "value", "" ) );
-		else if ( !strcasecmp( command.msg->GetName(), "Delete" ) )
+		else if ( !stricmp( command.msg->GetName(), "Delete" ) )
 			system()->DeleteRegistryKey( command.msg->GetString( "key", "" ) );
 		m_flNextScriptCommandExecTime = system()->GetFrameTime();
 		return;
@@ -134,7 +134,7 @@ VPANEL TestScriptController::FindMessageTarget( const char *targetName )
 			return target;
 		context = ipanel()->GetParent( context );
 	}
-	return !strcasecmp( "TestScriptController", targetName ) ? GetVPanel() : 0;
+	return !stricmp( "TestScriptController", targetName ) ? GetVPanel() : 0;
 }
 
 VPANEL TestScriptController::FindMessageTargetInSubPanel( VPANEL parent, const char *targetName )
@@ -150,12 +150,12 @@ VPANEL TestScriptController::FindMessageTargetInSubPanel( VPANEL parent, const c
 		*separator = 0;
 		remainder = strchr( targetName, '.' ) + 1;
 	}
-	if ( !strcasecmp( ipanel()->GetName( parent ), searchName ) )
+	if ( !stricmp( ipanel()->GetName( parent ), searchName ) )
 		return remainder ? FindMessageTargetInSubPanel( parent, remainder ) : parent;
 	for ( int i = 0; i < ipanel()->GetChildCount( parent ); i++ )
 	{
 		VPANEL child = ipanel()->GetChild( parent, i );
-		if ( !strcasecmp( ipanel()->GetName( child ), searchName ) )
+		if ( !stricmp( ipanel()->GetName( child ), searchName ) )
 			return remainder ? FindMessageTargetInSubPanel( child, remainder ) : child;
 	}
 	return 0;
@@ -281,7 +281,7 @@ void TestScriptController::MakeValueString( const char *value, char *output, int
 	const char *sz = value;
 	while ( *sz )
 	{
-		if ( !strncasecmp( sz, "%unique%", 8 ) )
+		if ( !strnicmp( sz, "%unique%", 8 ) )
 		{
 			strcpy( output, m_szUniqueTestString );
 			output += strlen( m_szUniqueTestString );
@@ -327,7 +327,7 @@ const char *TestScriptController::ParseFunction( ScriptFunction_t &function, con
 	pMem = ParseFile( pMem, token, NULL, &breakSet );
 	while ( token[0] && token[0] != '}' )
 	{
-		if ( !strcasecmp( token, "#include" ) )
+		if ( !stricmp( token, "#include" ) )
 		{
 			pMem = ParseFile( pMem, token, NULL, &breakSet );
 			if ( !LoadScriptFile( token ) )
@@ -335,7 +335,7 @@ const char *TestScriptController::ParseFunction( ScriptFunction_t &function, con
 			pMem = ParseFile( pMem, token, NULL, &breakSet );
 			continue;
 		}
-		if ( !strcasecmp( token, "function" ) )
+		if ( !stricmp( token, "function" ) )
 		{
 			pMem = ParseFile( pMem, token, NULL, &breakSet );
 			int i = m_ScriptFunctions.AddToTail();
@@ -349,7 +349,7 @@ const char *TestScriptController::ParseFunction( ScriptFunction_t &function, con
 		int i = function.scriptCommands.AddToTail();
 		ScriptCommand_t &command = function.scriptCommands[i];
 		const char *lineStart = pMem - strlen( token );
-		if ( !strcasecmp( token, "exec" ) )
+		if ( !stricmp( token, "exec" ) )
 		{
 			command.cmd = SCRIPTCOMMAND_EXEC;
 			command.msg = NULL;
@@ -358,33 +358,33 @@ const char *TestScriptController::ParseFunction( ScriptFunction_t &function, con
 				goto parsingError;
 			command.target = m_TargetSymbols.AddString( token );
 		}
-		else if ( !strcasecmp( token, "wait" ) )
+		else if ( !stricmp( token, "wait" ) )
 		{
 			command.cmd = SCRIPTCOMMAND_WAITUNTILVISIBLE;
 			command.msg = NULL;
 			pMem = ParseFile( pMem, token, NULL, &breakSet );
-			if ( !pMem || strcasecmp( token, "until" ) )
+			if ( !pMem || stricmp( token, "until" ) )
 				goto parsingError;
 			pMem = ParseFile( pMem, token, NULL, &breakSet );
 			if ( !pMem )
 				goto parsingError;
 			command.target = m_TargetSymbols.AddString( token );
 			pMem = ParseFile( pMem, token, NULL, &breakSet );
-			if ( !pMem || strcasecmp( token, "is" ) )
+			if ( !pMem || stricmp( token, "is" ) )
 				goto parsingError;
 			pMem = ParseFile( pMem, token, NULL, &breakSet );
 			if ( !pMem )
 				goto parsingError;
-			if ( !strcasecmp( token, "visible" ) )
+			if ( !stricmp( token, "visible" ) )
 				command.cmd = SCRIPTCOMMAND_WAITUNTILVISIBLE;
-			else if ( !strcasecmp( token, "enabled" ) )
+			else if ( !stricmp( token, "enabled" ) )
 				command.cmd = SCRIPTCOMMAND_WAITUNTILENABLED;
 			else
 				goto parsingError;
 		}
 		else
 		{
-			command.cmd = !strcasecmp( token, "Registry" ) ? SCRIPTCOMMAND_REGISTRYSET : SCRIPTCOMMAND_MESSAGE;
+			command.cmd = !stricmp( token, "Registry" ) ? SCRIPTCOMMAND_REGISTRYSET : SCRIPTCOMMAND_MESSAGE;
 			command.target = m_TargetSymbols.AddString( token );
 			pMem = ParseFile( pMem, token, NULL, &breakSet );
 			if ( !pMem )

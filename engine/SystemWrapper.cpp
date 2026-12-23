@@ -1,6 +1,7 @@
 #include "quakedef.h"
 #include "SystemWrapper.h"
 #include "TokenLine.h"
+#include "../common/stricmp.h"
 #ifdef HW_ENGINE
 #include "GLQUAKE.H"
 #include "cl_parsefn.h"
@@ -331,7 +332,7 @@ SystemWrapper::library_t *SystemWrapper::GetLibrary( char *name )
 	library_t *lib = (library_t *)m_Libraries.GetFirst();
 	while ( lib )
 	{
-		if ( !strcasecmp( name, lib->name ) )
+		if ( !stricmp( name, lib->name ) )
 			return lib;
 		lib = (library_t *)m_Libraries.GetNext();
 	}
@@ -433,7 +434,7 @@ void SystemWrapper::DPrintf( char *fmt, ... )
 bool SystemWrapper::RegisterCommand( char *name, ISystemModule *module, int commandID )
 {
 	command_t *cmd = (command_t *)m_Commands.GetFirst();
-	while ( cmd && strcasecmp( cmd->name, name ) )
+	while ( cmd && stricmp( cmd->name, name ) )
 		cmd = (command_t *)m_Commands.GetNext();
 
 	if ( cmd )
@@ -504,11 +505,11 @@ ISystemModule *SystemWrapper::FindModule( char *type, char *name )
 	ISystemModule *module = (ISystemModule *)m_Modules.GetFirst();
 	while ( module )
 	{
-		if ( !strcasecmp( type, module->GetType() ) )
+		if ( !stricmp( type, module->GetType() ) )
 		{
 			if ( !name )
 				return module;
-			if ( !strcasecmp( name, module->GetName() ) )
+			if ( !stricmp( name, module->GetName() ) )
 				return module;
 		}
 		module = (ISystemModule *)m_Modules.GetNext();
@@ -650,7 +651,7 @@ bool SystemWrapper::DispatchCommand( char *command )
 	command_t *cmd = (command_t *)m_Commands.GetFirst();
 	while ( cmd )
 	{
-		if ( !strncasecmp( cmd->name, command, strlen( cmd->name ) ) )
+		if ( !strnicmp( cmd->name, command, strlen( cmd->name ) ) )
 		{
 			cmd->module->ExecuteCommand( cmd->commandID, command );
 			return true;

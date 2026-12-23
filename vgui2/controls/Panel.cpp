@@ -13,7 +13,7 @@
 #include "utldict.h"
 #include "vgui/Cursor.h"
 #include "MemPool.h"
-#include <strings.h>
+#include "../../common/stricmp.h"
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -375,7 +375,7 @@ Panel *Panel::FindChildByName( const char *childName, bool recurseDown )
 {
 	for ( int i = 0; i < GetChildCount(); i++ )
 	{
-		if ( !strcasecmp( GetChild( i )->GetName(), childName ) )
+		if ( !stricmp( GetChild( i )->GetName(), childName ) )
 		{
 			return GetChild( i );
 		}
@@ -398,7 +398,7 @@ Panel *Panel::FindSiblingByName( const char *siblingName )
 	{
 		VPANEL sibling = ipanel()->GetChild( GetVParent(), i );
 		Panel *panel = ipanel()->GetPanel( sibling, GetControlsModuleName() );
-		if ( !strcasecmp( panel->GetName(), siblingName ) )
+		if ( !stricmp( panel->GetName(), siblingName ) )
 		{
 			return panel;
 		}
@@ -2310,7 +2310,7 @@ HLSDK_NO_REORDER void Panel::InternalMouseReleased( int code )
 
 const char *CPanelMessageMapDictionary::StripNamespace( const char *className )
 {
-	return strncasecmp( className, "vgui::", 6 ) == 0 ? className + 6 : className;
+	return strnicmp( className, "vgui::", 6 ) == 0 ? className + 6 : className;
 }
 
 PanelMessageMap *CPanelMessageMapDictionary::FindOrAddPanelMessageMap( const char *className )

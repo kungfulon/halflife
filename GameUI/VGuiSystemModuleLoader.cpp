@@ -7,7 +7,7 @@
 #include "vgui/KeyValues.h"
 #include "FileSystem.h"
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 #include <alloca.h>
 
 using namespace vgui2;
@@ -75,7 +75,7 @@ bool CVGuiSystemModuleLoader::LoadPlatformModules( CreateInterfaceFn *factorylis
 	{
 		if ( !useSteamModules && it->GetInt( "SteamApp", 0 ) ) continue;
 		const char *pchInterface = it->GetString( "interface", "" );
-		if ( !strcasecmp( pchInterface, "VGuiModuleTracker001" ) ) continue;
+		if ( !stricmp( pchInterface, "VGuiModuleTracker001" ) ) continue;
 		const char *dllWinPath = it->GetString( "dll", "" );
 		char dllPath[512];
 		strncpy( dllPath, dllWinPath, sizeof( dllPath ) );
@@ -194,8 +194,8 @@ bool CVGuiSystemModuleLoader::ActivateModule( const char *moduleName )
 {
 	for ( int i = 0; i < GetModuleCount(); ++i )
 	{
-		if ( !strcasecmp( GetModuleLabel( i ), moduleName ) ||
-			!strcasecmp( m_Modules[i].data->GetName(), moduleName ) )
+		if ( !stricmp( GetModuleLabel( i ), moduleName ) ||
+			!stricmp( m_Modules[i].data->GetName(), moduleName ) )
 		{
 			ActivateModule( i );
 			return true;

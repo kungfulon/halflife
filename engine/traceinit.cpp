@@ -1,6 +1,7 @@
 #include "quakedef.h"
 #include "traceinit.h"
 #include "UtlVector.h"
+#include "../common/stricmp.h"
 
 template< class T >
 inline int CUtlVector<T>::AddToHead( const T &src )
@@ -96,7 +97,7 @@ void CInitTracker::Shutdown( const char *shutdown, int listnum )
 			break;
 	}
 
-	if ( f && f->referencecount && strcasecmp( f->shutdownname, shutdown ) )
+	if ( f && f->referencecount && stricmp( f->shutdownname, shutdown ) )
 	{
 		if ( !f->warningprinted )
 			f->warningprinted = true;
@@ -105,7 +106,7 @@ void CInitTracker::Shutdown( const char *shutdown, int listnum )
 	for ( i = 0; i < m_nNumFuncs[listnum]; i++ )
 	{
 		InitFunc *f = m_Funcs[listnum][i];
-		if ( !strcasecmp( f->shutdownname, shutdown ) )
+		if ( !stricmp( f->shutdownname, shutdown ) )
 		{
 			f->referencecount--;
 			return;

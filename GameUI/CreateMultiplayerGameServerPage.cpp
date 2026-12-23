@@ -12,7 +12,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -21,7 +21,7 @@ bool CaselessStringLessThan( const CUtlSymbol &lhs, const CUtlSymbol &rhs )
 	if ( !lhs.IsValid() ) return false;
 	if ( !rhs.IsValid() ) return true;
 	const char *right = rhs.String();
-	return strcasecmp( lhs.String(), right ) < 0;
+	return stricmp( lhs.String(), right ) < 0;
 }
 
 CCreateMultiplayerGameServerPage::CCreateMultiplayerGameServerPage( Panel *parent, const char *name )
@@ -35,7 +35,7 @@ CCreateMultiplayerGameServerPage::CCreateMultiplayerGameServerPage( Panel *paren
 	m_pEnableSteamNetworkingCheck = new CheckButton( this, "EnableSteamNetworkingCheck", "Enable Steam Networking" );
 	LoadControlSettings( "Resource/CreateMultiplayerGameServerPage.res", NULL );
 	LoadMapList();
-	if ( strcasecmp( ModInfo().GetGameDescription(), "Condition Zero" ) )
+	if ( stricmp( ModInfo().GetGameDescription(), "Condition Zero" ) )
 		m_pEnableTutorCheck->SetVisible( false );
 	m_szMapName[0] = 0;
 	m_szHostName[0] = 0;
@@ -60,7 +60,7 @@ void CCreateMultiplayerGameServerPage::OnApplyChanges()
 	strncpy( m_szPassword, GetControlString( "PasswordEdit", "" ), sizeof( m_szPassword ) );
 	m_iMaxPlayers = atoi( GetControlString( "MaxPlayersEdit", "8" ) );
 	strncpy( m_szMapName, m_pMapList->GetActiveItemUserData()->GetString( "mapname", "" ), sizeof( m_szMapName ) );
-	if ( !strcasecmp( ModInfo().GetGameDescription(), "Condition Zero" ) )
+	if ( !stricmp( ModInfo().GetGameDescription(), "Condition Zero" ) )
 		m_pEnableTutorCheck->ApplyChanges();
 }
 
@@ -86,7 +86,7 @@ void CCreateMultiplayerGameServerPage::LoadMaps( const char *pszPathID )
 		}
 		char *str = strstr( mapname, ".bsp" );
 		if ( str ) *str = 0;
-		if ( !strcasecmp( ModInfo().GetGameDescription(), "Half-Life" ) )
+		if ( !stricmp( ModInfo().GetGameDescription(), "Half-Life" ) )
 		{
 			if ( ( mapname[0] == 'c' || mapname[0] == 't' ) && mapname[2] == 'a' &&
 				(unsigned char)( mapname[1] - '0' ) <= 5 )
@@ -94,7 +94,7 @@ void CCreateMultiplayerGameServerPage::LoadMaps( const char *pszPathID )
 			if ( !strncmp( mapname, "hldemo", 6 ) )
 				goto nextFile;
 		}
-		if ( !strcasecmp( ModInfo().GetGameDescription(), "Opposing Force" ) && mapname[0] == 'o' && mapname[1] == 'f' )
+		if ( !stricmp( ModInfo().GetGameDescription(), "Opposing Force" ) && mapname[0] == 'o' && mapname[1] == 'f' )
 			goto nextFile;
 		if ( pszMPFilter && strstr( mapname, pszMPFilter ) ) goto nextFile;
 		if ( m_MapNames.Find( CUtlSymbol( mapname ) ) == m_MapNames.InvalidIndex() )
@@ -111,7 +111,7 @@ void CCreateMultiplayerGameServerPage::LoadMapList()
 	m_MapNames.RemoveAll();
 	m_pMapList->AddItem( "#GameUI_RandomMap", new KeyValues( "data", "mapname", "< Random Map >" ) );
 	const char *pathID = "GAME";
-	if ( !strcasecmp( ModInfo().GetGameDescription(), "Half-Life" ) ) pathID = NULL;
+	if ( !stricmp( ModInfo().GetGameDescription(), "Half-Life" ) ) pathID = NULL;
 	LoadMaps( pathID );
 	const char *pszFallback = ModInfo().GetFallbackDir();
 	if ( pathID && *pszFallback && ModInfo().UseFallbackDirMaps() )
@@ -162,7 +162,7 @@ bool CCreateMultiplayerGameServerPage::GetSteamNetworkingEnabled()
 
 bool CCreateMultiplayerGameServerPage::IsRandomMapSelected()
 {
-	return !strcasecmp( m_pMapList->GetActiveItemUserData()->GetString( "mapname", "" ), "< Random Map >" );
+	return !stricmp( m_pMapList->GetActiveItemUserData()->GetString( "mapname", "" ), "< Random Map >" );
 }
 
 const char *CCreateMultiplayerGameServerPage::GetMapName()
@@ -183,7 +183,7 @@ void CCreateMultiplayerGameServerPage::SetMap( const char *mapName )
 	for ( int i = 0; i < m_pMapList->GetItemCount(); ++i )
 	{
 		if ( m_pMapList->IsItemIDValid( i ) &&
-			!strcasecmp( m_pMapList->GetItemUserData( i )->GetString( "mapname", "" ), mapName ) )
+			!stricmp( m_pMapList->GetItemUserData( i )->GetString( "mapname", "" ), mapName ) )
 		{
 			m_pMapList->ActivateItem( i );
 			return;

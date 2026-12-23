@@ -6,7 +6,7 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
+#include "../../common/stricmp.h"
 
 class CUtlString
 {
@@ -68,12 +68,12 @@ inline CUtlString &CUtlString::operator=( const char *pchString )
 
 inline bool CUtlString::operator==( const CUtlString &src ) const
 {
-	return strcasecmp( String(), src.String() ) == 0;
+	return stricmp( String(), src.String() ) == 0;
 }
 
 inline bool CUtlString::operator==( const char *pchString ) const
 {
-	return strcasecmp( String(), pchString ) == 0;
+	return stricmp( String(), pchString ) == 0;
 }
 
 inline bool CUtlString::operator!=( const char *pchString ) const

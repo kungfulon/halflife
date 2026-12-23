@@ -16,6 +16,7 @@ extern "C" void CL_HTTPUpdate( void )
 #include "UtlVector.h"
 #include "UtlBuffer.h"
 #include "shared_util.h"
+#include "../common/stricmp.h"
 
 enum { BufferSize = 1024 };
 
@@ -165,7 +166,7 @@ bool DownloadManager::HasMapBeenDownloadedFromServer( const char *serverMapName 
 	for ( int i = 0; i < m_downloadedMaps.Count(); ++i )
 	{
 		const char *oldServerMapName = m_downloadedMaps[i];
-		if ( oldServerMapName && !strcasecmp( serverMapName, oldServerMapName ) )
+		if ( oldServerMapName && !stricmp( serverMapName, oldServerMapName ) )
 			return true;
 	}
 	return false;

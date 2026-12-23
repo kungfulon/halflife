@@ -17,6 +17,7 @@
 #include "delta.h"
 #include "keys.h"
 #include "cmodel.h"
+#include "../common/stricmp.h"
 
 void CL_RecordHUDCommand( char *cmdname );
 
@@ -383,15 +384,15 @@ void Cmd_Alias_f( void )
 
 	SetCStrikeFlags();
 	if ( ( g_bIsCStrike || g_bIsCZero ) &&
-		( !strcasecmp( s, "cl_autobuy" ) || !strcasecmp( s, "cl_rebuy" ) ||
-		  !strcasecmp( s, "gl_ztrick" ) || !strcasecmp( s, "gl_ztrick_old" ) ||
-		  !strcasecmp( s, "gl_d3dflip" ) ) )
+		( !stricmp( s, "cl_autobuy" ) || !stricmp( s, "cl_rebuy" ) ||
+		  !stricmp( s, "gl_ztrick" ) || !stricmp( s, "gl_ztrick_old" ) ||
+		  !stricmp( s, "gl_d3dflip" ) ) )
 	{
 		Con_Printf( "Alias name is invalid\n" );
 		return;
 	}
 
-	if ( !strcasecmp( s, "_special" ) || !strcasecmp( s, "special" ) )
+	if ( !stricmp( s, "_special" ) || !stricmp( s, "special" ) )
 	{
 		Con_Printf( "Alias name is invalid\n" );
 		return;
@@ -569,7 +570,7 @@ void Cmd_AddCommandWithFlags( char *cmd_name, xcommand_t function, int flags )
 
 	for ( c = dummy; ( n = c->next ) != NULL; c = n )
 	{
-		if ( strcasecmp( n->name, cmd_name ) > 0 )
+		if ( stricmp( n->name, cmd_name ) > 0 )
 		{
 			c->next = cmd;
 			cmd->next = n;

@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "stricmp.h"
 
 const char *Info_ValueForKey( const char *s, const char *key )
 {
@@ -39,7 +39,7 @@ const char *Info_ValueForKey( const char *s, const char *key )
 		}
 		*o = 0;
 
-		if ( !strcasecmp( key, pkey ) )
+		if ( !stricmp( key, pkey ) )
 			return value[valueindex];
 		if ( !*s )
 			return "";
@@ -86,7 +86,7 @@ void Info_RemoveKey( char *s, const char *key )
 		}
 		*o = 0;
 
-		if ( !strcasecmp( key, pkey ) )
+		if ( !stricmp( key, pkey ) )
 		{
 			strcpy( start, s );
 			return;
@@ -143,7 +143,7 @@ void Info_RemovePrefixedKeys( char *start, char prefix )
 
 bool Info_IsKeyImportant( const char *key )
 {
-	return key[0] == '*' || !strcasecmp( key, "tracker" );
+	return key[0] == '*' || !stricmp( key, "tracker" );
 }
 
 char *Info_FindLargestKey( char *s, int maxsize )

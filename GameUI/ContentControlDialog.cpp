@@ -10,7 +10,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -129,7 +129,7 @@ bool CContentControlDialog::DisablePassword( const char *oldPW )
 	}
 	char digestedPW[128];
 	HashPassword( oldPW, digestedPW );
-	if ( strcasecmp( m_szGorePW, digestedPW ) )
+	if ( stricmp( m_szGorePW, digestedPW ) )
 	{
 		Explain( "#GameUI_IncorrectPassword" );
 		return false;
@@ -144,7 +144,7 @@ bool CContentControlDialog::DisablePassword( const char *oldPW )
 
 void CContentControlDialog::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Ok" ) )
+	if ( !stricmp( command, "Ok" ) )
 	{
 		bool canclose = false;
 		char pw1[256];
@@ -160,7 +160,7 @@ void CContentControlDialog::OnCommand( const char *command )
 		if ( canclose )
 			OnClose();
 	}
-	else if ( !strcasecmp( command, "Cancel" ) )
+	else if ( !stricmp( command, "Cancel" ) )
 		OnClose();
 	else
 		Frame::OnCommand( command );

@@ -4,6 +4,7 @@
 #include "cl_entity.h"
 #include "SpectatorGUI.h"
 #include "iviewport.h"
+#include "../../../../common/stricmp.h"
 
 #include "igameuifuncs.h"
 #include "vgui_controls/Controls.h"
@@ -230,9 +231,9 @@ void CBottomBar::OnTextChanged( KeyValues *data )
 
 void CBottomBar::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "playernext" ) )
+	if ( !stricmp( command, "playernext" ) )
 		gHUD.m_Spectator.FindNextPlayer( true );
-	else if ( !strcasecmp( command, "playerprev" ) )
+	else if ( !stricmp( command, "playerprev" ) )
 		gHUD.m_Spectator.FindNextPlayer( false );
 }
 
@@ -321,7 +322,7 @@ CSpectatorGUI::~CSpectatorGUI()
 
 void CSpectatorGUI::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "okay" ) )
+	if ( !stricmp( command, "okay" ) )
 	{
 		m_pPlayerLabel->SetVisible( true );
 		m_pPlayerLabel->MoveToFront();

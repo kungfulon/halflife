@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
+#include "../../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -115,15 +116,15 @@ void CBitmapImagePanel::ApplySettings( KeyValues *inResourceData )
 	if ( keyString && keyString[0] )
 	{
 		int align = -1;
-		if ( !strcasecmp( keyString, "north-west" ) ) align = Label::a_northwest;
-		else if ( !strcasecmp( keyString, "north" ) ) align = Label::a_north;
-		else if ( !strcasecmp( keyString, "north-east" ) ) align = Label::a_northeast;
-		else if ( !strcasecmp( keyString, "west" ) ) align = Label::a_west;
-		else if ( !strcasecmp( keyString, "center" ) ) align = Label::a_center;
-		else if ( !strcasecmp( keyString, "east" ) ) align = Label::a_east;
-		else if ( !strcasecmp( keyString, "south-west" ) ) align = Label::a_southwest;
-		else if ( !strcasecmp( keyString, "south" ) ) align = Label::a_south;
-		else if ( !strcasecmp( keyString, "south-east" ) ) align = Label::a_southeast;
+		if ( !stricmp( keyString, "north-west" ) ) align = Label::a_northwest;
+		else if ( !stricmp( keyString, "north" ) ) align = Label::a_north;
+		else if ( !stricmp( keyString, "north-east" ) ) align = Label::a_northeast;
+		else if ( !stricmp( keyString, "west" ) ) align = Label::a_west;
+		else if ( !stricmp( keyString, "center" ) ) align = Label::a_center;
+		else if ( !stricmp( keyString, "east" ) ) align = Label::a_east;
+		else if ( !stricmp( keyString, "south-west" ) ) align = Label::a_southwest;
+		else if ( !stricmp( keyString, "south" ) ) align = Label::a_south;
+		else if ( !stricmp( keyString, "south-east" ) ) align = Label::a_southeast;
 		if ( align != -1 )
 		{
 			SetContentAlignment( (Label::Alignment)align );

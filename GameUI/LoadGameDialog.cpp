@@ -8,7 +8,7 @@
 #include "EngineInterface.h"
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
+#include "../common/stricmp.h"
 
 using namespace vgui2;
 
@@ -48,7 +48,7 @@ void CLoadGameDialog::OnClose() { Frame::OnClose(); MarkForDeletion(); }
 
 void CLoadGameDialog::OnCommand( const char *command )
 {
-	if ( !strcasecmp( command, "Load" ) )
+	if ( !stricmp( command, "Load" ) )
 	{
 		KeyValues *item = m_pGameList->GetItem( m_pGameList->GetSelectedItem( 0 ) );
 		if ( item )
@@ -125,7 +125,7 @@ void CLoadGameDialog::ScanSavedGames()
 	const char *pFileName = filesystem()->FindFirst( szDirectory, &handle, "GAMECONFIG" );
 	while ( pFileName )
 	{
-		if ( !strncasecmp( pFileName, "HLSave", 6 ) )
+		if ( !strnicmp( pFileName, "HLSave", 6 ) )
 		{
 			pFileName = filesystem()->FindNext( handle );
 			continue;

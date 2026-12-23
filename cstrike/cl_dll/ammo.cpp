@@ -25,6 +25,7 @@
 #include "parsemsg.h"
 #include "shared_util.h"
 #include "pm_shared.h"
+#include "../../common/stricmp.h"
 
 #include <string.h>
 #include <stdio.h>
@@ -953,13 +954,13 @@ void CHudAmmo::CalculateCrosshairSize(void)
 	if (crosshairNum < 0 || crosshairNum > 3)
 		crosshairNum = -1;
 
-	if (!strcasecmp(val, "auto"))
+	if (!stricmp(val, "auto"))
 		crosshairNum = 0;
-	else if (!strcasecmp(val, "small"))
+	else if (!stricmp(val, "small"))
 		crosshairNum = 1;
-	else if (!strcasecmp(val, "medium"))
+	else if (!stricmp(val, "medium"))
 		crosshairNum = 2;
-	else if (!strcasecmp(val, "large"))
+	else if (!stricmp(val, "large"))
 		crosshairNum = 3;
 	if (crosshairNum == -1)
 		validArg = false;

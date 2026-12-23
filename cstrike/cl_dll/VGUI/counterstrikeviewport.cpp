@@ -1,7 +1,7 @@
 #include "steam/steam_api.h"
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
+#include "../../../common/stricmp.h"
 #include "hud.h"
 #include "cl_util.h"
 #include "Exports.h"
@@ -561,9 +561,9 @@ int CounterStrikeViewport::MsgFunc_TeamInfo( const char *pszName, int iSize, voi
 	if ( cl > 0 && cl <= MAX_PLAYERS )
 	{
 		strncpy( g_PlayerExtraInfo[cl].teamname, READ_STRING(), sizeof( g_PlayerExtraInfo[cl].teamname ) );
-		if ( !strcasecmp( g_PlayerExtraInfo[cl].teamname, "CT" ) )
+		if ( !stricmp( g_PlayerExtraInfo[cl].teamname, "CT" ) )
 			g_PlayerExtraInfo[cl].teamnumber = 2;
-		else if ( !strcasecmp( g_PlayerExtraInfo[cl].teamname, "TERRORIST" ) )
+		else if ( !stricmp( g_PlayerExtraInfo[cl].teamname, "TERRORIST" ) )
 			g_PlayerExtraInfo[cl].teamnumber = 1;
 		else
 			g_PlayerExtraInfo[cl].teamnumber = 0;
@@ -609,7 +609,7 @@ int CounterStrikeViewport::MsgFunc_TeamScore( const char *pszName, int iSize, vo
 	int i;
 	for ( i = 1; i <= TeamFortressViewport::GetNumberOfTeams(); ++i )
 	{
-		if ( !strncasecmp( TeamName, m_pClientScoreBoard->GetTeamName( i ), strlen( TeamName ) ) )
+		if ( !strnicmp( TeamName, m_pClientScoreBoard->GetTeamName( i ), strlen( TeamName ) ) )
 			break;
 	}
 
