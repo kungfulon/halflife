@@ -1,3 +1,13 @@
+// Preserve the C++ functions from the SDK's minmax.h when including Win32
+// headers. Clear the macros on each inclusion in case Windows came first.
+#if defined( _WIN32 ) && defined( __cplusplus )
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#undef min
+#undef max
+#endif
+
 #ifndef HLSDK_COMPILER_H
 #define HLSDK_COMPILER_H
 

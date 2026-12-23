@@ -1,6 +1,7 @@
 #ifndef QGL_H
 #define QGL_H
 
+#include "../common/compiler.h"
 #include "port.h"
 #include <GL/gl.h>
 #include <GL/glext.h>

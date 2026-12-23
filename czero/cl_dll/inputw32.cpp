@@ -8,6 +8,7 @@
 // in_win.c -- windows 95 mouse and joystick code
 // 02/21/97 JCB Added extended DirectInput code to support external controllers.
 
+#include "../../common/compiler.h"
 #include "port.h"
 
 #include "hud.h"

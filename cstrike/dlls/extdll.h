@@ -32,6 +32,7 @@
 #pragma warning(disable : 4514)		// unreferenced inline function removed
 #pragma warning(disable : 4100)		// unreferenced formal parameter
 
+#include "../../common/compiler.h"
 #include "archtypes.h"     // DAL
 
 // Prevent tons of unused windows definitions

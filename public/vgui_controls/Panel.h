@@ -4,6 +4,7 @@
 #pragma once
 #endif
 
+#include "../../common/compiler.h"
 #include "vgui/IClientPanel.h"
 #include "vgui/IInput.h"
 #include "vgui/IBorder.h"

@@ -32,6 +32,7 @@
 #define _cdecl
 #endif
 
+#include "../../common/compiler.h"
 #include "wrect.h"
 #include "cl_dll.h"
 #include "util_vector.h"

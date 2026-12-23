@@ -4,6 +4,7 @@
 #pragma once
 #endif
 
+#include "../common/compiler.h"
 #include "util_vector.h"
 #include "mathlib.h"
 #include "wrect.h"

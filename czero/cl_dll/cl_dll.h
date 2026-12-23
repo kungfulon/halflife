@@ -30,6 +30,7 @@ typedef unsigned short word;
 typedef float vec_t;
 typedef int (*pfnUserMsgHook)(const char *pszName, int iSize, void *pbuf);
 
+#include "../../common/compiler.h"
 #include "util_vector.h"
 #ifdef _WIN32
 #define EXPORT	_declspec( dllexport )

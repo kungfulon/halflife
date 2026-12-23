@@ -3,6 +3,7 @@
 //  variable
 
 #ifdef _WIN32
+#include "../../common/compiler.h"
 #include "winsani_in.h"
 #include <windows.h>
 #include "winsani_out.h"

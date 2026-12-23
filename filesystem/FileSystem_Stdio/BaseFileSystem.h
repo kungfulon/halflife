@@ -1,6 +1,7 @@
 #ifndef BASEFILESYSTEM_H
 #define BASEFILESYSTEM_H
 
+#include "../../common/compiler.h"
 #include <stdarg.h>
 #include "port.h"
 #include "FileSystem.h"

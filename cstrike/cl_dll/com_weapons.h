@@ -13,6 +13,7 @@
 #pragma once
 #endif
 
+#include "../../common/compiler.h"
 #include "hud_iface.h"
 #include "Exports.h"
 

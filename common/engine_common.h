@@ -14,6 +14,7 @@
 #endif
 #endif
 
+#include "compiler.h"
 #include <stdio.h>
 #include <stddef.h>
 #include <stdlib.h>
